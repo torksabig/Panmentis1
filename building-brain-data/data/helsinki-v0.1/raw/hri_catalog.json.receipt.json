@@ -1,0 +1,9 @@
+{
+  "url": "https://hri.fi/data/api/3/action/package_show?id=helsingin-kaupungin-palvelukiinteistojen-energiankulutustietoja",
+  "resolved_url": "https://hri.fi/data/api/3/action/package_show?id=helsingin-kaupungin-palvelukiinteistojen-energiankulutustietoja",
+  "file": "data/helsinki-v0.1/raw/hri_catalog.json",
+  "bytes": 12338,
+  "sha256": "46e82014e03c8e447bb1078a2e57c925fe9964cfd8d5d8d8e88314e2510618fb",
+  "complete_asset": true,
+  "retrieved_at": "2026-10-31T22:46:50.500640+00:00"
+}

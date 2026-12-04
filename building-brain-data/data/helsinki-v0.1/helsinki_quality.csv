@@ -1,0 +1,2147 @@
+property_id,signal,expected_months,positive_months,zero_months,missing_months,rejected_months,usable_coverage
+1000 Hakaniemen kauppahalli,Heat,36,36,0,0,0,1.0
+1000 Hakaniemen kauppahalli,Electricity,36,29,0,6,1,0.8055555555555556
+1001 Hietalahden kauppahalli,Heat,36,36,0,0,0,1.0
+1001 Hietalahden kauppahalli,Electricity,36,29,0,6,1,0.8055555555555556
+1002 Vanha kauppahalli,Heat,36,36,0,0,0,1.0
+1002 Vanha kauppahalli,Electricity,36,30,0,6,0,0.8333333333333334
+1037 Vuotalo,Heat,36,36,0,0,0,1.0
+1037 Vuotalo,Electricity,36,35,0,0,1,0.9722222222222222
+"1507 Suutarilan ala-asteen koulu, Päiväkoti Seulanen, Suutarilan monitoimitalo",Heat,36,27,0,9,0,0.75
+"1507 Suutarilan ala-asteen koulu, Päiväkoti Seulanen, Suutarilan monitoimitalo",Electricity,36,26,2,7,1,0.7777777777777778
+1507 Suutarilan monitoimitalo/ala-aste ja Lpk Seulanen,Heat,36,0,0,36,0,0.0
+1507 Suutarilan monitoimitalo/ala-aste ja Lpk Seulanen,Electricity,36,0,0,36,0,0.0
+1508 Monitoimitalo Puustelli,Heat,36,35,0,1,0,0.9722222222222222
+1508 Monitoimitalo Puustelli,Electricity,36,30,0,6,0,0.8333333333333334
+1509 Lpk Karvikka ja rppk Lemmikki,Heat,36,0,0,36,0,0.0
+1509 Lpk Karvikka ja rppk Lemmikki,Electricity,36,0,0,36,0,0.0
+1509 Päiväkoti Karvikka ja Ryhmäperhepäiväkoti Lemmikki,Heat,36,36,0,0,0,1.0
+1509 Päiväkoti Karvikka ja Ryhmäperhepäiväkoti Lemmikki,Electricity,36,30,0,6,0,0.8333333333333334
+1511 Pauligin huvila (disabled),Heat,36,0,0,36,0,0.0
+1511 Pauligin huvila (disabled),Electricity,36,2,0,34,0,0.05555555555555555
+1512 Malmin raitti 3,Heat,36,0,0,36,0,0.0
+1512 Malmin raitti 3,Electricity,36,0,0,36,0,0.0
+1513 Psykiatrinen poliklinikka,Heat,36,0,0,36,0,0.0
+1513 Psykiatrinen poliklinikka,Electricity,36,0,0,36,0,0.0
+"1513 Sturenkatu 25, Toimistorakennus",Heat,36,36,0,0,0,1.0
+"1513 Sturenkatu 25, Toimistorakennus",Electricity,36,30,0,6,0,0.8333333333333334
+1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,Heat,36,36,0,0,0,1.0
+1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,Electricity,36,30,0,6,0,0.8333333333333334
+1521 Harjun NT (disabled),Heat,36,25,0,11,0,0.6944444444444444
+1521 Harjun NT (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+1526 Annantalo,Heat,36,36,0,0,0,1.0
+1526 Annantalo,Electricity,36,30,0,6,0,0.8333333333333334
+1527 Koskelan NT,Heat,36,36,0,0,0,1.0
+1527 Koskelan NT,Electricity,36,30,0,6,0,0.8333333333333334
+1528 Apollon yhteiskoulu,Heat,36,14,0,22,0,0.3888888888888889
+1528 Apollon yhteiskoulu,Electricity,36,23,1,12,0,0.6666666666666666
+"1540 Virastotalo, Dagmarinkatu 6 (disabled)",Heat,36,25,0,11,0,0.6944444444444444
+"1540 Virastotalo, Dagmarinkatu 6 (disabled)",Electricity,36,1,0,35,0,0.027777777777777776
+1544 Lpk Linnunlaulu ja Lpk Arla,Heat,36,36,0,0,0,1.0
+1544 Lpk Linnunlaulu ja Lpk Arla,Electricity,36,28,0,6,2,0.7777777777777778
+1546 Koulutuskeskus,Heat,36,0,0,36,0,0.0
+1546 Koulutuskeskus,Electricity,36,0,0,36,0,0.0
+1546 Lpk Ensi Linja 1,Heat,36,0,0,36,0,0.0
+1546 Lpk Ensi Linja 1,Electricity,36,0,0,36,0,0.0
+1546 Lpk Ensi Linja 1 ja Dh,Heat,36,36,0,0,0,1.0
+1546 Lpk Ensi Linja 1 ja Dh,Electricity,36,0,0,36,0,0.0
+1550 Fallkullan kartano/Kotieläintila,Heat,36,0,0,36,0,0.0
+1550 Fallkullan kartano/Kotieläintila,Electricity,36,35,0,0,1,0.9722222222222222
+1556 Harakan luontokeskus,Heat,36,0,0,36,0,0.0
+1556 Harakan luontokeskus,Electricity,36,36,0,0,0,1.0
+"1561 Helsinginkatu 24, Työterveys Helsinki",Heat,36,36,0,0,0,1.0
+"1561 Helsinginkatu 24, Työterveys Helsinki",Electricity,36,25,0,6,5,0.6944444444444444
+1561 Työterveyskeskus,Heat,36,0,0,36,0,0.0
+1561 Työterveyskeskus,Electricity,36,0,0,36,0,0.0
+1569 Tekniikan museo,Heat,36,36,0,0,0,1.0
+1569 Tekniikan museo,Electricity,36,30,0,6,0,0.8333333333333334
+"1575 Nuorisoasiainkeskus, Lpk Leppäsuo",Heat,36,0,0,36,0,0.0
+"1575 Nuorisoasiainkeskus, Lpk Leppäsuo",Electricity,36,0,0,36,0,0.0
+"1575 Viiskulman kotihoito 4, Päiväkoti Leppäsuo",Heat,36,36,0,0,0,1.0
+"1575 Viiskulman kotihoito 4, Päiväkoti Leppäsuo",Electricity,36,30,0,6,0,0.8333333333333334
+1578 Kulttuuritehdas Korjaamo,Heat,36,0,0,36,0,0.0
+1578 Kulttuuritehdas Korjaamo,Electricity,36,0,0,36,0,0.0
+1578 Kulttuuritehdas Korjaamo (disabled),Heat,36,0,0,36,0,0.0
+1578 Kulttuuritehdas Korjaamo (disabled),Electricity,36,0,0,36,0,0.0
+1580 Kruununmakasiini,Heat,36,36,0,0,0,1.0
+1580 Kruununmakasiini,Electricity,36,30,0,6,0,0.8333333333333334
+"1591 Etelä-Haagan kirjasto, NT",Heat,36,36,0,0,0,1.0
+"1591 Etelä-Haagan kirjasto, NT",Electricity,36,30,0,6,0,0.8333333333333334
+1597 Lpk Lauttasaaren Ankkalampi (disabloitu),Heat,36,0,0,36,0,0.0
+1597 Lpk Lauttasaaren Ankkalampi (disabloitu),Electricity,36,0,0,36,0,0.0
+1598 Jakomäen kirjasto,Heat,36,36,0,0,0,1.0
+1598 Jakomäen kirjasto,Electricity,36,36,0,0,0,1.0
+1603 Korttelitalo Merirasti,Heat,36,0,0,36,0,0.0
+1603 Korttelitalo Merirasti,Electricity,36,0,0,36,0,0.0
+"1603 Korttelitalo Merirasti (Päiväkoti Merirasti, Merilahden peruskoulu, nuorisotalo)",Heat,36,36,0,0,0,1.0
+"1603 Korttelitalo Merirasti (Päiväkoti Merirasti, Merilahden peruskoulu, nuorisotalo)",Electricity,36,31,0,5,0,0.8611111111111112
+1608 Koskelan ala-aste /Lpk Herttua,Heat,36,36,0,0,0,1.0
+1608 Koskelan ala-aste /Lpk Herttua,Electricity,36,30,0,6,0,0.8333333333333334
+1610 Laakavuoren korttelitalo/a-a/Lpk,Heat,36,36,0,0,0,1.0
+1610 Laakavuoren korttelitalo/a-a/Lpk,Electricity,36,30,0,6,0,0.8333333333333334
+"1620 Tulli- ja pakkahuone, K 11 (disabloitu)",Heat,36,6,0,30,0,0.16666666666666666
+"1620 Tulli- ja pakkahuone, K 11 (disabloitu)",Electricity,36,10,0,26,0,0.2777777777777778
+1621 Ravintola Kappeli ja lava,Heat,36,0,0,36,0,0.0
+1621 Ravintola Kappeli ja lava,Electricity,36,0,0,36,0,0.0
+1621 Ravintola Kappeli ja lava (disabloitu),Heat,36,36,0,0,0,1.0
+1621 Ravintola Kappeli ja lava (disabloitu),Electricity,36,34,0,2,0,0.9444444444444444
+1625 Hakasalmen huvila,Heat,36,0,0,36,0,0.0
+1625 Hakasalmen huvila,Electricity,36,36,0,0,0,1.0
+"1627 Kurkimäen korttelitalo, Lpk ja Lp",Heat,36,36,0,0,0,1.0
+"1627 Kurkimäen korttelitalo, Lpk ja Lp",Electricity,36,30,0,6,0,0.8333333333333334
+"1630 K 4, Elefanttikortteli",Heat,36,36,0,0,0,1.0
+"1630 K 4, Elefanttikortteli",Electricity,36,30,0,6,0,0.8333333333333334
+1637 Leikkipuisto Kesanto,Heat,36,0,0,36,0,0.0
+1637 Leikkipuisto Kesanto,Electricity,36,36,0,0,0,1.0
+1637 Lp Kesanto,Heat,36,0,0,36,0,0.0
+1637 Lp Kesanto,Electricity,36,0,0,36,0,0.0
+1644 Duunarimuseo,Heat,36,0,0,36,0,0.0
+1644 Duunarimuseo,Electricity,36,36,0,0,0,1.0
+1644 Työväen asuntomuseo,Heat,36,0,0,36,0,0.0
+1644 Työväen asuntomuseo,Electricity,36,0,0,36,0,0.0
+"1648 Kanneltalo, monitoimitalo",Heat,36,36,0,0,0,1.0
+"1648 Kanneltalo, monitoimitalo",Electricity,36,30,0,6,0,0.8333333333333334
+1650 Hoplaxskolan,Heat,36,36,0,0,0,1.0
+1650 Hoplaxskolan,Electricity,36,30,0,6,0,0.8333333333333334
+1650 Hoplaxskolan/Dh Sockenstugan,Heat,36,0,0,36,0,0.0
+1650 Hoplaxskolan/Dh Sockenstugan,Electricity,36,0,0,36,0,0.0
+"1652 Laajasalon kirj.NT ja Lpk Koulutanhua,Rppk Nuppula (disabled)",Heat,36,0,0,36,0,0.0
+"1652 Laajasalon kirj.NT ja Lpk Koulutanhua,Rppk Nuppula (disabled)",Electricity,36,0,0,36,0,0.0
+"1655 Lpk Virkkula, Ruiskumestarin talo",Heat,36,0,0,36,0,0.0
+"1655 Lpk Virkkula, Ruiskumestarin talo",Electricity,36,36,0,0,0,1.0
+"1668 Kyläsaarenkatu 8, Stara toimipiste",Heat,36,36,0,0,0,1.0
+"1668 Kyläsaarenkatu 8, Stara toimipiste",Electricity,36,30,0,6,0,0.8333333333333334
+1680 Vuosaaren telakka (disabled),Heat,36,25,0,11,0,0.6944444444444444
+1680 Vuosaaren telakka (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+1686 Ruoholahden nuorisotalo Koralli,Heat,36,35,0,1,0,0.9722222222222222
+1686 Ruoholahden nuorisotalo Koralli,Electricity,36,30,0,6,0,0.8333333333333334
+1689 Asunnottomien palvelukeskus (disabled),Heat,36,25,0,11,0,0.6944444444444444
+1689 Asunnottomien palvelukeskus (disabled),Electricity,36,26,0,10,0,0.7222222222222222
+1690 Oulunkylän seurahuone,Heat,36,36,0,0,0,1.0
+1690 Oulunkylän seurahuone,Electricity,36,30,0,6,0,0.8333333333333334
+1708 Pihlajamäen nuorisotalo,Heat,36,36,0,0,0,1.0
+1708 Pihlajamäen nuorisotalo,Electricity,36,36,0,0,0,1.0
+1713 Lasipalatsi Keskinäinen Koy (disabled),Heat,36,0,0,36,0,0.0
+1713 Lasipalatsi Keskinäinen Koy (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+"1714 Linja-autoasema, Narikka (disabled)",Heat,36,25,0,11,0,0.6944444444444444
+"1714 Linja-autoasema, Narikka (disabled)",Electricity,36,0,0,36,0,0.0
+1715 Raitiovaunumuseo,Heat,36,0,0,36,0,0.0
+1715 Raitiovaunumuseo,Electricity,36,0,0,36,0,0.0
+1715 Ratikkamuseo,Heat,36,36,0,0,0,1.0
+1715 Ratikkamuseo,Electricity,36,30,0,6,0,0.8333333333333334
+1716 Töölön virastotalo,Heat,36,36,0,0,0,1.0
+1716 Töölön virastotalo,Electricity,36,30,0,6,0,0.8333333333333334
+1720 Rikhardinkadun kirjasto,Heat,36,36,0,0,0,1.0
+1720 Rikhardinkadun kirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+1721 Lpk Aleksi ja Dh Alexia,Heat,36,36,0,0,0,1.0
+1721 Lpk Aleksi ja Dh Alexia,Electricity,36,30,0,6,0,0.8333333333333334
+1725 Jollaksen kartano,Heat,36,0,0,36,0,0.0
+1725 Jollaksen kartano,Electricity,36,0,0,36,0,0.0
+1725 Jollaksen kartano (disabled),Heat,36,0,0,36,0,0.0
+1725 Jollaksen kartano (disabled),Electricity,36,9,1,26,0,0.2777777777777778
+1729 Lpk Luotsi/Seilorit,Heat,36,36,0,0,0,1.0
+1729 Lpk Luotsi/Seilorit,Electricity,36,36,0,0,0,1.0
+"1730 Betania-talo, Lpk Meripirtti",Heat,36,32,4,0,0,1.0
+"1730 Betania-talo, Lpk Meripirtti",Electricity,36,27,9,0,0,1.0
+"1731 Minervankatu 3, asuinrakennus (disabled)",Heat,36,29,0,7,0,0.8055555555555556
+"1731 Minervankatu 3, asuinrakennus (disabled)",Electricity,36,1,0,35,0,0.027777777777777776
+1737 Liikenteenvalvontakeskus,Heat,36,0,0,36,0,0.0
+1737 Liikenteenvalvontakeskus,Electricity,36,0,0,36,0,0.0
+"1737 Liikenteenvalvontakeskus, 57979 valvontakeskus",Heat,36,0,0,36,0,0.0
+"1737 Liikenteenvalvontakeskus, 57979 valvontakeskus",Electricity,36,0,0,36,0,0.0
+1739 Länsi-Helsingin Musiikkiopisto,Heat,36,0,0,36,0,0.0
+1739 Länsi-Helsingin Musiikkiopisto,Electricity,36,0,0,36,0,0.0
+1739 Länsi-Helsingin musiikkiopisto/Nuottapolku  11,Heat,36,36,0,0,0,1.0
+1739 Länsi-Helsingin musiikkiopisto/Nuottapolku  11,Electricity,36,30,0,6,0,0.8333333333333334
+1740 Nurkkatien monitoimitalo,Heat,36,0,0,36,0,0.0
+1740 Nurkkatien monitoimitalo,Electricity,36,0,0,36,0,0.0
+1740 Nurkkatien monitoimitalo (Puistolanraitin koulu/Päiväkoti Nurkka/LP Nurkka),Heat,36,36,0,0,0,1.0
+1740 Nurkkatien monitoimitalo (Puistolanraitin koulu/Päiväkoti Nurkka/LP Nurkka),Electricity,36,30,0,6,0,0.8333333333333334
+1741 Grundskolan Norsen Kronohagen-enheten/Lpk Virkkula,Heat,36,36,0,0,0,1.0
+1741 Grundskolan Norsen Kronohagen-enheten/Lpk Virkkula,Electricity,36,30,0,6,0,0.8333333333333334
+"1746 Lauttasaaren NT, kirjasto, lpk",Heat,36,0,0,36,0,0.0
+"1746 Lauttasaaren NT, kirjasto, lpk",Electricity,36,0,0,36,0,0.0
+"1746 Lauttasaaren kirjasto, nuorisotalo ja Kielikylpy lpk Sälen",Heat,36,36,0,0,0,1.0
+"1746 Lauttasaaren kirjasto, nuorisotalo ja Kielikylpy lpk Sälen",Electricity,36,30,0,6,0,0.8333333333333334
+1752 Malmitalo,Heat,36,36,0,0,0,1.0
+1752 Malmitalo,Electricity,36,30,0,6,0,0.8333333333333334
+1753 Entinen Lpk Pelimanni ja as. rakennus Purkuun 2025,Heat,36,33,0,3,0,0.9166666666666666
+1753 Entinen Lpk Pelimanni ja as. rakennus Purkuun 2025,Electricity,36,35,0,1,0,0.9722222222222222
+1753 Lpk Pelimanni/Pelimannintie 16,Heat,36,0,0,36,0,0.0
+1753 Lpk Pelimanni/Pelimannintie 16,Electricity,36,0,0,36,0,0.0
+1755 Lpk Pihlaja,Heat,36,36,0,0,0,1.0
+1755 Lpk Pihlaja,Electricity,36,30,0,6,0,0.8333333333333334
+"1761 K30, Leijonakortteli",Heat,36,36,0,0,0,1.0
+"1761 K30, Leijonakortteli",Electricity,36,30,0,6,0,0.8333333333333334
+"1764 K31, Sarvikuono kortteli",Heat,36,36,0,0,0,1.0
+"1764 K31, Sarvikuono kortteli",Electricity,36,30,0,6,0,0.8333333333333334
+"1769 K32, Kluuvin virastotalo",Heat,36,0,0,36,0,0.0
+"1769 K32, Kluuvin virastotalo",Electricity,36,0,0,36,0,0.0
+1769 Kluuvin virastotalo / K 32,Heat,36,36,0,0,0,1.0
+1769 Kluuvin virastotalo / K 32,Electricity,36,31,4,0,1,0.9722222222222222
+1771 Pohjoiskaari  50 (disabloitu),Heat,36,0,0,36,0,0.0
+1771 Pohjoiskaari  50 (disabloitu),Electricity,36,0,0,36,0,0.0
+1772 Pohjolankatu 3 (disabled),Heat,36,0,0,36,0,0.0
+1772 Pohjolankatu 3 (disabled),Electricity,36,0,0,36,0,0.0
+"1793 Vallilan kirjasto, Lpk Runo",Heat,36,36,0,0,0,1.0
+"1793 Vallilan kirjasto, Lpk Runo",Electricity,36,30,0,6,0,0.8333333333333334
+1801 Lpk Munkkivuori /NT,Heat,36,36,0,0,0,1.0
+1801 Lpk Munkkivuori /NT,Electricity,36,30,0,6,0,0.8333333333333334
+1804 Riihenkulma 2/Vanha Helsingintie 2,Heat,36,0,0,36,0,0.0
+1804 Riihenkulma 2/Vanha Helsingintie 2,Electricity,36,0,0,36,0,0.0
+"1805 Konalan ala-asteen koulu, NT",Heat,36,36,0,0,0,1.0
+"1805 Konalan ala-asteen koulu, NT",Electricity,36,30,0,6,0,0.8333333333333334
+1812 Kulttuurikeskus Stoa,Heat,36,36,0,0,0,1.0
+1812 Kulttuurikeskus Stoa,Electricity,36,30,0,6,0,0.8333333333333334
+1825 Kahvila ja konservointirakennus (disabled),Heat,36,0,0,36,0,0.0
+1825 Kahvila ja konservointirakennus (disabled),Electricity,36,0,0,36,0,0.0
+1826 Taidemuseo (disabled),Heat,36,0,0,36,0,0.0
+1826 Taidemuseo (disabled),Electricity,36,0,0,36,0,0.0
+1832 Lpk Tammi/Metsolan ala-asteen koulu,Heat,36,36,0,0,0,1.0
+1832 Lpk Tammi/Metsolan ala-asteen koulu,Electricity,36,30,0,6,0,0.8333333333333334
+1833 Lpk Kotilo (disabled),Heat,36,16,3,17,0,0.5277777777777778
+1833 Lpk Kotilo (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+1838 Lp Piika,Heat,36,36,0,0,0,1.0
+1838 Lp Piika,Electricity,36,25,0,11,0,0.6944444444444444
+1841 Lpk Suursuo (disabled),Heat,36,0,0,36,0,0.0
+1841 Lpk Suursuo (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+1862 Kallion virastotalo,Heat,36,36,0,0,0,1.0
+1862 Kallion virastotalo,Electricity,36,29,0,7,0,0.8055555555555556
+1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano,Heat,36,36,0,0,0,1.0
+1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano,Electricity,36,30,0,6,0,0.8333333333333334
+1890 Taidetalo,Heat,36,0,0,36,0,0.0
+1890 Taidetalo,Electricity,36,0,0,36,0,0.0
+"1890 Taidetalo, 16462 taidetalo",Heat,36,0,0,36,0,0.0
+"1890 Taidetalo, 16462 taidetalo",Electricity,36,0,0,36,0,0.0
+1892 Toimintakeskus Cäpsä,Heat,36,35,0,1,0,0.9722222222222222
+1892 Toimintakeskus Cäpsä,Electricity,36,30,0,6,0,0.8333333333333334
+1918 Eläintarhanhuvila 14 (disabled),Heat,36,0,0,36,0,0.0
+1918 Eläintarhanhuvila 14 (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+"1939 Vironniemen toimitalo, hammashoitola, kotihoito",Heat,36,36,0,0,0,1.0
+"1939 Vironniemen toimitalo, hammashoitola, kotihoito",Electricity,36,36,0,0,0,1.0
+"1940 Käpylän kirjasto, Lpk Alku",Heat,36,36,0,0,0,1.0
+"1940 Käpylän kirjasto, Lpk Alku",Electricity,36,30,0,6,0,0.8333333333333334
+"1952 Munkkiniemen kirjasto, NT ja Rppk Svanen",Heat,36,29,0,7,0,0.8055555555555556
+"1952 Munkkiniemen kirjasto, NT ja Rppk Svanen",Electricity,36,29,0,7,0,0.8055555555555556
+1956 Hoitokoti Sillanpirtti,Heat,36,0,0,36,0,0.0
+1956 Hoitokoti Sillanpirtti,Electricity,36,0,0,36,0,0.0
+1959 Lpk Luotsi,Heat,36,36,0,0,0,1.0
+1959 Lpk Luotsi,Electricity,36,36,0,0,0,1.0
+1967 Tuomarinkylän kartano/Ylläpito,Heat,36,35,0,0,1,0.9722222222222222
+1967 Tuomarinkylän kartano/Ylläpito,Electricity,36,30,0,6,0,0.8333333333333334
+1980 Steinerpäiväkoti Aurinkoinen,Heat,36,0,0,36,0,0.0
+1980 Steinerpäiväkoti Aurinkoinen,Electricity,36,0,0,36,0,0.0
+"1980 Steinerpäiväkoti Aurinkoinen, 34979 päärakennus",Heat,36,0,0,36,0,0.0
+"1980 Steinerpäiväkoti Aurinkoinen, 34979 päärakennus",Electricity,36,36,0,0,0,1.0
+1982 Lasten liikennekaupunki,Heat,36,0,0,36,0,0.0
+1982 Lasten liikennekaupunki,Electricity,36,36,0,0,0,1.0
+1984 Niskala (disabled),Heat,36,0,0,36,0,0.0
+1984 Niskala (disabled),Electricity,36,3,7,26,0,0.2777777777777778
+"1988 Seikkailutalo Nuta, Bardoft",Heat,36,0,0,36,0,0.0
+"1988 Seikkailutalo Nuta, Bardoft",Electricity,36,0,0,36,0,0.0
+"1988 Seikkailutalo Nuta, Bardoft, 41931 Bardoft",Heat,36,0,0,36,0,0.0
+"1988 Seikkailutalo Nuta, Bardoft, 41931 Bardoft",Electricity,36,36,0,0,0,1.0
+1991 Vuorilahden kurssikeskus (disabled),Heat,36,25,0,11,0,0.6944444444444444
+1991 Vuorilahden kurssikeskus (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+1997 Riveliniemi (disabled),Heat,36,0,0,36,0,0.0
+1997 Riveliniemi (disabled),Electricity,36,0,0,36,0,0.0
+"2016 Nordsjö-Rastis lågstadie, Dh Rastis",Heat,36,36,0,0,0,1.0
+"2016 Nordsjö-Rastis lågstadie, Dh Rastis",Electricity,36,30,0,6,0,0.8333333333333334
+2042 Voimalamuseo,Heat,36,36,0,0,0,1.0
+2042 Voimalamuseo,Electricity,36,30,0,6,0,0.8333333333333334
+2059 Liikuntamylly,Heat,36,36,0,0,0,1.0
+2059 Liikuntamylly,Electricity,36,30,0,6,0,0.8333333333333334
+2060 Yliskylän kartano (disabled),Heat,36,0,0,36,0,0.0
+2060 Yliskylän kartano (disabled),Electricity,36,0,0,36,0,0.0
+2068 Meriharjun luontotalo,Heat,36,0,0,36,0,0.0
+2068 Meriharjun luontotalo,Electricity,36,0,0,36,0,0.0
+"2068 Meriharjun luontotalo, 42026 päärakennus",Heat,36,0,0,36,0,0.0
+"2068 Meriharjun luontotalo, 42026 päärakennus",Electricity,36,36,0,0,0,1.0
+2070 Sophie Mannerheimin koulu/Välskärin,Heat,36,0,0,36,0,0.0
+2070 Sophie Mannerheimin koulu/Välskärin,Electricity,36,0,0,36,0,0.0
+"2070 rak.26, HUS/Hallinto, 3194 Rakennus 26",Heat,36,0,0,36,0,0.0
+"2070 rak.26, HUS/Hallinto, 3194 Rakennus 26",Electricity,36,11,0,25,0,0.3055555555555556
+2100 Kallahden nuorisotalo,Heat,36,36,0,0,0,1.0
+2100 Kallahden nuorisotalo,Electricity,36,30,0,6,0,0.8333333333333334
+2103 Puuskarinteen väestönsuoja (disabled),Heat,36,0,0,36,0,0.0
+2103 Puuskarinteen väestönsuoja (disabled),Electricity,36,0,0,36,0,0.0
+2105 Asukas- ja nuorisotalo Ankkuri (disabled),Heat,36,25,0,11,0,0.6944444444444444
+2105 Asukas- ja nuorisotalo Ankkuri (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+2120 Mäntymäenkentän olympiarakennus (disabled),Heat,36,0,0,36,0,0.0
+2120 Mäntymäenkentän olympiarakennus (disabled),Electricity,36,0,10,26,0,0.2777777777777778
+2123 Lpk Pakilan lastenpaikka,Heat,36,36,0,0,0,1.0
+2123 Lpk Pakilan lastenpaikka,Electricity,36,30,0,6,0,0.8333333333333334
+2127 Katariina Saksilaisen katu 5,Heat,36,0,0,36,0,0.0
+2127 Katariina Saksilaisen katu 5,Electricity,36,0,0,36,0,0.0
+"2127 Katariina Saksilaisen katu 5, 16398 rak 001",Heat,36,0,0,36,0,0.0
+"2127 Katariina Saksilaisen katu 5, 16398 rak 001",Electricity,36,0,0,36,0,0.0
+2128 Kallion kirjasto,Heat,36,36,0,0,0,1.0
+2128 Kallion kirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+2133 Mielenterveysyhdistys Helmi,Heat,36,0,0,36,0,0.0
+2133 Mielenterveysyhdistys Helmi,Electricity,36,0,0,36,0,0.0
+"2133 Mielenterveysyhdistys Helmi, 3948 Helmi ry",Heat,36,0,0,36,0,0.0
+"2133 Mielenterveysyhdistys Helmi, 3948 Helmi ry",Electricity,36,10,0,26,0,0.2777777777777778
+2145 Lpk Kissankello,Heat,36,36,0,0,0,1.0
+2145 Lpk Kissankello,Electricity,36,30,0,6,0,0.8333333333333334
+2157 Puustellinpolku 15 / Piianpolku 7 (disabled),Heat,36,0,0,36,0,0.0
+2157 Puustellinpolku 15 / Piianpolku 7 (disabled),Electricity,36,0,0,36,0,0.0
+"2166 Mechelininkatu 1c, vanha päiväkotirakennus",Heat,36,0,0,36,0,0.0
+"2166 Mechelininkatu 1c, vanha päiväkotirakennus",Electricity,36,0,0,36,0,0.0
+"2166 Mechelininkatu 1c, vanha päiväkotirakennus, 915 päiväkotirakennus Rak 008",Heat,36,0,0,36,0,0.0
+"2166 Mechelininkatu 1c, vanha päiväkotirakennus, 915 päiväkotirakennus Rak 008",Electricity,36,0,0,36,0,0.0
+2167 Lpk Vikkeri,Heat,36,0,0,36,0,0.0
+2167 Lpk Vikkeri,Electricity,36,0,0,36,0,0.0
+2167 Päiväkoti Vikkeri,Heat,36,36,0,0,0,1.0
+2167 Päiväkoti Vikkeri,Electricity,36,30,0,6,0,0.8333333333333334
+"2169 Roihuvuoren aa, Marjaniemen koulu",Heat,36,0,0,36,0,0.0
+"2169 Roihuvuoren aa, Marjaniemen koulu",Electricity,36,10,0,26,0,0.2777777777777778
+2177 Lpk Toivo,Heat,36,35,0,1,0,0.9722222222222222
+2177 Lpk Toivo,Electricity,36,30,0,6,0,0.8333333333333334
+2179 Lpk Aalto,Heat,36,36,0,0,0,1.0
+2179 Lpk Aalto,Electricity,36,30,0,6,0,0.8333333333333334
+2182 Lpk Inkivääri,Heat,36,36,0,0,0,1.0
+2182 Lpk Inkivääri,Electricity,36,30,0,6,0,0.8333333333333334
+2183 Latokartanon peruskoulu,Heat,36,36,0,0,0,1.0
+2183 Latokartanon peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+2184 Myllypuron terveys- ja hyvinvointikeskus,Heat,36,36,0,0,0,1.0
+2184 Myllypuron terveys- ja hyvinvointikeskus,Electricity,36,30,0,6,0,0.8333333333333334
+2184 Myllypuron terveysasema,Heat,36,0,0,36,0,0.0
+2184 Myllypuron terveysasema,Electricity,36,0,0,36,0,0.0
+"2186 Lpk Ilomäki, Lp Kiiltotähti",Heat,36,36,0,0,0,1.0
+"2186 Lpk Ilomäki, Lp Kiiltotähti",Electricity,36,30,0,6,0,0.8333333333333334
+2187 Viikin nuorisotalo,Heat,36,36,0,0,0,1.0
+2187 Viikin nuorisotalo,Electricity,36,30,0,6,0,0.8333333333333334
+2194 Lp Isonneva,Heat,36,36,0,0,0,1.0
+2194 Lp Isonneva,Electricity,36,30,0,6,0,0.8333333333333334
+2195 Lpk Laajasuo,Heat,36,36,0,0,0,1.0
+2195 Lpk Laajasuo,Electricity,36,30,0,6,0,0.8333333333333334
+2196 Lpk Honkasuo,Heat,36,36,0,0,0,1.0
+2196 Lpk Honkasuo,Electricity,36,26,0,10,0,0.7222222222222222
+2203 Stadin am op/Teollisuuskatu 23,Heat,36,36,0,0,0,1.0
+2203 Stadin am op/Teollisuuskatu 23,Electricity,36,30,0,6,0,0.8333333333333334
+2211 Aino Acktén huvila (disabled),Heat,36,0,0,36,0,0.0
+2211 Aino Acktén huvila (disabled),Electricity,36,0,0,36,0,0.0
+"2212 Tullisaari, Stara toimipiste",Heat,36,0,0,36,0,0.0
+"2212 Tullisaari, Stara toimipiste",Electricity,36,36,0,0,0,1.0
+2222 Lpk Telkkä,Heat,36,0,0,36,0,0.0
+2222 Lpk Telkkä,Electricity,36,0,0,36,0,0.0
+2222 Väistötila Paviljonki 60126,Heat,36,0,0,36,0,0.0
+2222 Väistötila Paviljonki 60126,Electricity,36,22,0,14,0,0.6111111111111112
+2227 Kivitorpan kentän väistötilat,Heat,36,0,0,36,0,0.0
+2227 Kivitorpan kentän väistötilat,Electricity,36,36,0,0,0,1.0
+2228 Lpk Lauttasaari/Dh Drumsö,Heat,36,36,0,0,0,1.0
+2228 Lpk Lauttasaari/Dh Drumsö,Electricity,36,30,0,6,0,0.8333333333333334
+2233 Lpk Myllynratas,Heat,36,0,0,36,0,0.0
+2233 Lpk Myllynratas,Electricity,36,0,0,36,0,0.0
+2233 Päiväkoti Myllynratas,Heat,36,0,0,36,0,0.0
+2233 Päiväkoti Myllynratas,Electricity,36,36,0,0,0,1.0
+"2239 Kaisaniemen paviljonki / Päiväkoti Vironniemi, väistö",Heat,36,0,0,36,0,0.0
+"2239 Kaisaniemen paviljonki / Päiväkoti Vironniemi, väistö",Electricity,36,31,1,4,0,0.8888888888888888
+2239 Väistötila Kaisaniemen aa,Heat,36,0,0,36,0,0.0
+2239 Väistötila Kaisaniemen aa,Electricity,36,0,0,36,0,0.0
+2241 Nuorten liikennekoulutusalue,Heat,36,0,0,36,0,0.0
+2241 Nuorten liikennekoulutusalue,Electricity,36,36,0,0,0,1.0
+2247 Tukkutori,Heat,36,36,0,0,0,1.0
+2247 Tukkutori,Electricity,36,30,0,6,0,0.8333333333333334
+2252 K 6 makasiini (disabled),Heat,36,0,0,36,0,0.0
+2252 K 6 makasiini (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+"2254 K 10, Viking-talo Katajanokka",Heat,36,31,0,5,0,0.8611111111111112
+"2254 K 10, Viking-talo Katajanokka",Electricity,36,0,0,36,0,0.0
+2254 Viking-talo K 10,Heat,36,0,0,36,0,0.0
+2254 Viking-talo K 10,Electricity,36,0,0,36,0,0.0
+2256 Vuosaari eteläinen väestönsuoja,Heat,36,36,0,0,0,1.0
+2256 Vuosaari eteläinen väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+2257 Vuosaaren pohjoinen väestönsuoja,Heat,36,36,0,0,0,1.0
+2257 Vuosaaren pohjoinen väestönsuoja,Electricity,36,31,0,5,0,0.8611111111111112
+2259 Tuomarinkylän ns. piirikeskus,Heat,36,36,0,0,0,1.0
+2259 Tuomarinkylän ns. piirikeskus,Electricity,36,30,0,6,0,0.8333333333333334
+2264 Melkinlaiturin koulu ja päiväkoti,Heat,36,0,0,36,0,0.0
+2264 Melkinlaiturin koulu ja päiväkoti,Electricity,36,0,0,36,0,0.0
+2272 Kannelmäen peruskoulu ja päiväkoti Kuninkaantammi,Heat,36,0,0,36,0,0.0
+2272 Kannelmäen peruskoulu ja päiväkoti Kuninkaantammi,Electricity,36,30,0,6,0,0.8333333333333334
+"2273 Grönavillan, Telkkäkuja 11 (disabled)",Heat,36,0,0,36,0,0.0
+"2273 Grönavillan, Telkkäkuja 11 (disabled)",Electricity,36,0,0,36,0,0.0
+2282 Pasilan peruskoulu ja Päiväkoti Aurinkokello,Heat,36,0,0,36,0,0.0
+2282 Pasilan peruskoulu ja Päiväkoti Aurinkokello,Electricity,36,6,0,30,0,0.16666666666666666
+2283 Lpk Lapinmäki,Heat,36,36,0,0,0,1.0
+2283 Lpk Lapinmäki,Electricity,36,30,0,6,0,0.8333333333333334
+2284 Päiväkoti Korento/Daghemmet Humla,Heat,36,36,0,0,0,1.0
+2284 Päiväkoti Korento/Daghemmet Humla,Electricity,36,30,0,6,0,0.8333333333333334
+2285 Päiväkoti Aada ja leikkipuisto Ida,Heat,36,36,0,0,0,1.0
+2285 Päiväkoti Aada ja leikkipuisto Ida,Electricity,36,30,0,6,0,0.8333333333333334
+2286 Lpk Longinoja ja Lp Filpus,Heat,36,0,0,36,0,0.0
+2286 Lpk Longinoja ja Lp Filpus,Electricity,36,0,0,36,0,0.0
+2286 Päiväkoti Longinoja ja leikkipuisto Filpus,Heat,36,36,0,0,0,1.0
+2286 Päiväkoti Longinoja ja leikkipuisto Filpus,Electricity,36,24,0,12,0,0.6666666666666666
+2287 Lpk Lasten Kartano/Malmink. NT,Heat,36,0,0,36,0,0.0
+2287 Lpk Lasten Kartano/Malmink. NT,Electricity,36,0,0,36,0,0.0
+"2287 Lpk Lasten Kartano/Malminkartanon nuorisotalo, 67659 Päiväkotirakennus",Heat,36,36,0,0,0,1.0
+"2287 Lpk Lasten Kartano/Malminkartanon nuorisotalo, 67659 Päiväkotirakennus",Electricity,36,30,0,6,0,0.8333333333333334
+2291 Staran ja Kuvan Vuosaaren tukikohta,Heat,36,36,0,0,0,1.0
+2291 Staran ja Kuvan Vuosaaren tukikohta,Electricity,36,30,0,6,0,0.8333333333333334
+2291 Staran ja Liv:n Vuosaaren tukikohta,Heat,36,0,0,36,0,0.0
+2291 Staran ja Liv:n Vuosaaren tukikohta,Electricity,36,0,0,36,0,0.0
+2292 Päiväkoti Aurinkokallio,Heat,36,0,0,36,0,0.0
+2292 Päiväkoti Aurinkokallio,Electricity,36,0,0,36,0,0.0
+2293 Lpk Nuotti,Heat,36,0,0,36,0,0.0
+2293 Lpk Nuotti,Electricity,36,0,0,36,0,0.0
+2293 Päiväkoti Nuotti (Pieksupolku 5 A),Heat,36,26,0,10,0,0.7222222222222222
+2293 Päiväkoti Nuotti (Pieksupolku 5 A),Electricity,36,24,0,12,0,0.6666666666666666
+2296 Lasihalli Hakaniemen torilla,Heat,36,0,0,36,0,0.0
+2296 Lasihalli Hakaniemen torilla,Electricity,36,9,0,27,0,0.25
+2299 Malmin lentoaseman päärakennus,Heat,36,0,0,36,0,0.0
+2299 Malmin lentoaseman päärakennus,Electricity,36,0,0,36,0,0.0
+2306 Rastilan kartano (disabled),Heat,36,34,0,0,2,0.9444444444444444
+2306 Rastilan kartano (disabled),Electricity,36,6,0,30,0,0.16666666666666666
+2307 Lp Lohikäärmeenpuisto/Uusi korvaava,Heat,36,36,0,0,0,1.0
+2307 Lp Lohikäärmeenpuisto/Uusi korvaava,Electricity,36,0,0,36,0,0.0
+2308 Lp Brahe/Uusi korvaava,Heat,36,0,0,36,0,0.0
+2308 Lp Brahe/Uusi korvaava,Electricity,36,0,0,36,0,0.0
+2309 Leikkipuisto Kotinummi,Heat,36,36,0,0,0,1.0
+2309 Leikkipuisto Kotinummi,Electricity,36,32,0,4,0,0.8888888888888888
+"2309 Leikkipuisto Kotinummi, 68121 Leikkipuistorakennus 001",Heat,36,0,0,36,0,0.0
+"2309 Leikkipuisto Kotinummi, 68121 Leikkipuistorakennus 001",Electricity,36,0,0,36,0,0.0
+2314 Helsingin kielilukio,Heat,36,0,0,36,0,0.0
+2314 Helsingin kielilukio,Electricity,36,0,0,36,0,0.0
+2316 Lpk Kumpupilvi,Heat,36,36,0,0,0,1.0
+2316 Lpk Kumpupilvi,Electricity,36,32,0,4,0,0.8888888888888888
+2317 Lpk Kaarelanraitti ja pk luokat 1-2/Uusi korvaava,Heat,36,36,0,0,0,1.0
+2317 Lpk Kaarelanraitti ja pk luokat 1-2/Uusi korvaava,Electricity,36,24,0,12,0,0.6666666666666666
+2318 Lpk Vaapukka ja Roihuv. a-a Marjaniemen toimit.,Heat,36,0,0,36,0,0.0
+2318 Lpk Vaapukka ja Roihuv. a-a Marjaniemen toimit.,Electricity,36,0,0,36,0,0.0
+"2318 Lpk Vaapukka ja Roihuv. a-a Marjaniemen toimit., 69209 Päärakennus päiväkoti ja koulu",Heat,36,36,0,0,0,1.0
+"2318 Lpk Vaapukka ja Roihuv. a-a Marjaniemen toimit., 69209 Päärakennus päiväkoti ja koulu",Electricity,36,36,0,0,0,1.0
+2319 Pakilan ala-aste luokat 1-2 ja Lpk Eloisa,Heat,36,0,0,36,0,0.0
+2319 Pakilan ala-aste luokat 1-2 ja Lpk Eloisa,Electricity,36,0,0,36,0,0.0
+2319 Pakilan peruskoulu (luokat 1.-2.) ja päiväkoti Eloisa,Heat,36,0,0,36,0,0.0
+2319 Pakilan peruskoulu (luokat 1.-2.) ja päiväkoti Eloisa,Electricity,36,24,0,12,0,0.6666666666666666
+2320 Päiväkoti Tunturi,Heat,36,0,0,36,0,0.0
+2320 Päiväkoti Tunturi,Electricity,36,18,0,18,0,0.5
+2323 Maatullin ala-aste ja päiväkoti/Uusi korvaava,Heat,36,23,13,0,0,1.0
+2323 Maatullin ala-aste ja päiväkoti/Uusi korvaava,Electricity,36,15,0,21,0,0.4166666666666667
+2324 Päiväkoti Postiljooni,Heat,36,0,0,36,0,0.0
+2324 Päiväkoti Postiljooni,Electricity,36,0,0,36,0,0.0
+2326 Staran merellinen tukikohta/PO,Heat,36,0,0,36,0,0.0
+2326 Staran merellinen tukikohta/PO,Electricity,36,0,0,36,0,0.0
+"2326 Staran merellinen tukikohta/PO, 999564 Staran tukikohta",Heat,36,0,0,36,0,0.0
+"2326 Staran merellinen tukikohta/PO, 999564 Staran tukikohta",Electricity,36,0,0,36,0,0.0
+2330 Lpk Louhikko,Heat,36,0,0,36,0,0.0
+2330 Lpk Louhikko,Electricity,36,0,0,36,0,0.0
+2330 Päiväkoti Louhikko,Heat,36,34,0,0,2,0.9444444444444444
+2330 Päiväkoti Louhikko,Electricity,36,32,0,4,0,0.8888888888888888
+2333 Lpk Kukkaniitty (Uusi korvaava),Heat,36,36,0,0,0,1.0
+2333 Lpk Kukkaniitty (Uusi korvaava),Electricity,36,32,0,4,0,0.8888888888888888
+2339 Lpk Timotei Lisätila,Heat,36,0,0,36,0,0.0
+2339 Lpk Timotei Lisätila,Electricity,36,0,0,36,0,0.0
+"2339 Lpk Timotei Lisätila, 67060 Moduulipäiväkoti rak 001",Heat,36,0,0,36,0,0.0
+"2339 Lpk Timotei Lisätila, 67060 Moduulipäiväkoti rak 001",Electricity,36,10,0,26,0,0.2777777777777778
+2342 Lpk Soittaja,Heat,36,0,0,36,0,0.0
+2342 Lpk Soittaja,Electricity,36,24,0,12,0,0.6666666666666666
+2347 Lpk Sompasaari,Heat,36,35,1,0,0,1.0
+2347 Lpk Sompasaari,Electricity,36,25,0,11,0,0.6944444444444444
+2349 Hyvösen lastenkoti (Myrskylänkuja 1),Heat,36,0,0,36,0,0.0
+2349 Hyvösen lastenkoti (Myrskylänkuja 1),Electricity,36,0,0,36,0,0.0
+2351 Lpk Pitäjänmäen lisätilat,Heat,36,0,0,36,0,0.0
+2351 Lpk Pitäjänmäen lisätilat,Electricity,36,0,0,36,0,0.0
+"2351 Lpk Pitäjänmäen lisätilat, 66962 lpk Pitäjänmäen lisätila",Heat,36,0,0,36,0,0.0
+"2351 Lpk Pitäjänmäen lisätilat, 66962 lpk Pitäjänmäen lisätila",Electricity,36,0,0,36,0,0.0
+"2351 Päiväkoti Mestarin lisätilat, paviljonki",Heat,36,36,0,0,0,1.0
+"2351 Päiväkoti Mestarin lisätilat, paviljonki",Electricity,36,11,0,25,0,0.3055555555555556
+2352 Lpk oulunkylän lisätilat,Heat,36,31,0,5,0,0.8611111111111112
+2352 Lpk oulunkylän lisätilat,Electricity,36,10,0,25,1,0.2777777777777778
+2354 Daghemmet Elka ja Päiväkoti Riihitonttu,Heat,36,8,2,26,0,0.2777777777777778
+2354 Daghemmet Elka ja Päiväkoti Riihitonttu,Electricity,36,6,0,30,0,0.16666666666666666
+"2355 Lpk Immola, Dh Staffan, Pukinmäenkaaren pk ja Lp",Heat,36,29,0,7,0,0.8055555555555556
+"2355 Lpk Immola, Dh Staffan, Pukinmäenkaaren pk ja Lp",Electricity,36,29,0,7,0,0.8055555555555556
+"2355 Lpk Immola, Dh Staffan, Pukinmäenkaaren pk ja Lp, 68090 Rak 001, Lpk Immola ja Lp Tervapääsky",Heat,36,0,0,36,0,0.0
+"2355 Lpk Immola, Dh Staffan, Pukinmäenkaaren pk ja Lp, 68090 Rak 001, Lpk Immola ja Lp Tervapääsky",Electricity,36,0,0,36,0,0.0
+"2363 Lpk Kulosaari, dh Domus ja Kulosaaren ala-aste",Heat,36,0,0,36,0,0.0
+"2363 Lpk Kulosaari, dh Domus ja Kulosaaren ala-aste",Electricity,36,0,0,36,0,0.0
+"2363 Lpk Kulosaari, dh Domus ja Kulosaaren ala-aste, 68232 Paviljonkipäiväkoti Kulosaari Rak 001",Heat,36,0,0,36,0,0.0
+"2363 Lpk Kulosaari, dh Domus ja Kulosaaren ala-aste, 68232 Paviljonkipäiväkoti Kulosaari Rak 001",Electricity,36,0,0,36,0,0.0
+2366 Lpk Perhonen/uusi korvaava,Heat,36,0,0,36,0,0.0
+2366 Lpk Perhonen/uusi korvaava,Electricity,36,0,0,36,0,0.0
+2369 Kontulan pelastusasema,Heat,36,0,0,36,0,0.0
+2369 Kontulan pelastusasema,Electricity,36,0,0,36,0,0.0
+2384 Kottby LG,Heat,36,0,0,36,0,0.0
+2384 Kottby LG,Electricity,36,0,0,36,0,0.0
+2384 Kottby grundskola/Uusi korvaava,Heat,36,0,0,36,0,0.0
+2384 Kottby grundskola/Uusi korvaava,Electricity,36,0,0,36,0,0.0
+2400 Johanneksen kentän huoltorakennus,Heat,36,0,0,36,0,0.0
+2400 Johanneksen kentän huoltorakennus,Electricity,36,0,0,36,0,0.0
+2402 Pikku-Finlandia,Heat,36,0,0,36,0,0.0
+2402 Pikku-Finlandia,Electricity,36,0,0,36,0,0.0
+2412 LP Mellunmäki,Heat,36,0,0,36,0,0.0
+2412 LP Mellunmäki,Electricity,36,24,0,12,0,0.6666666666666666
+2415 Lp Seppä,Heat,36,0,0,36,0,0.0
+2415 Lp Seppä,Electricity,36,0,0,36,0,0.0
+2416 Lp Trumpetti/Uusi korvaava,Heat,36,0,0,36,0,0.0
+2416 Lp Trumpetti/Uusi korvaava,Electricity,36,36,0,0,0,1.0
+2418 Päiväkoti Ariel,Heat,36,0,0,36,0,0.0
+2418 Päiväkoti Ariel,Electricity,36,12,0,24,0,0.3333333333333333
+2424 Lp Rusthollari,Heat,36,0,0,36,0,0.0
+2424 Lp Rusthollari,Electricity,36,24,0,12,0,0.6666666666666666
+"2438 Keskitetyt vainajatilat, Malmin hautausmaa",Heat,36,0,0,36,0,0.0
+"2438 Keskitetyt vainajatilat, Malmin hautausmaa",Electricity,36,0,0,36,0,0.0
+2491 Merirasti-kappeli,Heat,36,0,0,36,0,0.0
+2491 Merirasti-kappeli,Electricity,36,0,0,36,0,0.0
+"29582 tsto 004, Toimistorakennus",Heat,36,0,0,36,0,0.0
+"29582 tsto 004, Toimistorakennus",Electricity,36,0,0,36,0,0.0
+"3193 Sturenkatu 8, asuin- ja toimitilarakennus (disabled)",Heat,36,25,0,11,0,0.6944444444444444
+"3193 Sturenkatu 8, asuin- ja toimitilarakennus (disabled)",Electricity,36,9,0,26,1,0.25
+3290 Helsingin Sähkötalo Koy,Heat,36,0,0,36,0,0.0
+3290 Helsingin Sähkötalo Koy,Electricity,36,0,0,36,0,0.0
+"3290 Helsingin Sähkötalo Koy, 950 Helsingin Sähkötalo Koy",Heat,36,1,0,35,0,0.027777777777777776
+"3290 Helsingin Sähkötalo Koy, 950 Helsingin Sähkötalo Koy",Electricity,36,0,0,36,0,0.0
+3311 Myllypuron Kampus Koy,Heat,36,0,0,36,0,0.0
+3311 Myllypuron Kampus Koy,Electricity,36,0,0,36,0,0.0
+"3311 Myllypuron Kampus Koy, 64270 kampusrakennus",Heat,36,36,0,0,0,1.0
+"3311 Myllypuron Kampus Koy, 64270 kampusrakennus",Electricity,36,30,0,6,0,0.8333333333333334
+3457 Töölön kisahalli,Heat,36,0,0,36,0,0.0
+3457 Töölön kisahalli,Electricity,36,36,0,0,0,1.0
+34991 Haagan urheilukenttä pukusuoja,Heat,36,0,0,36,0,0.0
+34991 Haagan urheilukenttä pukusuoja,Electricity,36,27,0,9,0,0.75
+3504 Helsingin Tennispalatsi Koy,Heat,36,36,0,0,0,1.0
+3504 Helsingin Tennispalatsi Koy,Electricity,36,29,0,6,1,0.8055555555555556
+3505 Meritalo/Lpk Haukka/lp Haukka,Heat,36,0,0,36,0,0.0
+3505 Meritalo/Lpk Haukka/lp Haukka,Electricity,36,0,0,36,0,0.0
+3505 Stadin ammattiopisto/Meritalo (Kiinteistö Oy Haapaniemenkatu 7-9),Heat,36,0,36,0,0,1.0
+3505 Stadin ammattiopisto/Meritalo (Kiinteistö Oy Haapaniemenkatu 7-9),Electricity,36,7,0,29,0,0.19444444444444445
+"3507 Hanuripolku 3, Päiväkoti Les Galopins",Heat,36,22,0,14,0,0.6111111111111112
+"3507 Hanuripolku 3, Päiväkoti Les Galopins",Electricity,36,19,0,17,0,0.5277777777777778
+"3574 Siltasaarenkatu 13, Porthaninkatu 2, toimitilarak. (disabloitu)",Heat,36,0,0,36,0,0.0
+"3574 Siltasaarenkatu 13, Porthaninkatu 2, toimitilarak. (disabloitu)",Electricity,36,0,0,36,0,0.0
+"3577 Sturenkatu 12-14/Helsingin Toimitilat Kiinteistö Oy, Stadin yhteisötalo Hanna",Heat,36,36,0,0,0,1.0
+"3577 Sturenkatu 12-14/Helsingin Toimitilat Kiinteistö Oy, Stadin yhteisötalo Hanna",Electricity,36,30,0,6,0,0.8333333333333334
+3577 Viipurinkatu 2/Sturenkatu 12 tsto- ja toimitilarak,Heat,36,0,0,36,0,0.0
+3577 Viipurinkatu 2/Sturenkatu 12 tsto- ja toimitilarak,Electricity,36,0,0,36,0,0.0
+3579 Sörnäisten rantatie 33 Koy,Heat,36,0,0,36,0,0.0
+3579 Sörnäisten rantatie 33 Koy,Electricity,36,0,0,36,0,0.0
+3636 Hansasilta Koy (disabled),Heat,36,0,0,36,0,0.0
+3636 Hansasilta Koy (disabled),Electricity,36,0,0,36,0,0.0
+"3642 Helsingin Ympäristötalo Koy, 56181 Viikin Ympäristötalo",Heat,36,36,0,0,0,1.0
+"3642 Helsingin Ympäristötalo Koy, 56181 Viikin Ympäristötalo",Electricity,36,30,0,6,0,0.8333333333333334
+36955 Merikylpylän uimaranta ravintola ja pukusuoja,Heat,36,0,0,36,0,0.0
+36955 Merikylpylän uimaranta ravintola ja pukusuoja,Electricity,36,0,0,36,0,0.0
+"38057 Oulunkylän urheilupuisto, jäähalli",Heat,36,0,0,36,0,0.0
+"38057 Oulunkylän urheilupuisto, jäähalli",Electricity,36,0,0,36,0,0.0
+"4000 Dh Albert, Entinen Marian sairaala-alue",Heat,36,0,0,36,0,0.0
+"4000 Dh Albert, Entinen Marian sairaala-alue",Electricity,36,36,0,0,0,1.0
+4003 Keskuspelastusasema,Heat,36,36,0,0,0,1.0
+4003 Keskuspelastusasema,Electricity,36,30,0,6,0,0.8333333333333334
+4004 Hertsikan ala-aste/Ahmatie 1,Heat,36,36,0,0,0,1.0
+4004 Hertsikan ala-aste/Ahmatie 1,Electricity,36,30,0,6,0,0.8333333333333334
+4006 Lpk Longinoja (disabled),Heat,36,0,0,36,0,0.0
+4006 Lpk Longinoja (disabled),Electricity,36,0,0,36,0,0.0
+"4007 Apollonkatu 12, koulurakennus",Heat,36,0,0,36,0,0.0
+"4007 Apollonkatu 12, koulurakennus",Electricity,36,0,0,36,0,0.0
+4007 Minervaskolan/Daghemmet Apollo/Helsingin Toimitilat Kiinteistö Oy,Heat,36,36,0,0,0,1.0
+4007 Minervaskolan/Daghemmet Apollo/Helsingin Toimitilat Kiinteistö Oy,Electricity,36,30,0,6,0,0.8333333333333334
+4008 Lpk Apila (disabled),Heat,36,13,1,22,0,0.3888888888888889
+4008 Lpk Apila (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+4009 Etu-Töölön lukio,Heat,36,36,0,0,0,1.0
+4009 Etu-Töölön lukio,Electricity,36,30,0,6,0,0.8333333333333334
+4010 Itä-pasilan väestönsuoja,Heat,36,0,0,36,0,0.0
+4010 Itä-pasilan väestönsuoja,Electricity,36,0,0,36,0,0.0
+"4010 Itä-pasilan väestönsuoja, 3946 väestönsuoja",Heat,36,0,0,36,0,0.0
+"4010 Itä-pasilan väestönsuoja, 3946 väestönsuoja",Electricity,36,0,0,36,0,0.0
+4011 Lpk Asteri,Heat,36,36,0,0,0,1.0
+4011 Lpk Asteri,Electricity,36,30,0,6,0,0.8333333333333334
+4012 Lpk Herukka,Heat,36,35,0,1,0,0.9722222222222222
+4012 Lpk Herukka,Electricity,36,30,0,6,0,0.8333333333333334
+"4014 Atomitie 4-6, Stara toimipiste",Heat,36,36,0,0,0,1.0
+"4014 Atomitie 4-6, Stara toimipiste",Electricity,36,31,0,5,0,0.8611111111111112
+4016 Ruotsinkielinen työväenopisto,Heat,36,36,0,0,0,1.0
+4016 Ruotsinkielinen työväenopisto,Electricity,36,30,0,6,0,0.8333333333333334
+4017 Lpk Eira,Heat,36,0,0,36,0,0.0
+4017 Lpk Eira,Electricity,36,0,0,36,0,0.0
+4017 Päiväkoti Eira,Heat,36,36,0,0,0,1.0
+4017 Päiväkoti Eira,Electricity,36,30,0,6,0,0.8333333333333334
+4018 Eläintarhantien väestönsuoja,Heat,36,36,0,0,0,1.0
+4018 Eläintarhantien väestönsuoja,Electricity,36,31,0,5,0,0.8611111111111112
+"4019 Lp Linja, Ilolan puisto",Heat,36,0,0,36,0,0.0
+"4019 Lp Linja, Ilolan puisto",Electricity,36,36,0,0,0,1.0
+4020 Lpk Pehtoori,Heat,36,0,0,36,0,0.0
+4020 Lpk Pehtoori,Electricity,36,0,0,36,0,0.0
+4020 Päiväkoti Pehtoori,Heat,36,35,0,1,0,0.9722222222222222
+4020 Päiväkoti Pehtoori,Electricity,36,30,0,6,0,0.8333333333333334
+4021 Erottajan väestönsuoja,Heat,36,36,0,0,0,1.0
+4021 Erottajan väestönsuoja,Electricity,36,0,0,36,0,0.0
+4021 Erottajan väestösuoja/PO,Heat,36,0,0,36,0,0.0
+4021 Erottajan väestösuoja/PO,Electricity,36,0,0,36,0,0.0
+4022 Taivallahden peruskoulu,Heat,36,28,6,2,0,0.9444444444444444
+4022 Taivallahden peruskoulu,Electricity,36,12,0,24,0,0.3333333333333333
+4023 Olympiastadion/PO,Heat,36,31,0,5,0,0.8611111111111112
+4023 Olympiastadion/PO,Electricity,36,0,0,36,0,0.0
+4025 Graniittitien väestönsuoja,Heat,36,36,0,0,0,1.0
+4025 Graniittitien väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4026 Lpk Tahvonlahti,Heat,36,6,1,29,0,0.19444444444444445
+4026 Lpk Tahvonlahti,Electricity,36,7,0,29,0,0.19444444444444445
+4027 Tahvolanlahden ala-aste ja Lpk Tahvonlahti,Heat,36,36,0,0,0,1.0
+4027 Tahvolanlahden ala-aste ja Lpk Tahvonlahti,Electricity,36,24,0,12,0,0.6666666666666666
+4027 Tahvonlahden ala-aste,Heat,36,0,0,36,0,0.0
+4027 Tahvonlahden ala-aste,Electricity,36,0,0,36,0,0.0
+4029 Pakilan ala-aste,Heat,36,0,0,36,0,0.0
+4029 Pakilan ala-aste,Electricity,36,0,0,36,0,0.0
+4029 Pakilan peruskoulu (luokat 3-6 ja ya) / nuorisotalo,Heat,36,36,0,0,0,1.0
+4029 Pakilan peruskoulu (luokat 3-6 ja ya) / nuorisotalo,Electricity,36,30,0,6,0,0.8333333333333334
+"4030 Laamannintie 17, Stara Haltialan tila (disabled)",Heat,36,0,0,36,0,0.0
+"4030 Laamannintie 17, Stara Haltialan tila (disabled)",Electricity,36,10,0,26,0,0.2777777777777778
+"4031 Hammarskjöldintie, Kaupungin puutarha",Heat,36,0,0,36,0,0.0
+"4031 Hammarskjöldintie, Kaupungin puutarha",Electricity,36,0,0,36,0,0.0
+4031 Kaupungin puutarha/PO,Heat,36,35,0,0,1,0.9722222222222222
+4031 Kaupungin puutarha/PO,Electricity,36,30,0,6,0,0.8333333333333334
+4032 Hangonkadun 4 rakennukset,Heat,36,36,0,0,0,1.0
+4032 Hangonkadun 4 rakennukset,Electricity,36,36,0,0,0,1.0
+4032 Hangonkadun kuntoutuskeskus,Heat,36,0,0,36,0,0.0
+4032 Hangonkadun kuntoutuskeskus,Electricity,36,0,0,36,0,0.0
+4033 Lpk Katiska,Heat,36,36,0,0,0,1.0
+4033 Lpk Katiska,Electricity,36,30,0,6,0,0.8333333333333334
+4034 Kangasalantie väestönsuoja,Heat,36,0,0,36,0,0.0
+4034 Kangasalantie väestönsuoja,Electricity,36,0,0,36,0,0.0
+4034 Kangasalantien väestönsuoja,Heat,36,36,0,0,0,1.0
+4034 Kangasalantien väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4037 Suomenkielinen työväenopisto,Heat,36,35,0,1,0,0.9722222222222222
+4037 Suomenkielinen työväenopisto,Electricity,36,30,0,6,0,0.8333333333333334
+4039 Lp Viiri,Heat,36,35,0,1,0,0.9722222222222222
+4039 Lp Viiri,Electricity,36,29,0,6,1,0.8055555555555556
+4040 Vuoniityn peruskoulu/Heteniityntien toimipiste,Heat,36,30,1,5,0,0.8611111111111112
+4040 Vuoniityn peruskoulu/Heteniityntien toimipiste,Electricity,36,26,0,10,0,0.7222222222222222
+4042 Hietakummun ala-aste,Heat,36,36,0,0,0,1.0
+4042 Hietakummun ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4043 Konalan ala-aste (disabled),Heat,36,0,0,36,0,0.0
+4043 Konalan ala-aste (disabled),Electricity,36,0,0,36,0,0.0
+4044 Lpk Siilitie,Heat,36,36,0,0,0,1.0
+4044 Lpk Siilitie,Electricity,36,30,0,6,0,0.8333333333333334
+4045 Hertsikan ala-aste/Hillerikuja 4,Heat,36,36,0,0,0,1.0
+4045 Hertsikan ala-aste/Hillerikuja 4,Electricity,36,30,0,6,0,0.8333333333333334
+"4046 Lp Hilleri, 25820 leikkipuisto ",Heat,36,0,0,36,0,0.0
+"4046 Lp Hilleri, 25820 leikkipuisto ",Electricity,36,36,0,0,0,1.0
+4047 Laajasalon peruskoulu/ala-aste,Heat,36,36,0,0,0,1.0
+4047 Laajasalon peruskoulu/ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4048 Läntinen sosiaalikeskus,Heat,36,36,0,0,0,1.0
+4048 Läntinen sosiaalikeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4049 Lpk Humikkala,Heat,36,0,0,36,0,0.0
+4049 Lpk Humikkala,Electricity,36,36,0,0,0,1.0
+4050 Jakomäen peruskoulu/Huokotie 3 (disabled),Heat,36,0,0,36,0,0.0
+4050 Jakomäen peruskoulu/Huokotie 3 (disabled),Electricity,36,0,0,36,0,0.0
+4051 Haagan terveysasema,Heat,36,36,0,0,0,1.0
+4051 Haagan terveysasema,Electricity,36,30,0,6,0,0.8333333333333334
+"4053 Hämeentie 115, Stara Toukolan toimipiste",Heat,36,0,0,36,0,0.0
+"4053 Hämeentie 115, Stara Toukolan toimipiste",Electricity,36,0,0,36,0,0.0
+4053 Toukolan konepaja/PO,Heat,36,36,0,0,0,1.0
+4053 Toukolan konepaja/PO,Electricity,36,30,0,6,0,0.8333333333333334
+4056 Metropolia (Tavi),Heat,36,36,0,0,0,1.0
+4056 Metropolia (Tavi),Electricity,36,30,0,6,0,0.8333333333333334
+4057 Vallilan ala-aste,Heat,36,30,6,0,0,1.0
+4057 Vallilan ala-aste,Electricity,36,24,0,12,0,0.6666666666666666
+4059 Stadin am.op/Ilkantie 3,Heat,36,36,0,0,0,1.0
+4059 Stadin am.op/Ilkantie 3,Electricity,36,30,0,6,0,0.8333333333333334
+4061 Lp Intia,Heat,36,0,0,36,0,0.0
+4061 Lp Intia,Electricity,36,36,0,0,0,1.0
+4062 Lpk Vaapukka (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4062 Lpk Vaapukka (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+4063 Lp Savela (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4063 Lp Savela (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+4065 Gymnasiet Lärkan/Hoplaxskolan,Heat,36,31,5,0,0,1.0
+4065 Gymnasiet Lärkan/Hoplaxskolan,Electricity,36,9,0,27,0,0.25
+4068 Toukola väestönsuoja,Heat,36,0,0,36,0,0.0
+4068 Toukola väestönsuoja,Electricity,36,0,0,36,0,0.0
+4068 Toukolan väestönsuoja,Heat,36,36,0,0,0,1.0
+4068 Toukolan väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4069 Pakilan työkeskus,Heat,36,36,0,0,0,1.0
+4069 Pakilan työkeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4070 Jakomäki väestönsuoja,Heat,36,36,0,0,0,1.0
+4070 Jakomäki väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4071 Lpk Naava (disabled),Heat,36,0,0,36,0,0.0
+4071 Lpk Naava (disabled),Electricity,36,0,0,36,0,0.0
+4073 Meilahden ala-aste,Heat,36,36,0,0,0,1.0
+4073 Meilahden ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4074 Lpk Tunturi,Heat,36,4,1,31,0,0.1388888888888889
+4074 Lpk Tunturi,Electricity,36,20,14,0,2,0.9444444444444444
+"4075 Jalopeurantie 8, Tyhjä leikkipuistorakennus",Heat,36,36,0,0,0,1.0
+"4075 Jalopeurantie 8, Tyhjä leikkipuistorakennus",Electricity,36,29,0,6,1,0.8055555555555556
+4075 Lp Jalopeura,Heat,36,0,0,36,0,0.0
+4075 Lp Jalopeura,Electricity,36,0,0,36,0,0.0
+"4076 Jarrutie 8, Stara toimipiste",Heat,36,0,0,36,0,0.0
+"4076 Jarrutie 8, Stara toimipiste",Electricity,36,36,0,0,0,1.0
+4077 Lpk Tuuli,Heat,36,14,0,22,0,0.3888888888888889
+4077 Lpk Tuuli,Electricity,36,14,3,19,0,0.4722222222222222
+4078 Lpk Veräjämäki,Heat,36,36,0,0,0,1.0
+4078 Lpk Veräjämäki,Electricity,36,30,0,6,0,0.8333333333333334
+4079 Lpk Nuotti,Heat,36,36,0,0,0,1.0
+4079 Lpk Nuotti,Electricity,36,30,0,6,0,0.8333333333333334
+4080 Lpk ja Lp Puuskakulma,Heat,36,0,0,36,0,0.0
+4080 Lpk ja Lp Puuskakulma,Electricity,36,0,0,36,0,0.0
+4080 Päiväkoti Puuskakulma,Heat,36,36,0,0,0,1.0
+4080 Päiväkoti Puuskakulma,Electricity,36,30,0,6,0,0.8333333333333334
+4081 Lpk Impivaara,Heat,36,36,0,0,0,1.0
+4081 Lpk Impivaara,Electricity,36,30,0,6,0,0.8333333333333334
+"4082 Lpk Isoniitty, 35790 lastenpäiväkoti ",Heat,36,0,0,36,0,0.0
+"4082 Lpk Isoniitty, 35790 lastenpäiväkoti ",Electricity,36,0,0,36,0,0.0
+4083 Lpk Jäkälä,Heat,36,0,0,36,0,0.0
+4083 Lpk Jäkälä,Electricity,36,0,0,36,0,0.0
+4083 Päiväkoti Jäkälä,Heat,36,36,0,0,0,1.0
+4083 Päiväkoti Jäkälä,Electricity,36,30,0,6,0,0.8333333333333334
+4084 Jäkäläpolun pienyksikkö,Heat,36,36,0,0,0,1.0
+4084 Jäkäläpolun pienyksikkö,Electricity,36,30,0,6,0,0.8333333333333334
+4085 Kannelmäen peruskoulu/Kaarelan raitti 1 (disabled),Heat,36,0,0,36,0,0.0
+4085 Kannelmäen peruskoulu/Kaarelan raitti 1 (disabled),Electricity,36,0,0,36,0,0.0
+4086 Lpk Jousi,Heat,36,36,0,0,0,1.0
+4086 Lpk Jousi,Electricity,36,30,0,6,0,0.8333333333333334
+"4087 Kaasutintie 2, Stara toimipiste",Heat,36,0,0,36,0,0.0
+"4087 Kaasutintie 2, Stara toimipiste",Electricity,36,0,0,36,0,0.0
+"4087 Kaasutintie 2, huoltorakennukset",Heat,36,0,0,36,0,0.0
+"4087 Kaasutintie 2, huoltorakennukset",Electricity,36,36,0,0,0,1.0
+4089 Ressun lukio,Heat,36,36,0,0,0,1.0
+4089 Ressun lukio,Electricity,36,30,0,6,0,0.8333333333333334
+"4091 Lpk Nummi, 24553 lastenpäiväkoti (disabled)",Heat,36,0,0,36,0,0.0
+"4091 Lpk Nummi, 24553 lastenpäiväkoti (disabled)",Electricity,36,0,0,36,0,0.0
+4095 Lpk Suurmetsä,Heat,36,0,0,36,0,0.0
+4095 Lpk Suurmetsä,Electricity,36,0,0,36,0,0.0
+4095 Päiväkoti Suurmetsä,Heat,36,36,0,0,0,1.0
+4095 Päiväkoti Suurmetsä,Electricity,36,30,0,6,0,0.8333333333333334
+4097 Lpk Kannel,Heat,36,36,0,0,0,1.0
+4097 Lpk Kannel,Electricity,36,30,0,6,0,0.8333333333333334
+4098 Kannelmäen peruskoulu/Lpk Kannelmäki/Kanneltie 1,Heat,36,36,0,0,0,1.0
+4098 Kannelmäen peruskoulu/Lpk Kannelmäki/Kanneltie 1,Electricity,36,36,0,0,0,1.0
+4099 Solakallion koulu (disabled),Heat,36,0,0,36,0,0.0
+4099 Solakallion koulu (disabled),Electricity,36,0,0,36,0,0.0
+4100 Lp Herttoniemi,Heat,36,0,0,36,0,0.0
+4100 Lp Herttoniemi,Electricity,36,36,0,0,0,1.0
+"4101 Lpk Tammen, ryhmä Omenatarha",Heat,36,36,0,0,0,1.0
+"4101 Lpk Tammen, ryhmä Omenatarha",Electricity,36,30,0,6,0,0.8333333333333334
+41010 Hemholmen päärakennus,Heat,36,0,0,36,0,0.0
+41010 Hemholmen päärakennus,Electricity,36,0,0,36,0,0.0
+4102 Karstulantie väestönsuoja,Heat,36,18,3,15,0,0.5833333333333334
+4102 Karstulantie väestönsuoja,Electricity,36,27,9,0,0,1.0
+4103 Metsolan ala-aste (disabloitu),Heat,36,0,0,36,0,0.0
+4103 Metsolan ala-aste (disabloitu),Electricity,36,1,0,35,0,0.027777777777777776
+4104 Karviaistien koulu,Heat,36,36,0,0,0,1.0
+4104 Karviaistien koulu,Electricity,36,30,0,6,0,0.8333333333333334
+4105 Karviaismäen toimintakeskus,Heat,36,36,0,0,0,1.0
+4105 Karviaismäen toimintakeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4106 Lpk Tähtitorni,Heat,36,36,0,0,0,1.0
+4106 Lpk Tähtitorni,Electricity,36,30,0,6,0,0.8333333333333334
+4108 Kanavapuisto väestönsuoja,Heat,36,0,0,36,0,0.0
+4108 Kanavapuisto väestönsuoja,Electricity,36,0,0,36,0,0.0
+4108 Kanavapuiston väestönsuoja,Heat,36,36,0,0,0,1.0
+4108 Kanavapuiston väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4109 Katri Valan puisto väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4109 Katri Valan puisto väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4109 Katri Valan puiston väestönsuoja,Heat,36,36,0,0,0,1.0
+4109 Katri Valan puiston väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4110 Kannelmäen terveyskeskus,Heat,36,36,0,0,0,1.0
+4110 Kannelmäen terveyskeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4111 Keinutien ala-asteen koulu,Heat,36,36,0,0,0,1.0
+4111 Keinutien ala-asteen koulu,Electricity,36,30,0,6,0,0.8333333333333334
+4112 Pukinmäenkaaren peruskoulu / Pukinmäen kirjasto,Heat,36,36,0,0,0,1.0
+4112 Pukinmäenkaaren peruskoulu / Pukinmäen kirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+4112 Pukinmäenkaaren peruskoulu/Kenttäkuja 12/Kirjasto,Heat,36,0,0,36,0,0.0
+4112 Pukinmäenkaaren peruskoulu/Kenttäkuja 12/Kirjasto,Electricity,36,0,0,36,0,0.0
+4113 Pukinmäenkaaren peruskoulu/Kenttäpolku 3,Heat,36,0,0,36,0,0.0
+4113 Pukinmäenkaaren peruskoulu/Kenttäpolku 3,Electricity,36,0,0,36,0,0.0
+4113 Pukinmäenkaaren peruskoulu/Päiväkoti Viskurin eskarit/Päiväkoti Asterin eskarit,Heat,36,36,0,0,0,1.0
+4113 Pukinmäenkaaren peruskoulu/Päiväkoti Viskurin eskarit/Päiväkoti Asterin eskarit,Electricity,36,30,0,6,0,0.8333333333333334
+4114 Veräjäkoti,Heat,36,36,0,0,0,1.0
+4114 Veräjäkoti,Electricity,36,30,0,6,0,0.8333333333333334
+4115 Herttoniemen sairaala,Heat,36,36,0,0,0,1.0
+4115 Herttoniemen sairaala,Electricity,36,24,0,12,0,0.6666666666666666
+4116 Lpk Keula,Heat,36,36,0,0,0,1.0
+4116 Lpk Keula,Electricity,36,30,0,6,0,0.8333333333333334
+4117 Lp Kiikku,Heat,36,36,0,0,0,1.0
+4117 Lp Kiikku,Electricity,36,30,0,6,0,0.8333333333333334
+4120 Maatullin ala-aste/Ryhmä Minttu (disabled),Heat,36,0,0,36,0,0.0
+4120 Maatullin ala-aste/Ryhmä Minttu (disabled),Electricity,36,0,1,35,0,0.027777777777777776
+4122 Lpk Aapiskukko,Heat,36,0,0,36,0,0.0
+4122 Lpk Aapiskukko,Electricity,36,0,0,36,0,0.0
+4122 Päiväkoti Aapiskukko,Heat,36,36,0,0,0,1.0
+4122 Päiväkoti Aapiskukko,Electricity,36,32,0,4,0,0.8888888888888888
+4123 Lpk Oulunkylä,Heat,36,36,0,0,0,1.0
+4123 Lpk Oulunkylä,Electricity,36,30,0,6,0,0.8333333333333334
+4125 Vartiokylän ala-aste/Lpk Vartiokylä,Heat,36,6,0,30,0,0.16666666666666666
+4125 Vartiokylän ala-aste/Lpk Vartiokylä,Electricity,36,9,10,16,1,0.5277777777777778
+4126 Staffansby lågstadie/Lpk Staffan,Heat,36,0,0,36,0,0.0
+4126 Staffansby lågstadie/Lpk Staffan,Electricity,36,0,0,36,0,0.0
+4126 Staffansby lågstadieskola/Daghemmet Staffan,Heat,36,36,0,0,0,1.0
+4126 Staffansby lågstadieskola/Daghemmet Staffan,Electricity,36,30,0,6,0,0.8333333333333334
+4127 Puotilan ala-aste (disabled),Heat,36,0,0,36,0,0.0
+4127 Puotilan ala-aste (disabled),Electricity,36,0,0,36,0,0.0
+4129 Lpk Kolkka,Heat,36,36,0,0,0,1.0
+4129 Lpk Kolkka,Electricity,36,30,0,6,0,0.8333333333333334
+4130 Lp Vähätupa,Heat,36,36,0,0,0,1.0
+4130 Lp Vähätupa,Electricity,36,36,0,0,0,1.0
+4132 Erottajan pelastusasema,Heat,36,36,0,0,0,1.0
+4132 Erottajan pelastusasema,Electricity,36,30,0,6,0,0.8333333333333334
+4134 Lpk Vaahteramäki,Heat,36,36,0,0,0,1.0
+4134 Lpk Vaahteramäki,Electricity,36,30,0,6,0,0.8333333333333334
+4135 Perhekoti Marttila,Heat,36,35,0,1,0,0.9722222222222222
+4135 Perhekoti Marttila,Electricity,36,0,0,36,0,0.0
+4136 Lpk Loimi,Heat,36,36,0,0,0,1.0
+4136 Lpk Loimi,Electricity,36,30,0,6,0,0.8333333333333334
+4138 Pohjois-Kontulan väestönsuoja,Heat,36,36,0,0,0,1.0
+4138 Pohjois-Kontulan väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4139 Malmin peruskoulu / Lpk Kotinummi,Heat,36,0,0,36,0,0.0
+4139 Malmin peruskoulu / Lpk Kotinummi,Electricity,36,0,0,36,0,0.0
+"4139 Malmin peruskoulu, Päiväkoti Kotinummi",Heat,36,36,0,0,0,1.0
+"4139 Malmin peruskoulu, Päiväkoti Kotinummi",Electricity,36,30,0,6,0,0.8333333333333334
+4140 Puistolan peruskoulu,Heat,36,0,0,36,0,0.0
+4140 Puistolan peruskoulu,Electricity,36,0,0,36,0,0.0
+4140 Puistolan peruskoulu ja liikuntapuisto,Heat,36,27,0,9,0,0.75
+4140 Puistolan peruskoulu ja liikuntapuisto,Electricity,36,29,1,6,0,0.8333333333333334
+4141 Vuoniityn peruskoulu,Heat,36,36,0,0,0,1.0
+4141 Vuoniityn peruskoulu,Electricity,36,29,0,6,1,0.8055555555555556
+4142 Laajasalon peruskoulu/yläaste,Heat,36,36,0,0,0,1.0
+4142 Laajasalon peruskoulu/yläaste,Electricity,36,30,0,6,0,0.8333333333333334
+4144 Lpk Kukkaniitty (disabled),Heat,36,0,0,36,0,0.0
+4144 Lpk Kukkaniitty (disabled),Electricity,36,0,0,36,0,0.0
+4145 Botby grundskola,Heat,36,31,3,0,2,0.9444444444444444
+4145 Botby grundskola,Electricity,36,30,0,6,0,0.8333333333333334
+4146 Stadin am.op/Kullervonkatu 11,Heat,36,36,0,0,0,1.0
+4146 Stadin am.op/Kullervonkatu 11,Electricity,36,30,0,6,0,0.8333333333333334
+4147 Käpylän pelastusasema,Heat,36,36,0,0,0,1.0
+4147 Käpylän pelastusasema,Electricity,36,30,0,6,0,0.8333333333333334
+4149 Malmikoti (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4149 Malmikoti (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+4150 Lpk Tapanila,Heat,36,0,0,36,0,0.0
+4150 Lpk Tapanila,Electricity,36,0,0,36,0,0.0
+4150 Päiväkoti Tapanila,Heat,36,36,0,0,0,1.0
+4150 Päiväkoti Tapanila,Electricity,36,30,0,6,0,0.8333333333333334
+4151 Lpk Inari (paviljonki),Heat,36,0,0,36,0,0.0
+4151 Lpk Inari (paviljonki),Electricity,36,36,0,0,0,1.0
+4152 Toukolan hoitokoti,Heat,36,0,0,36,0,0.0
+4152 Toukolan hoitokoti,Electricity,36,36,0,0,0,1.0
+4153 Lp Maunula,Heat,36,36,0,0,0,1.0
+4153 Lp Maunula,Electricity,36,30,0,6,0,0.8333333333333334
+4154 Meilahden yläaste,Heat,36,36,0,0,0,1.0
+4154 Meilahden yläaste,Electricity,36,30,0,6,0,0.8333333333333334
+4155 Valpurinpuiston väestönsuoja,Heat,36,36,0,0,0,1.0
+4155 Valpurinpuiston väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4156 Lpk Nestori,Heat,36,36,0,0,0,1.0
+4156 Lpk Nestori,Electricity,36,30,0,6,0,0.8333333333333334
+4157 Oulunkylän kirjasto,Heat,36,36,0,0,0,1.0
+4157 Oulunkylän kirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+4158 Lpk Kytöniitty,Heat,36,0,0,36,0,0.0
+4158 Lpk Kytöniitty,Electricity,36,36,0,0,0,1.0
+4159 Kulosaaren korttelitalo,Heat,36,36,0,0,0,1.0
+4159 Kulosaaren korttelitalo,Electricity,36,30,0,6,0,0.8333333333333334
+4160 Koskelan monipuolinen palvelukeskus,Heat,36,36,0,0,0,1.0
+4160 Koskelan monipuolinen palvelukeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4161 Oulunkylän urheilupuisto,Heat,36,0,0,36,0,0.0
+4161 Oulunkylän urheilupuisto,Electricity,36,0,0,36,0,0.0
+4161 Oulunkylän urheilupuisto ,Heat,36,19,0,17,0,0.5277777777777778
+4161 Oulunkylän urheilupuisto ,Electricity,36,26,9,1,0,0.9722222222222222
+4161 Oulunkylän urheilupuisto/PO,Heat,36,0,0,36,0,0.0
+4161 Oulunkylän urheilupuisto/PO,Electricity,36,0,0,36,0,0.0
+"4161 Oulunkylän urheilupuisto/PO, 38057 jh-oulunkylän urheilupuisto",Heat,36,0,0,36,0,0.0
+"4161 Oulunkylän urheilupuisto/PO, 38057 jh-oulunkylän urheilupuisto",Electricity,36,0,0,36,0,0.0
+4162 Lpk Yliskylä,Heat,36,0,0,36,0,0.0
+4162 Lpk Yliskylä,Electricity,36,36,0,0,0,1.0
+4163 Laajalahdenaukio väestönsuoja,Heat,36,0,0,36,0,0.0
+4163 Laajalahdenaukio väestönsuoja,Electricity,36,0,0,36,0,0.0
+4163 Laajalahdenaukion väestönsuoja,Heat,36,36,0,0,0,1.0
+4163 Laajalahdenaukion väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4164 Munkkiniemen palvelutalo,Heat,36,36,0,0,0,1.0
+4164 Munkkiniemen palvelutalo,Electricity,36,30,0,6,0,0.8333333333333334
+4165 Munkkiniemen ala-aste,Heat,36,36,0,0,0,1.0
+4165 Munkkiniemen ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4166 Lpk Tonttula ja Dh Tomtebo,Heat,36,36,0,0,0,1.0
+4166 Lpk Tonttula ja Dh Tomtebo,Electricity,36,30,0,6,0,0.8333333333333334
+4167 Lp Lahnalahti,Heat,36,36,0,0,0,1.0
+4167 Lp Lahnalahti,Electricity,36,30,0,6,0,0.8333333333333334
+4168 Ruoholahden lastentalo Lpk ja Lp,Heat,36,36,0,0,0,1.0
+4168 Ruoholahden lastentalo Lpk ja Lp,Electricity,36,30,0,6,0,0.8333333333333334
+4169 Katajanokan liikuntahalli,Heat,36,36,0,0,0,1.0
+4169 Katajanokan liikuntahalli,Electricity,36,31,0,5,0,0.8611111111111112
+4169 Katajanokan liikuntahalli/PO,Heat,36,0,0,36,0,0.0
+4169 Katajanokan liikuntahalli/PO,Electricity,36,0,0,36,0,0.0
+4170 Katajanokan ala-aste,Heat,36,36,0,0,0,1.0
+4170 Katajanokan ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4172 Ressun peruskoulu,Heat,36,36,0,0,0,1.0
+4172 Ressun peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4173 Malmin väistötila,Heat,36,36,0,0,0,1.0
+4173 Malmin väistötila,Electricity,36,30,0,6,0,0.8333333333333334
+4173 Stadin am.op/Latokartanontie 16,Heat,36,0,0,36,0,0.0
+4173 Stadin am.op/Latokartanontie 16,Electricity,36,0,0,36,0,0.0
+4175 Lpk Niitty,Heat,36,36,0,0,0,1.0
+4175 Lpk Niitty,Electricity,36,30,0,6,0,0.8333333333333334
+4176 Lp Laurinniitty,Heat,36,36,0,0,0,1.0
+4176 Lp Laurinniitty,Electricity,36,30,0,6,0,0.8333333333333334
+4177 Lpk Hertta,Heat,36,36,0,0,0,1.0
+4177 Lpk Hertta,Electricity,36,30,0,6,0,0.8333333333333334
+4178 Lukioiden väistötilat/Lehtikuusentie 4,Heat,36,36,0,0,0,1.0
+4178 Lukioiden väistötilat/Lehtikuusentie 4,Electricity,36,30,0,6,0,0.8333333333333334
+"4179 Leikkikuja 4, Tyhjä päiväkotirakennus",Heat,36,30,0,6,0,0.8333333333333334
+"4179 Leikkikuja 4, Tyhjä päiväkotirakennus",Electricity,36,36,0,0,0,1.0
+4179 Lpk Lammikko,Heat,36,0,0,36,0,0.0
+4179 Lpk Lammikko,Electricity,36,0,0,36,0,0.0
+4180 Kotihoito Haaga 3 ja 4,Heat,36,36,0,0,0,1.0
+4180 Kotihoito Haaga 3 ja 4,Electricity,36,30,0,6,0,0.8333333333333334
+4183 Sibelius-lukio,Heat,36,36,0,0,0,1.0
+4183 Sibelius-lukio,Electricity,36,30,0,6,0,0.8333333333333334
+4185 Degerö lågstadie,Heat,36,36,0,0,0,1.0
+4185 Degerö lågstadie,Electricity,36,30,0,6,0,0.8333333333333334
+"4186 Lpk Pentinkulma, Lp Linnunrata",Heat,36,0,0,36,0,0.0
+"4186 Lpk Pentinkulma, Lp Linnunrata",Electricity,36,0,0,36,0,0.0
+4186 Päiväkoti Pentinkulma / Leikkipuisto Linnunrata,Heat,36,36,0,0,0,1.0
+4186 Päiväkoti Pentinkulma / Leikkipuisto Linnunrata,Electricity,36,30,0,6,0,0.8333333333333334
+4187 Keskusvarasto Stara/PO,Heat,36,36,0,0,0,1.0
+4187 Keskusvarasto Stara/PO,Electricity,36,30,0,6,0,0.8333333333333334
+"4187 Liukumäentie 4, Stara toimipiste",Heat,36,0,0,36,0,0.0
+"4187 Liukumäentie 4, Stara toimipiste",Electricity,36,0,0,36,0,0.0
+4188 Liusketien väestönsuoja,Heat,36,36,0,0,0,1.0
+4188 Liusketien väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4189 Hoplaxskolan/Lokkalantie 9,Heat,36,32,4,0,0,1.0
+4189 Hoplaxskolan/Lokkalantie 9,Electricity,36,6,0,30,0,0.16666666666666666
+4190 Yhtenäiskoulu,Heat,36,0,0,36,0,0.0
+4190 Yhtenäiskoulu,Electricity,36,0,0,36,0,0.0
+4190 Yhtenäiskoulu ja Nordiska Skolan,Heat,36,36,0,0,0,1.0
+4190 Yhtenäiskoulu ja Nordiska Skolan,Electricity,36,30,0,6,0,0.8333333333333334
+4191 Lpk Haltia ja Kota,Heat,36,36,0,0,0,1.0
+4191 Lpk Haltia ja Kota,Electricity,36,30,0,6,0,0.8333333333333334
+4192 Laakson sairaala,Heat,36,36,0,0,0,1.0
+4192 Laakson sairaala,Electricity,36,30,0,6,0,0.8333333333333334
+4193 Lpk Pihlajamäki/Lp Maasälpä,Heat,36,0,0,36,0,0.0
+4193 Lpk Pihlajamäki/Lp Maasälpä,Electricity,36,0,0,36,0,0.0
+4193 Päiväkoti Pihlajamäki/Leikkipuisto Maasälpä,Heat,36,34,0,0,2,0.9444444444444444
+4193 Päiväkoti Pihlajamäki/Leikkipuisto Maasälpä,Electricity,36,30,0,6,0,0.8333333333333334
+4194 Lpk Pikkuprinssi,Heat,36,0,0,36,0,0.0
+4194 Lpk Pikkuprinssi,Electricity,36,0,0,36,0,0.0
+4194 Päiväkoti Pikkuprinssi,Heat,36,36,0,0,0,1.0
+4194 Päiväkoti Pikkuprinssi,Electricity,36,30,0,6,0,0.8333333333333334
+4195 Kunnantie väestönsuoja,Heat,36,0,0,36,0,0.0
+4195 Kunnantie väestönsuoja,Electricity,36,0,0,36,0,0.0
+4195 Kunnantien väestönsuoja,Heat,36,36,0,0,0,1.0
+4195 Kunnantien väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4197 Lpk Marmori,Heat,36,0,0,36,0,0.0
+4197 Lpk Marmori,Electricity,36,0,0,36,0,0.0
+4197 Päiväkoti Marmori,Heat,36,36,0,0,0,1.0
+4197 Päiväkoti Marmori,Electricity,36,30,0,6,0,0.8333333333333334
+4198 Töölön kisahalli/PO,Heat,36,0,0,36,0,0.0
+4198 Töölön kisahalli/PO,Electricity,36,0,0,36,0,0.0
+4199 Leikkipuisto Traktori,Heat,36,0,0,36,0,0.0
+4199 Leikkipuisto Traktori,Electricity,36,36,0,0,0,1.0
+4199 Lp Traktori,Heat,36,0,0,36,0,0.0
+4199 Lp Traktori,Electricity,36,0,0,36,0,0.0
+4200 Maunulan ala-aste,Heat,36,32,1,3,0,0.9166666666666666
+4200 Maunulan ala-aste,Electricity,36,33,0,3,0,0.9166666666666666
+4201 Rppk Kimalainen (disabled),Heat,36,0,0,36,0,0.0
+4201 Rppk Kimalainen (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+4203 Merilahden peruskoulu,Heat,36,36,0,0,0,1.0
+4203 Merilahden peruskoulu,Electricity,36,26,0,10,0,0.7222222222222222
+4204 Lp Haruspuisto,Heat,36,0,0,36,0,0.0
+4204 Lp Haruspuisto,Electricity,36,0,0,36,0,0.0
+"4205 Arabian pk, Lpk, Lp, NT",Heat,36,36,0,0,0,1.0
+"4205 Arabian pk, Lpk, Lp, NT",Electricity,36,30,0,6,0,0.8333333333333334
+4207 Toivolan koulu,Heat,36,36,0,0,0,1.0
+4207 Toivolan koulu,Electricity,36,36,0,0,0,1.0
+4208 Toivolanmäen perheryhmäkoti,Heat,36,0,0,36,0,0.0
+4208 Toivolanmäen perheryhmäkoti,Electricity,36,36,0,0,0,1.0
+4210 Helsingin medialukio,Heat,36,36,0,0,0,1.0
+4210 Helsingin medialukio,Electricity,36,30,0,6,0,0.8333333333333334
+4211 Naulakallion vastaanottokoti Muint4,Heat,36,0,0,36,0,0.0
+4211 Naulakallion vastaanottokoti Muint4,Electricity,36,0,0,36,0,0.0
+"4211 Naulakallion vastaanottokoti, Muinaistutkijantie 4, Intro1, Intro2 ja Tempo",Heat,36,36,0,0,0,1.0
+"4211 Naulakallion vastaanottokoti, Muinaistutkijantie 4, Intro1, Intro2 ja Tempo",Electricity,36,30,0,6,0,0.8333333333333334
+"4212 Pirkkolan liikuntapuisto, Urheiluhalli, Jäähalli/PO",Heat,36,36,0,0,0,1.0
+"4212 Pirkkolan liikuntapuisto, Urheiluhalli, Jäähalli/PO",Electricity,36,36,0,0,0,1.0
+4213 Lauttasaaren ala-aste,Heat,36,36,0,0,0,1.0
+4213 Lauttasaaren ala-aste,Electricity,36,29,0,7,0,0.8055555555555556
+4215 Lpk Myllytupa,Heat,36,0,0,36,0,0.0
+4215 Lpk Myllytupa,Electricity,36,0,0,36,0,0.0
+4215 Päiväkoti Myllytupa,Heat,36,33,0,3,0,0.9166666666666666
+4215 Päiväkoti Myllytupa,Electricity,36,32,0,4,0,0.8888888888888888
+4217 Mäkelänrinteen lukio,Heat,36,36,0,0,0,1.0
+4217 Mäkelänrinteen lukio,Electricity,36,30,0,6,0,0.8333333333333334
+4218 Käpylän peruskoulu/Hykkylä,Heat,36,36,0,0,0,1.0
+4218 Käpylän peruskoulu/Hykkylä,Electricity,36,30,0,6,0,0.8333333333333334
+4219 Etelä-Kontula väestönsuoja,Heat,36,36,0,0,0,1.0
+4219 Etelä-Kontula väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+"4220 Lpk Kontula, Perhetalo Naapuri",Heat,36,36,0,0,0,1.0
+"4220 Lpk Kontula, Perhetalo Naapuri",Electricity,36,30,0,6,0,0.8333333333333334
+"4221 Korttelitalo Nalli, Lpk Nalli, Nallin sivukoulu",Heat,36,36,0,0,0,1.0
+"4221 Korttelitalo Nalli, Lpk Nalli, Nallin sivukoulu",Electricity,36,30,0,6,0,0.8333333333333334
+4222 Naulakallion vastaanottokoti Naut11,Heat,36,0,0,36,0,0.0
+4222 Naulakallion vastaanottokoti Naut11,Electricity,36,0,0,36,0,0.0
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",Heat,36,36,0,0,0,1.0
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",Electricity,36,30,0,6,0,0.8333333333333334
+4223 Naulakallion koulu,Heat,36,36,0,0,0,1.0
+4223 Naulakallion koulu,Electricity,36,30,0,6,0,0.8333333333333334
+4224 Kallion ala-aste,Heat,36,0,0,36,0,0.0
+4224 Kallion ala-aste,Electricity,36,0,0,36,0,0.0
+4224 Kallion ala-aste (Neljäs linja 11),Heat,36,28,8,0,0,1.0
+4224 Kallion ala-aste (Neljäs linja 11),Electricity,36,14,0,22,0,0.3888888888888889
+4225 Nervanderinkadun väestönsuoja,Heat,36,36,0,0,0,1.0
+4225 Nervanderinkadun väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4225 Nervanderinkatu väestönsuoja,Heat,36,0,0,36,0,0.0
+4225 Nervanderinkatu väestönsuoja,Electricity,36,0,0,36,0,0.0
+4226 Niemenmäen väestönsuoja,Heat,36,28,8,0,0,1.0
+4226 Niemenmäen väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4226 Niemenmäki väestönsuoja,Heat,36,0,0,36,0,0.0
+4226 Niemenmäki väestönsuoja,Electricity,36,0,0,36,0,0.0
+4227 Stadin ammattiopisto/Nilsiänkatu 6,Heat,36,34,1,1,0,0.9722222222222222
+4227 Stadin ammattiopisto/Nilsiänkatu 6,Electricity,36,16,0,20,0,0.4444444444444444
+4228 Helsingin jäähalli,Heat,36,36,0,0,0,1.0
+4228 Helsingin jäähalli,Electricity,36,0,0,36,0,0.0
+4228 Helsingin jäähalli/PO,Heat,36,0,0,36,0,0.0
+4228 Helsingin jäähalli/PO,Electricity,36,0,0,36,0,0.0
+"4228 Helsingin jäähalli/PO, 3073 Helsingin jäähalli",Heat,36,0,0,36,0,0.0
+"4228 Helsingin jäähalli/PO, 3073 Helsingin jäähalli",Electricity,36,0,0,36,0,0.0
+4229 Auroran sairaala ja koulu,Heat,36,36,0,0,0,1.0
+4229 Auroran sairaala ja koulu,Electricity,36,30,0,6,0,0.8333333333333334
+4230 Oulunkylän perhetukikeskus,Heat,36,36,0,0,0,1.0
+4230 Oulunkylän perhetukikeskus,Electricity,36,31,0,5,0,0.8611111111111112
+4231 Malmin peruskoulu (Pohjola/Kirkonkyläntie 17),Heat,36,36,0,0,0,1.0
+4231 Malmin peruskoulu (Pohjola/Kirkonkyläntie 17),Electricity,36,36,0,0,0,1.0
+4231 Malmin peruskoulu/Kirkonkyläntie 17,Heat,36,0,0,36,0,0.0
+4231 Malmin peruskoulu/Kirkonkyläntie 17,Electricity,36,0,0,36,0,0.0
+4232 Lpk Ylä-Malmi,Heat,36,36,0,0,0,1.0
+4232 Lpk Ylä-Malmi,Electricity,36,30,0,6,0,0.8333333333333334
+"4233 Lpk Peiponpesä, Lpk Vallesmannin ryhmä Näsinoja",Heat,36,0,0,36,0,0.0
+"4233 Lpk Peiponpesä, Lpk Vallesmannin ryhmä Näsinoja",Electricity,36,0,0,36,0,0.0
+"4233 Lpk Peiponpesä, Lpk Vallesmannin ryhmä Näsinoja, 15912 asuintalo",Heat,36,0,0,36,0,0.0
+"4233 Lpk Peiponpesä, Lpk Vallesmannin ryhmä Näsinoja, 15912 asuintalo",Electricity,36,0,0,36,0,0.0
+4233 Päiväkoti Norlandia Peiponpesä (yks.),Heat,36,0,0,36,0,0.0
+4233 Päiväkoti Norlandia Peiponpesä (yks.),Electricity,36,36,0,0,0,1.0
+4234 Dh Lasse-Maja,Heat,36,36,0,0,0,1.0
+4234 Dh Lasse-Maja,Electricity,36,30,0,6,0,0.8333333333333334
+4236 Itäkeskuksen peruskoulu,Heat,36,36,0,0,0,1.0
+4236 Itäkeskuksen peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4237 Lpk Puotinharju,Heat,36,36,0,0,0,1.0
+4237 Lpk Puotinharju,Electricity,36,30,0,6,0,0.8333333333333334
+4238 Itäkeskuksen uimahalli/PO,Heat,36,36,0,0,0,1.0
+4238 Itäkeskuksen uimahalli/PO,Electricity,36,30,0,6,0,0.8333333333333334
+4239 Lpk Himmeli (disabled),Heat,36,0,0,36,0,0.0
+4239 Lpk Himmeli (disabled),Electricity,36,0,0,36,0,0.0
+4240 Kustaankartano,Heat,36,35,0,1,0,0.9722222222222222
+4240 Kustaankartano,Electricity,36,1,0,35,0,0.027777777777777776
+4242 Teinilän lastenkoti/Oppipojantie 19,Heat,36,36,0,0,0,1.0
+4242 Teinilän lastenkoti/Oppipojantie 19,Electricity,36,30,0,6,0,0.8333333333333334
+4244 Oulunkylän ala-aste/´Veräjälaakso´,Heat,36,36,0,0,0,1.0
+4244 Oulunkylän ala-aste/´Veräjälaakso´,Electricity,36,30,0,6,0,0.8333333333333334
+4245 Mellunmäen organisaatiosuoja,Heat,36,36,0,0,0,1.0
+4245 Mellunmäen organisaatiosuoja,Electricity,36,1,29,6,0,0.8333333333333334
+4245 Mellunmäki väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4245 Mellunmäki väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4246 Outamon lastenkoti,Heat,36,0,0,36,0,0.0
+4246 Outamon lastenkoti,Electricity,36,36,0,0,0,1.0
+4247 Lpk Pajalahti,Heat,36,36,0,0,0,1.0
+4247 Lpk Pajalahti,Electricity,36,30,0,6,0,0.8333333333333334
+4249 Pakilan yläaste,Heat,36,0,0,36,0,0.0
+4249 Pakilan yläaste,Electricity,36,0,0,36,0,0.0
+4250 Lpk Miilu,Heat,36,0,0,36,0,0.0
+4250 Lpk Miilu,Electricity,36,36,0,0,0,1.0
+"4251 Lpk Pakila, Palosuontie väestönsuoja",Heat,36,36,0,0,0,1.0
+"4251 Lpk Pakila, Palosuontie väestönsuoja",Electricity,36,30,0,6,0,0.8333333333333334
+4252 Lpk Minttu (disabled),Heat,36,7,6,23,0,0.3611111111111111
+4252 Lpk Minttu (disabled),Electricity,36,8,0,28,0,0.2222222222222222
+4253 Lpk Pukinmäki,Heat,36,0,0,36,0,0.0
+4253 Lpk Pukinmäki,Electricity,36,0,0,36,0,0.0
+4253 Päiväkoti Nuotti (Ryhmä Pukinmäki/Palsamipolku  10),Heat,36,36,0,0,0,1.0
+4253 Päiväkoti Nuotti (Ryhmä Pukinmäki/Palsamipolku  10),Electricity,36,32,0,4,0,0.8888888888888888
+4254 Lpk Ruskeasuo,Heat,36,36,0,0,0,1.0
+4254 Lpk Ruskeasuo,Electricity,36,30,0,6,0,0.8333333333333334
+4255 Siltamäen palvelukoti,Heat,36,36,0,0,0,1.0
+4255 Siltamäen palvelukoti,Electricity,36,30,0,6,0,0.8333333333333334
+4256 Hgin kuvataide- ja Kallion lukio,Heat,36,36,0,0,0,1.0
+4256 Hgin kuvataide- ja Kallion lukio,Electricity,36,30,0,6,0,0.8333333333333334
+4258 Lpk Perttu/rppk Arttu/varak Tiikeri,Heat,36,36,0,0,0,1.0
+4258 Lpk Perttu/rppk Arttu/varak Tiikeri,Electricity,36,30,0,6,0,0.8333333333333334
+4260 Pihlajiston ala-aste,Heat,36,0,0,36,0,0.0
+4260 Pihlajiston ala-aste,Electricity,36,0,0,36,0,0.0
+4260 Pihlajiston ala-aste ja päiväkoti,Heat,36,27,5,4,0,0.8888888888888888
+4260 Pihlajiston ala-aste ja päiväkoti,Electricity,36,8,0,28,0,0.2222222222222222
+4261 Teinilän lastenkoti/Pikalähetintie,Heat,36,36,0,0,0,1.0
+4261 Teinilän lastenkoti/Pikalähetintie,Electricity,36,30,0,6,0,0.8333333333333334
+4262 Lpk Kumina,Heat,36,0,0,36,0,0.0
+4262 Lpk Kumina,Electricity,36,0,0,36,0,0.0
+4262 Päiväkoti Kumina,Heat,36,36,0,0,0,1.0
+4262 Päiväkoti Kumina,Electricity,36,30,0,6,0,0.8333333333333334
+"4263 Palmia Oy Tukikohta, 25978 Tukikohta ",Heat,36,0,0,36,0,0.0
+"4263 Palmia Oy Tukikohta, 25978 Tukikohta ",Electricity,36,30,0,6,0,0.8333333333333334
+4264 Lpk Pikkusuo ja pavilj. pk Suosaari,Heat,36,35,0,0,1,0.9722222222222222
+4264 Lpk Pikkusuo ja pavilj. pk Suosaari,Electricity,36,30,0,6,0,0.8333333333333334
+"4265 Puistopolun peruskoulu, Lpk Mustakivi",Heat,36,36,0,0,0,1.0
+"4265 Puistopolun peruskoulu, Lpk Mustakivi",Electricity,36,30,0,6,0,0.8333333333333334
+4266 Lp Taivallahti,Heat,36,36,0,0,0,1.0
+4266 Lp Taivallahti,Electricity,36,30,0,6,0,0.8333333333333334
+4267 Kottby lågstadie,Heat,36,0,0,36,0,0.0
+4267 Kottby lågstadie,Electricity,36,0,0,36,0,0.0
+4268 Kallion lukio,Heat,36,36,0,0,0,1.0
+4268 Kallion lukio,Electricity,36,30,0,6,0,0.8333333333333334
+4269 Lpk Portti,Heat,36,36,0,0,0,1.0
+4269 Lpk Portti,Electricity,36,30,0,6,0,0.8333333333333334
+4270 Lp Tapuli (disabled),Heat,36,0,0,36,0,0.0
+4270 Lp Tapuli (disabled),Electricity,36,0,0,36,0,0.0
+4271 Aleksis Kiven peruskoulu,Heat,36,36,0,0,0,1.0
+4271 Aleksis Kiven peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4272 Lpk Pajamäki,Heat,36,36,0,0,0,1.0
+4272 Lpk Pajamäki,Electricity,36,30,0,6,0,0.8333333333333334
+4273 Stadin am.op/Prinsessantie 2,Heat,36,36,0,0,0,1.0
+4273 Stadin am.op/Prinsessantie 2,Electricity,36,30,0,6,0,0.8333333333333334
+4274 Roihuvuoren NT ja Lp Roihuvuori,Heat,36,0,0,36,0,0.0
+4274 Roihuvuoren NT ja Lp Roihuvuori,Electricity,36,0,0,36,0,0.0
+4274 Roihuvuoren nuorisotalo ja Leikkipuisto Roihuvuori,Heat,36,36,0,0,0,1.0
+4274 Roihuvuoren nuorisotalo ja Leikkipuisto Roihuvuori,Electricity,36,30,0,6,0,0.8333333333333334
+4275 Lpk Lokki,Heat,36,36,0,0,0,1.0
+4275 Lpk Lokki,Electricity,36,30,0,6,0,0.8333333333333334
+4276 Lpk Kaivopuisto,Heat,36,36,0,0,0,1.0
+4276 Lpk Kaivopuisto,Electricity,36,30,0,6,0,0.8333333333333334
+4277 Puistolanraitin ala-asteen koulu,Heat,36,0,0,36,0,0.0
+4277 Puistolanraitin ala-asteen koulu,Electricity,36,0,0,36,0,0.0
+4277 Puistolanraitin ala-asteen koulu / Päiväkoti Vihtorin eskarit,Heat,36,36,0,0,0,1.0
+4277 Puistolanraitin ala-asteen koulu / Päiväkoti Vihtorin eskarit,Electricity,36,30,0,6,0,0.8333333333333334
+4278 Roihuvuoren monipuolinen palvelukeskus,Heat,36,36,0,0,0,1.0
+4278 Roihuvuoren monipuolinen palvelukeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4279 Lpk Koralli,Heat,36,36,0,0,0,1.0
+4279 Lpk Koralli,Electricity,36,30,0,6,0,0.8333333333333334
+4280 Puistopolun peruskoulu Alapuisto,Heat,36,36,0,0,0,1.0
+4280 Puistopolun peruskoulu Alapuisto,Electricity,36,30,0,6,0,0.8333333333333334
+4281 Punanotkon väestönsuoja,Heat,36,36,0,0,0,1.0
+4281 Punanotkon väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4282 Snellmanin ala-aste/Lpk Rööperi,Heat,36,36,0,0,0,1.0
+4282 Snellmanin ala-aste/Lpk Rööperi,Electricity,36,30,0,6,0,0.8333333333333334
+4283 Lp Rusthollari,Heat,36,0,0,36,0,0.0
+4283 Lp Rusthollari,Electricity,36,5,0,31,0,0.1388888888888889
+4284 Talin jalkapallohalli/PO,Heat,36,0,0,36,0,0.0
+4284 Talin jalkapallohalli/PO,Electricity,36,0,0,36,0,0.0
+"4284 Talin jalkapallohalli/PO, 37818 rak 025",Heat,36,36,0,0,0,1.0
+"4284 Talin jalkapallohalli/PO, 37818 rak 025",Electricity,36,30,0,6,0,0.8333333333333334
+4285 Kaisaniemen ala-aste,Heat,36,36,0,0,0,1.0
+4285 Kaisaniemen ala-aste,Electricity,36,36,0,0,0,1.0
+4286 Lp Mellunmäki (disabled),Heat,36,0,0,36,0,0.0
+4286 Lp Mellunmäki (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+4288 Ent. Lpk Päiväpirtti (purku) ja Villa Bråvalla (myynti) ,Heat,36,35,0,1,0,0.9722222222222222
+4288 Ent. Lpk Päiväpirtti (purku) ja Villa Bråvalla (myynti) ,Electricity,36,34,0,1,1,0.9444444444444444
+"4288 Ent. Lpk Päiväpirtti,  Rajasaarentie 6, Purku ja Myynti",Heat,36,0,0,36,0,0.0
+"4288 Ent. Lpk Päiväpirtti,  Rajasaarentie 6, Purku ja Myynti",Electricity,36,0,0,36,0,0.0
+4288 Lpk Päiväpirtti,Heat,36,0,0,36,0,0.0
+4288 Lpk Päiväpirtti,Electricity,36,0,0,36,0,0.0
+4290 Tiilimäen väestönsuoja,Heat,36,36,0,0,0,1.0
+4290 Tiilimäen väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4290 Tiilimäki väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4290 Tiilimäki väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4291 Pihlajamäen ala-aste,Heat,36,36,0,0,0,1.0
+4291 Pihlajamäen ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4294 Grundskolan Norsen Cygnaeus-enheten,Heat,36,30,0,6,0,0.8333333333333334
+4294 Grundskolan Norsen Cygnaeus-enheten,Electricity,36,11,16,9,0,0.75
+"4295 Helsingin kielilukio, Paviljonki Lpk Puotinharju",Heat,36,0,0,36,0,0.0
+"4295 Helsingin kielilukio, Paviljonki Lpk Puotinharju",Electricity,36,0,0,36,0,0.0
+4295 Päiväkoti Puotila lisätila (paviljonki) ja Itiksen Symppis,Heat,36,36,0,0,0,1.0
+4295 Päiväkoti Puotila lisätila (paviljonki) ja Itiksen Symppis,Electricity,36,30,0,6,0,0.8333333333333334
+4296 Munkkivuoren ala-aste,Heat,36,36,0,0,0,1.0
+4296 Munkkivuoren ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4297 Vallilan terveysasema,Heat,36,36,0,0,0,1.0
+4297 Vallilan terveysasema,Electricity,36,30,0,6,0,0.8333333333333334
+4298 Pasilan kirjasto,Heat,36,36,0,0,0,1.0
+4298 Pasilan kirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+4299 Lpk Nalle,Heat,36,36,0,0,0,1.0
+4299 Lpk Nalle,Electricity,36,30,0,6,0,0.8333333333333334
+4301 Malmin vastaanotto,Heat,36,26,10,0,0,1.0
+4301 Malmin vastaanotto,Electricity,36,26,1,9,0,0.75
+4302 Lpk Elka,Heat,36,0,0,36,0,0.0
+4302 Lpk Elka,Electricity,36,0,0,36,0,0.0
+4303 Kontulan ala-asteen koulu,Heat,36,29,6,1,0,0.9722222222222222
+4303 Kontulan ala-asteen koulu,Electricity,36,25,11,0,0,1.0
+4304 Lpk Havukka,Heat,36,0,0,36,0,0.0
+4304 Lpk Havukka,Electricity,36,0,0,36,0,0.0
+"4305 Porolahden pk (ala-aste), kirjasto, hammash.",Heat,36,36,0,0,0,1.0
+"4305 Porolahden pk (ala-aste), kirjasto, hammash.",Electricity,36,36,0,0,0,1.0
+4307 Lp Rudolf,Heat,36,36,0,0,0,1.0
+4307 Lp Rudolf,Electricity,36,24,6,6,0,0.8333333333333334
+4308 Mellunmäen ala-aste,Heat,36,36,0,0,0,1.0
+4308 Mellunmäen ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4309 Kannelmäen peruskoulu/Runonlaulajantie 40,Heat,36,19,0,17,0,0.5277777777777778
+4309 Kannelmäen peruskoulu/Runonlaulajantie 40,Electricity,36,19,4,13,0,0.6388888888888888
+4310 Lpk Puotila,Heat,36,36,0,0,0,1.0
+4310 Lpk Puotila,Electricity,36,30,0,6,0,0.8333333333333334
+4311 Vartiokylän yläaste,Heat,36,35,0,1,0,0.9722222222222222
+4311 Vartiokylän yläaste,Electricity,36,30,0,6,0,0.8333333333333334
+4312 Lpk Saana,Heat,36,36,0,0,0,1.0
+4312 Lpk Saana,Electricity,36,30,0,6,0,0.8333333333333334
+"4314 Lpk Kotikallio, Rppk ja Vallian a-a",Heat,36,0,0,36,0,0.0
+"4314 Lpk Kotikallio, Rppk ja Vallian a-a",Electricity,36,0,0,36,0,0.0
+"4314 Päiväkoti Kotikallio, Ryhmäperhepäiväkoti Kummeli ja Vallilan ala-aste(Hermanni)",Heat,36,36,0,0,0,1.0
+"4314 Päiväkoti Kotikallio, Ryhmäperhepäiväkoti Kummeli ja Vallilan ala-aste(Hermanni)",Electricity,36,30,0,6,0,0.8333333333333334
+4315 Lpk Sakara,Heat,36,36,0,0,0,1.0
+4315 Lpk Sakara,Electricity,36,30,0,6,0,0.8333333333333334
+4316 Vesalan ala-aste (disabled),Heat,36,0,0,36,0,0.0
+4316 Vesalan ala-aste (disabled),Electricity,36,0,0,36,0,0.0
+4317 Vesalan peruskoulu,Heat,36,36,0,0,0,1.0
+4317 Vesalan peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4318 Leikkipuisto Salpausselkä,Heat,36,36,0,0,0,1.0
+4318 Leikkipuisto Salpausselkä,Electricity,36,30,0,6,0,0.8333333333333334
+4318 Lp Salpausselkä,Heat,36,0,0,36,0,0.0
+4318 Lp Salpausselkä,Electricity,36,0,0,36,0,0.0
+"4319 Lpk ja Lp Santahamina, ala-aste",Heat,36,36,0,0,0,1.0
+"4319 Lpk ja Lp Santahamina, ala-aste",Electricity,36,30,0,6,0,0.8333333333333334
+4320 Crusellin peruskoulu,Heat,36,36,0,0,0,1.0
+4320 Crusellin peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4320 Ruoholahden ala-aste,Heat,36,0,0,36,0,0.0
+4320 Ruoholahden ala-aste,Electricity,36,0,0,36,0,0.0
+4321 Lpk Sarvasto (disabled),Heat,36,0,0,36,0,0.0
+4321 Lpk Sarvasto (disabled),Electricity,36,0,0,36,0,0.0
+4323 Porolahden peruskoulu,Heat,36,36,0,0,0,1.0
+4323 Porolahden peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4323 Porolahden peruskoulu ylä-aste,Heat,36,0,0,36,0,0.0
+4323 Porolahden peruskoulu ylä-aste,Electricity,36,0,0,36,0,0.0
+4324 Lpk Kaartintorppa,Heat,36,36,0,0,0,1.0
+4324 Lpk Kaartintorppa,Electricity,36,30,0,6,0,0.8333333333333334
+4325 Lpk Savela,Heat,36,36,0,0,0,1.0
+4325 Lpk Savela,Electricity,36,30,0,6,0,0.8333333333333334
+4326 Pasilan peruskoulu/Savonkatu 2,Heat,36,36,0,0,0,1.0
+4326 Pasilan peruskoulu/Savonkatu 2,Electricity,36,30,0,6,0,0.8333333333333334
+4328 HYKS Psykiatriakeskus,Heat,36,36,0,0,0,1.0
+4328 HYKS Psykiatriakeskus,Electricity,36,30,0,6,0,0.8333333333333334
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",Heat,36,36,0,0,0,1.0
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",Electricity,36,30,0,6,0,0.8333333333333334
+"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera",Heat,36,0,0,36,0,0.0
+"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera",Electricity,36,0,0,36,0,0.0
+4330 Siltamäen ala-aste,Heat,36,36,0,0,0,1.0
+4330 Siltamäen ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4331 Siltavuoren väestönsuoja,Heat,36,36,0,0,0,1.0
+4331 Siltavuoren väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4331 Siltavuorenranta väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4331 Siltavuorenranta väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4332 Lpk Satama,Heat,36,36,0,0,0,1.0
+4332 Lpk Satama,Electricity,36,30,0,6,0,0.8333333333333334
+4333 Kruununhaan yläasteen koulu,Heat,36,36,0,0,0,1.0
+4333 Kruununhaan yläasteen koulu,Electricity,36,30,0,6,0,0.8333333333333334
+4335 Sofialehdon osastot,Heat,36,35,0,1,0,0.9722222222222222
+4335 Sofialehdon osastot,Electricity,36,30,0,6,0,0.8333333333333334
+4336 Lpk Vanhainen,Heat,36,0,0,36,0,0.0
+4336 Lpk Vanhainen,Electricity,36,11,0,25,0,0.3055555555555556
+4337 Hoplaxskolan (Solnantie 18-20),Heat,36,36,0,0,0,1.0
+4337 Hoplaxskolan (Solnantie 18-20),Electricity,36,30,0,6,0,0.8333333333333334
+4337 Hoplaxskolan/Solnantie 18-20,Heat,36,0,0,36,0,0.0
+4337 Hoplaxskolan/Solnantie 18-20,Electricity,36,0,0,36,0,0.0
+"4338 Jakomäen Sydän Kankarepuiston peruskoulu, Uimahalli, päiväkoti, lp & nuorisotalo",Heat,36,36,0,0,0,1.0
+"4338 Jakomäen Sydän Kankarepuiston peruskoulu, Uimahalli, päiväkoti, lp & nuorisotalo",Electricity,36,30,0,6,0,0.8333333333333334
+"4338 Jakomäen Sydän, Kankarepuiston pk/lpk/lp ja nt",Heat,36,0,0,36,0,0.0
+"4338 Jakomäen Sydän, Kankarepuiston pk/lpk/lp ja nt",Electricity,36,0,0,36,0,0.0
+4339 Hoplaxskolan/Sorolantie 2,Heat,36,36,0,0,0,1.0
+4339 Hoplaxskolan/Sorolantie 2,Electricity,36,30,0,6,0,0.8333333333333334
+4342 Zacharias Topeliusskolan,Heat,36,36,0,0,0,1.0
+4342 Zacharias Topeliusskolan,Electricity,36,30,0,6,0,0.8333333333333334
+4343 Entinen Pelastuskoulu (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4343 Entinen Pelastuskoulu (disabled),Electricity,36,9,0,26,1,0.25
+4345 Strömberginpuisto väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4345 Strömberginpuisto väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4345 Strömberginpuiston väestönsuoja,Heat,36,0,0,36,0,0.0
+4345 Strömberginpuiston väestönsuoja,Electricity,36,36,0,0,0,1.0
+4347 Lp Strömberg,Heat,36,0,0,36,0,0.0
+4347 Lp Strömberg,Electricity,36,36,0,0,0,1.0
+4348 Stadin am.op/Sturenkatu 18-20,Heat,36,36,0,0,0,1.0
+4348 Stadin am.op/Sturenkatu 18-20,Electricity,36,36,0,0,0,1.0
+4349 Sturenkatu 2,Heat,36,0,0,36,0,0.0
+4349 Sturenkatu 2,Electricity,36,0,0,36,0,0.0
+4349 Vallilan ala-aste (Sturenkatu 2/lisätiloja ja väistöjä),Heat,36,36,0,0,0,1.0
+4349 Vallilan ala-aste (Sturenkatu 2/lisätiloja ja väistöjä),Electricity,36,30,0,6,0,0.8333333333333334
+4350 Åshöjdens grundskola,Heat,36,36,0,0,0,1.0
+4350 Åshöjdens grundskola,Electricity,36,30,0,6,0,0.8333333333333334
+4351 Brändö ls / gymnasium,Heat,36,35,0,1,0,0.9722222222222222
+4351 Brändö ls / gymnasium,Electricity,36,30,0,6,0,0.8333333333333334
+4353 Suomenlinnan ala-aste,Heat,36,36,0,0,0,1.0
+4353 Suomenlinnan ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+"4353 Suomenlinnan ala-aste, 40886 koulurakennus ",Heat,36,0,0,36,0,0.0
+"4353 Suomenlinnan ala-aste, 40886 koulurakennus ",Electricity,36,0,0,36,0,0.0
+4354 Suursuon virastotalo (suvi),Heat,36,36,0,0,0,1.0
+4354 Suursuon virastotalo (suvi),Electricity,36,30,0,6,0,0.8333333333333334
+4355 Suursuon sairaala ja Maunulan terveysasema,Heat,36,36,0,0,0,1.0
+4355 Suursuon sairaala ja Maunulan terveysasema,Electricity,36,30,0,6,0,0.8333333333333334
+4356 Suutarilan terveyskeskus,Heat,36,36,0,0,0,1.0
+4356 Suutarilan terveyskeskus,Electricity,36,7,0,29,0,0.19444444444444445
+4357 Lpk Suvi (disabled),Heat,36,0,0,36,0,0.0
+4357 Lpk Suvi (disabled),Electricity,36,0,0,36,0,0.0
+4358 Kulosaari väestönsuoja,Heat,36,0,0,36,0,0.0
+4358 Kulosaari väestönsuoja,Electricity,36,0,0,36,0,0.0
+"4358 Kulosaari väestönsuoja, 35694 väestönsuoja",Heat,36,36,0,0,0,1.0
+"4358 Kulosaari väestönsuoja, 35694 väestönsuoja",Electricity,36,0,0,36,0,0.0
+4359 Lpk Floora ja paviljonki (Vaahterakylä),Heat,36,36,0,0,0,1.0
+4359 Lpk Floora ja paviljonki (Vaahterakylä),Electricity,36,30,0,6,0,0.8333333333333334
+4360 Lpk Särki (disabled),Heat,36,0,0,36,0,0.0
+4360 Lpk Särki (disabled),Electricity,36,0,0,36,0,0.0
+4361 Lpk Sinivuori,Heat,36,0,0,36,0,0.0
+4361 Lpk Sinivuori,Electricity,36,0,0,36,0,0.0
+4361 Päiväkoti Sinivuori,Heat,36,35,0,1,0,0.9722222222222222
+4361 Päiväkoti Sinivuori,Electricity,36,30,0,6,0,0.8333333333333334
+4362 Lauttasaaren terveyskeskus,Heat,36,36,0,0,0,1.0
+4362 Lauttasaaren terveyskeskus,Electricity,36,30,0,6,0,0.8333333333333334
+4364 Monitoimitalo Takatasku,Heat,36,0,0,36,0,0.0
+4364 Monitoimitalo Takatasku,Electricity,36,0,0,36,0,0.0
+"4364 Päiväkoti Takatasku, Monitoimitalo Takatasku",Heat,36,35,0,1,0,0.9722222222222222
+"4364 Päiväkoti Takatasku, Monitoimitalo Takatasku",Electricity,36,30,0,6,0,0.8333333333333334
+4365 Strömbergin ala-aste,Heat,36,36,0,0,0,1.0
+4365 Strömbergin ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4366 Drumsö lågstadieskola,Heat,36,31,5,0,0,1.0
+4366 Drumsö lågstadieskola,Electricity,36,19,1,16,0,0.5555555555555556
+"4367 Talttakuja 4, Stara toimipiste",Heat,36,36,0,0,0,1.0
+"4367 Talttakuja 4, Stara toimipiste",Electricity,36,30,0,6,0,0.8333333333333334
+4368 Malmin peruskoulu (Talvela/Talvelantie 1),Heat,36,36,0,0,0,1.0
+4368 Malmin peruskoulu (Talvela/Talvelantie 1),Electricity,36,30,0,6,0,0.8333333333333334
+4368 Malmin peruskoulu/Talvelantie 1,Heat,36,0,0,36,0,0.0
+4368 Malmin peruskoulu/Talvelantie 1,Electricity,36,0,0,36,0,0.0
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",Heat,36,36,0,0,0,1.0
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",Electricity,36,30,0,6,0,0.8333333333333334
+4371 Pasilan pk/Alppilan lukio/Tammisaarenkatu 2,Heat,36,36,0,0,0,1.0
+4371 Pasilan pk/Alppilan lukio/Tammisaarenkatu 2,Electricity,36,30,0,6,0,0.8333333333333334
+4372 Tehtaankadun ala-aste,Heat,36,36,0,0,0,1.0
+4372 Tehtaankadun ala-aste,Electricity,36,28,0,8,0,0.7777777777777778
+4373 Oulunkylän ala-aste,Heat,36,0,0,36,0,0.0
+4373 Oulunkylän ala-aste,Electricity,36,0,0,36,0,0.0
+4373 Oulunkylän ala-aste (Teinintie) ja Päiväkoti Kulkuri,Heat,36,36,0,0,0,1.0
+4373 Oulunkylän ala-aste (Teinintie) ja Päiväkoti Kulkuri,Electricity,36,35,0,0,1,0.9722222222222222
+4374 Lpk Norppa,Heat,36,36,0,0,0,1.0
+4374 Lpk Norppa,Electricity,36,30,0,6,0,0.8333333333333334
+4375 Temppeliaukio väestönsuoja,Heat,36,0,0,36,0,0.0
+4375 Temppeliaukio väestönsuoja,Electricity,36,0,0,36,0,0.0
+"4375 Temppeliaukio väestönsuoja, 2732 väestönsuoja",Heat,36,0,0,36,0,0.0
+"4375 Temppeliaukio väestönsuoja, 2732 väestönsuoja",Electricity,36,0,0,36,0,0.0
+4375 Temppeliaukion väestönsuoja,Heat,36,0,0,36,0,0.0
+4375 Temppeliaukion väestönsuoja,Electricity,36,11,0,25,0,0.3055555555555556
+4377 Lp Tervapääsky (disabled),Heat,36,0,0,36,0,0.0
+4377 Lp Tervapääsky (disabled),Electricity,36,0,0,36,0,0.0
+4378 Lpk Tilhi,Heat,36,36,0,0,0,1.0
+4378 Lpk Tilhi,Electricity,36,30,0,6,0,0.8333333333333334
+"4379 Pikku-Huopalahden ala-aste, Lpk Purje",Heat,36,36,0,0,0,1.0
+"4379 Pikku-Huopalahden ala-aste, Lpk Purje",Electricity,36,30,0,6,0,0.8333333333333334
+4380 Pohjois-Haagan ala-aste,Heat,36,36,0,0,0,1.0
+4380 Pohjois-Haagan ala-aste,Electricity,36,29,0,7,0,0.8055555555555556
+4381 Tölö gymnasium,Heat,36,36,0,0,0,1.0
+4381 Tölö gymnasium,Electricity,36,30,0,6,0,0.8333333333333334
+4382 Töölön kirjasto,Heat,36,36,0,0,0,1.0
+4382 Töölön kirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+4383 Helsingin kuvataidelukio,Heat,36,35,0,1,0,0.9722222222222222
+4383 Helsingin kuvataidelukio,Electricity,36,30,0,6,0,0.8333333333333334
+4384 Torkkelinmäki väestönsuoja,Heat,36,36,0,0,0,1.0
+4384 Torkkelinmäki väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4384 Torkkelinmäki väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4384 Torkkelinmäki väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4385 Lp Trumpetti (disabled),Heat,36,0,0,36,0,0.0
+4385 Lp Trumpetti (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+"4390 Elmu ry, Tulppakuja 4",Heat,36,0,0,36,0,0.0
+"4390 Elmu ry, Tulppakuja 4",Electricity,36,0,0,36,0,0.0
+4390 Tulppakuja 3 / Holkkitie 5,Heat,36,0,0,36,0,0.0
+4390 Tulppakuja 3 / Holkkitie 5,Electricity,36,0,0,36,0,0.0
+"4391 Pihkapuiston a-a,Lpk ja Lp Kaunokki",Heat,36,32,0,4,0,0.8888888888888888
+"4391 Pihkapuiston a-a,Lpk ja Lp Kaunokki",Electricity,36,33,3,0,0,1.0
+"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano",Heat,36,0,0,36,0,0.0
+"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano",Electricity,36,0,0,36,0,0.0
+4392 Tuomarinkylän kartano/Stara/PO,Heat,36,36,0,0,0,1.0
+4392 Tuomarinkylän kartano/Stara/PO,Electricity,36,30,0,6,0,0.8333333333333334
+4394 Vesala väestönsuoja,Heat,36,36,0,0,0,1.0
+4394 Vesala väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4397 Tähtitorni 1 & 2 väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4397 Tähtitorni 1 & 2 väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4397 Tähtitorninvuoren väestönsuojat 1-2,Heat,36,36,0,0,0,1.0
+4397 Tähtitorninvuoren väestönsuojat 1-2,Electricity,36,30,0,6,0,0.8333333333333334
+4398 Lpk Kaskisavu,Heat,36,36,0,0,0,1.0
+4398 Lpk Kaskisavu,Electricity,36,30,0,6,0,0.8333333333333334
+4399 Suutarinkylän peruskoulu (Töyrynummentie) / Päiväkoti Kaskisavun eskariryhmä,Heat,36,36,0,0,0,1.0
+4399 Suutarinkylän peruskoulu (Töyrynummentie) / Päiväkoti Kaskisavun eskariryhmä,Electricity,36,30,0,6,0,0.8333333333333334
+4399 Suutarinkylän peruskoulu/Töyrynummentie 8,Heat,36,0,0,36,0,0.0
+4399 Suutarinkylän peruskoulu/Töyrynummentie 8,Electricity,36,0,0,36,0,0.0
+4400 Töölön ala-aste,Heat,36,35,0,1,0,0.9722222222222222
+4400 Töölön ala-aste,Electricity,36,33,0,3,0,0.9166666666666666
+"4402 Lpk Piltti, Dh Pilten",Heat,36,36,0,0,0,1.0
+"4402 Lpk Piltti, Dh Pilten",Electricity,36,30,0,6,0,0.8333333333333334
+4403 Hyvösen lastenkoti (Unikkopolku 4),Heat,36,36,0,0,0,1.0
+4403 Hyvösen lastenkoti (Unikkopolku 4),Electricity,36,30,0,6,0,0.8333333333333334
+4404 Leikkipuisto Unikko,Heat,36,36,0,0,0,1.0
+4404 Leikkipuisto Unikko,Electricity,36,30,0,6,0,0.8333333333333334
+4404 Lp Unikko,Heat,36,0,0,36,0,0.0
+4404 Lp Unikko,Electricity,36,0,0,36,0,0.0
+4405 Grundskolan Norsen,Heat,36,36,0,0,0,1.0
+4405 Grundskolan Norsen,Electricity,36,30,0,6,0,0.8333333333333334
+4406 Käpylän peruskoulu/Untamo 001/Väinölä 002,Heat,36,12,7,17,0,0.5277777777777778
+4406 Käpylän peruskoulu/Untamo 001/Väinölä 002,Electricity,36,36,0,0,0,1.0
+4407 Lpk Strömsinlahti,Heat,36,36,0,0,0,1.0
+4407 Lpk Strömsinlahti,Electricity,36,31,0,5,0,0.8611111111111112
+4411 Lp Iso-Antti,Heat,36,0,0,36,0,0.0
+4411 Lp Iso-Antti,Electricity,36,36,0,0,0,1.0
+"4412 Lp Kannelmäki, 34966 leikkipuisto (disabled)",Heat,36,0,0,36,0,0.0
+"4412 Lp Kannelmäki, 34966 leikkipuisto (disabled)",Electricity,36,10,0,26,0,0.2777777777777778
+4413 Haagan peruskoulun lisätilat,Heat,36,0,0,36,0,0.0
+4413 Haagan peruskoulun lisätilat,Electricity,36,0,0,36,0,0.0
+"4413 Haagan peruskoulun lisätilat , Vanha Viertotie 23, 8188 koulurakennus",Heat,36,36,0,0,0,1.0
+"4413 Haagan peruskoulun lisätilat , Vanha Viertotie 23, 8188 koulurakennus",Electricity,36,30,0,6,0,0.8333333333333334
+4420 Suutarinkylän peruskoulu / Päiväkoti Vaskiniitty,Heat,36,36,0,0,0,1.0
+4420 Suutarinkylän peruskoulu / Päiväkoti Vaskiniitty,Electricity,36,30,0,6,0,0.8333333333333334
+4420 Suutarinkylän peruskoulu+päiväkoti Vaskiniitty,Heat,36,0,0,36,0,0.0
+4420 Suutarinkylän peruskoulu+päiväkoti Vaskiniitty,Electricity,36,0,0,36,0,0.0
+4422 Tapanilan ala-aste,Heat,36,36,0,0,0,1.0
+4422 Tapanilan ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4422 Tapanilan ala-aste/Veljestenp. 2,Heat,36,0,0,36,0,0.0
+4422 Tapanilan ala-aste/Veljestenp. 2,Electricity,36,0,0,36,0,0.0
+4425 Lpk Karavaani/Vuosaaren pk,Heat,36,36,0,0,0,1.0
+4425 Lpk Karavaani/Vuosaaren pk,Electricity,36,30,0,6,0,0.8333333333333334
+4426 Stadin ammattiopisto/Sturenkatu 22,Heat,36,25,0,11,0,0.6944444444444444
+4426 Stadin ammattiopisto/Sturenkatu 22,Electricity,36,0,0,36,0,0.0
+4427 Lpk Pelimanni/Vetelintie 4,Heat,36,0,0,36,0,0.0
+4427 Lpk Pelimanni/Vetelintie 4,Electricity,36,0,0,36,0,0.0
+4427 Lpk Pelimanni/Vetelintie 4 (disabloitu),Heat,36,32,0,4,0,0.8888888888888888
+4427 Lpk Pelimanni/Vetelintie 4 (disabloitu),Electricity,36,32,0,4,0,0.8888888888888888
+4428 Lpk Vihtori,Heat,36,0,0,36,0,0.0
+4428 Lpk Vihtori,Electricity,36,0,0,36,0,0.0
+4428 Päiväkoti Vihtori,Heat,36,0,0,36,0,0.0
+4428 Päiväkoti Vihtori,Electricity,36,36,0,0,0,1.0
+4430 Lpk Viikinki,Heat,36,0,0,36,0,0.0
+4430 Lpk Viikinki,Electricity,36,36,0,0,0,1.0
+"4431 Pitäjänmäen peruskoulu ja nuorisotalo, kirjasto",Heat,36,36,0,0,0,1.0
+"4431 Pitäjänmäen peruskoulu ja nuorisotalo, kirjasto",Electricity,36,36,0,0,0,1.0
+4433 Lpk Viskuri,Heat,36,36,0,0,0,1.0
+4433 Lpk Viskuri,Electricity,36,30,0,6,0,0.8333333333333334
+4434 Lpk Roihuvuori,Heat,36,36,0,0,0,1.0
+4434 Lpk Roihuvuori,Electricity,36,30,0,6,0,0.8333333333333334
+4435 Roihuvuoren ala-aste.,Heat,36,36,0,0,0,1.0
+4435 Roihuvuoren ala-aste.,Electricity,36,30,0,6,0,0.8333333333333334
+4436 Kluuvi väestönsuoja,Heat,36,0,0,36,0,0.0
+4436 Kluuvi väestönsuoja,Electricity,36,0,0,36,0,0.0
+"4436 Kluuvi väestönsuoja, 999710 väestönsuoja",Heat,36,0,0,36,0,0.0
+"4436 Kluuvi väestönsuoja, 999710 väestönsuoja",Electricity,36,0,0,36,0,0.0
+4436 Kluuvin väestönsuoja,Heat,36,25,0,11,0,0.6944444444444444
+4436 Kluuvin väestönsuoja,Electricity,36,5,0,31,0,0.1388888888888889
+4437 Lpk Vuorilinna,Heat,36,0,0,36,0,0.0
+4437 Lpk Vuorilinna,Electricity,36,35,0,0,1,0.9722222222222222
+4438 Vuosaaren lukio,Heat,36,36,0,0,0,1.0
+4438 Vuosaaren lukio,Electricity,36,30,0,6,0,0.8333333333333334
+4439 Tyynelän toimintakeskus,Heat,36,36,0,0,0,1.0
+4439 Tyynelän toimintakeskus,Electricity,36,31,0,5,0,0.8611111111111112
+"4441 Wäinö Aaltosen tie 7, pientalo (disabled)",Heat,36,17,1,18,0,0.5
+"4441 Wäinö Aaltosen tie 7, pientalo (disabled)",Electricity,36,1,0,35,0,0.027777777777777776
+4443 Paloheinän ala-aste ja Lp Soihtu,Heat,36,36,0,0,0,1.0
+4443 Paloheinän ala-aste ja Lp Soihtu,Electricity,36,30,0,6,0,0.8333333333333334
+4444 Lpk Valkea,Heat,36,36,0,0,0,1.0
+4444 Lpk Valkea,Electricity,36,30,0,6,0,0.8333333333333334
+4445 Lpk Kotitorppa (disabloitu),Heat,36,0,0,36,0,0.0
+4445 Lpk Kotitorppa (disabloitu),Electricity,36,0,0,36,0,0.0
+4446 Torpparinmäen peruskoulu,Heat,36,36,0,0,0,1.0
+4446 Torpparinmäen peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4447 Myllypuron peruskoulu/Yläkivenrinne 4,Heat,36,36,0,0,0,1.0
+4447 Myllypuron peruskoulu/Yläkivenrinne 4,Electricity,36,36,0,0,0,1.0
+"4448 Myllypuron peruskoulu, Lpk, Lp ja NT, Yläkivenr. 6",Heat,36,35,0,0,1,0.9722222222222222
+"4448 Myllypuron peruskoulu, Lpk, Lp ja NT, Yläkivenr. 6",Electricity,36,30,0,6,0,0.8333333333333334
+4449 Myllypuro väestönsuoja,Heat,36,36,0,0,0,1.0
+4449 Myllypuro väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4450 Yrjönkadun uimahalli,Heat,36,36,0,0,0,1.0
+4450 Yrjönkadun uimahalli,Electricity,36,30,0,6,0,0.8333333333333334
+4451 Lpk Karhi,Heat,36,36,0,0,0,1.0
+4451 Lpk Karhi,Electricity,36,30,0,6,0,0.8333333333333334
+4452 Leikkipuisto Kimmo,Heat,36,0,0,36,0,0.0
+4452 Leikkipuisto Kimmo,Electricity,36,36,0,0,0,1.0
+4452 Lp Kimmo,Heat,36,0,0,36,0,0.0
+4452 Lp Kimmo,Electricity,36,0,0,36,0,0.0
+4453 Haagan pelastusasema,Heat,36,0,0,36,0,0.0
+4453 Haagan pelastusasema,Electricity,36,36,0,0,0,1.0
+4453 Haagan pelastusasema/PO,Heat,36,0,0,36,0,0.0
+4453 Haagan pelastusasema/PO,Electricity,36,0,0,36,0,0.0
+4454 Vallinkoskenkatu väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4454 Vallinkoskenkatu väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4454 Vallinkoskentie 11 väestönsuoja,Heat,36,36,0,0,0,1.0
+4454 Vallinkoskentie 11 väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+"4455 Itä-Pakilan ala-aste, viipale",Heat,36,0,0,36,0,0.0
+"4455 Itä-Pakilan ala-aste, viipale",Electricity,36,10,0,25,1,0.2777777777777778
+4456 Gunillanpolun väestönsuoja,Heat,36,0,0,36,0,0.0
+4456 Gunillanpolun väestönsuoja,Electricity,36,36,0,0,0,1.0
+4458 Kastelholmantie väestönsuoja,Heat,36,36,0,0,0,1.0
+4458 Kastelholmantie väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4459 Klaarantie väestönsuoja,Heat,36,0,0,36,0,0.0
+4459 Klaarantie väestönsuoja,Electricity,36,0,0,36,0,0.0
+4459 Klaarantien väestönsuoja,Heat,36,0,0,36,0,0.0
+4459 Klaarantien väestönsuoja,Electricity,36,36,0,0,0,1.0
+"4460 Arhotien väestönsuoja, 41180 väestönsuoja ",Heat,36,0,0,36,0,0.0
+"4460 Arhotien väestönsuoja, 41180 väestönsuoja ",Electricity,36,36,0,0,0,1.0
+4461 Roihupellon väestönsuoja,Heat,36,36,0,0,0,1.0
+4461 Roihupellon väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4461 Roihupelto väestönsuoja,Heat,36,0,0,36,0,0.0
+4461 Roihupelto väestönsuoja,Electricity,36,0,0,36,0,0.0
+4464 Lokkalanlehdon väestönsuoja,Heat,36,0,0,36,0,0.0
+4464 Lokkalanlehdon väestönsuoja,Electricity,36,36,0,0,0,1.0
+4464 Lokkalanlehto väestönsuoja/PO,Heat,36,0,0,36,0,0.0
+4464 Lokkalanlehto väestönsuoja/PO,Electricity,36,0,0,36,0,0.0
+4465 Laakso väestönsuoja,Heat,36,0,0,36,0,0.0
+4465 Laakso väestönsuoja,Electricity,36,0,0,36,0,0.0
+4465 Laakson väestönsuoja,Heat,36,36,0,0,0,1.0
+4465 Laakson väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4466 Lp Munkki,Heat,36,5,0,31,0,0.1388888888888889
+4466 Lp Munkki,Electricity,36,34,0,0,2,0.9444444444444444
+4467 Munkkiniemen puisto väestönsuoja,Heat,36,0,0,36,0,0.0
+4467 Munkkiniemen puisto väestönsuoja,Electricity,36,36,0,0,0,1.0
+4468 Lp Tullinpuomi,Heat,36,0,0,36,0,0.0
+4468 Lp Tullinpuomi,Electricity,36,36,0,0,0,1.0
+4469 Lpk Myllytonttu ja Lp Mustapuro,Heat,36,36,0,0,0,1.0
+4469 Lpk Myllytonttu ja Lp Mustapuro,Electricity,36,30,0,6,0,0.8333333333333334
+4470 Lp Mäkitorppa,Heat,36,36,0,0,0,1.0
+4470 Lp Mäkitorppa,Electricity,36,30,0,6,0,0.8333333333333334
+4471 Lp Nuoli,Heat,36,0,0,36,0,0.0
+4471 Lp Nuoli,Electricity,36,33,0,3,0,0.9166666666666666
+4475 Lpk Lemmikki,Heat,36,36,0,0,0,1.0
+4475 Lpk Lemmikki,Electricity,36,30,0,6,0,0.8333333333333334
+4476 Lp Seppä (disabled),Heat,36,3,1,32,0,0.1111111111111111
+4476 Lp Seppä (disabled),Electricity,36,5,0,31,0,0.1388888888888889
+4477 Lp Ulvila,Heat,36,36,0,0,0,1.0
+4477 Lp Ulvila,Electricity,36,30,0,6,0,0.8333333333333334
+4478 Roihupellon harjoitusalue,Heat,36,0,0,36,0,0.0
+4478 Roihupellon harjoitusalue,Electricity,36,0,0,36,0,0.0
+4478 Roihupellon harjoitusalue/PO,Heat,36,0,0,36,0,0.0
+4478 Roihupellon harjoitusalue/PO,Electricity,36,0,0,36,0,0.0
+4479 Kaupunginteatteri,Heat,36,36,0,0,0,1.0
+4479 Kaupunginteatteri,Electricity,36,30,0,6,0,0.8333333333333334
+4480 Lpk ja Lp Tuorinniemi,Heat,36,36,0,0,0,1.0
+4480 Lpk ja Lp Tuorinniemi,Electricity,36,30,0,6,0,0.8333333333333334
+4481 Lpk Siima,Heat,36,36,0,0,0,1.0
+4481 Lpk Siima,Electricity,36,30,0,6,0,0.8333333333333334
+4482 Särkiniemen puisto/PO (disabled),Heat,36,0,0,36,0,0.0
+4482 Särkiniemen puisto/PO (disabled),Electricity,36,1,0,35,0,0.027777777777777776
+4483 Ruskeasuon liikunta- ja ratsastushallit/PO,Heat,36,36,0,0,0,1.0
+4483 Ruskeasuon liikunta- ja ratsastushallit/PO,Electricity,36,0,0,36,0,0.0
+4484 Herttoniemen vastaanotto,Heat,36,36,0,0,0,1.0
+4484 Herttoniemen vastaanotto,Electricity,36,30,0,6,0,0.8333333333333334
+4486 Lapinlahden sairaala,Heat,36,36,0,0,0,1.0
+4486 Lapinlahden sairaala,Electricity,36,30,0,6,0,0.8333333333333334
+4487 Pasilan työkeskus Fanninmäki,Heat,36,25,0,11,0,0.6944444444444444
+4487 Pasilan työkeskus Fanninmäki,Electricity,36,0,0,36,0,0.0
+4489 Lpk The Little English Kindergarten Eläintarha,Heat,36,0,0,36,0,0.0
+4489 Lpk The Little English Kindergarten Eläintarha,Electricity,36,30,0,6,0,0.8333333333333334
+4490 Herttoniemenrannan ala-aste,Heat,36,36,0,0,0,1.0
+4490 Herttoniemenrannan ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4491 Palvelutalo Kivitasku,Heat,36,36,0,0,0,1.0
+4491 Palvelutalo Kivitasku,Electricity,36,30,0,6,0,0.8333333333333334
+4492 Lpk Ruusu,Heat,36,36,0,0,0,1.0
+4492 Lpk Ruusu,Electricity,36,30,0,6,0,0.8333333333333334
+4495 Lpk Ranta,Heat,36,36,0,0,0,1.0
+4495 Lpk Ranta,Electricity,36,30,0,6,0,0.8333333333333334
+4497 Agroksenmäki väestönsuoja (disabled),Heat,36,6,0,30,0,0.16666666666666666
+4497 Agroksenmäki väestönsuoja (disabled),Electricity,36,0,0,36,0,0.0
+4498 Porolahti väestönsuoja,Heat,36,0,0,36,0,0.0
+4498 Porolahti väestönsuoja,Electricity,36,0,0,36,0,0.0
+"4498 Porolahti väestönsuoja, 25865 väestönsuoja",Heat,36,0,0,36,0,0.0
+"4498 Porolahti väestönsuoja, 25865 väestönsuoja",Electricity,36,0,0,36,0,0.0
+4499 Lpk Kamomilla,Heat,36,36,0,0,0,1.0
+4499 Lpk Kamomilla,Electricity,36,30,0,6,0,0.8333333333333334
+4502 Solakallionkuja 3 (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4502 Solakallionkuja 3 (disabled),Electricity,36,0,0,36,0,0.0
+"4504 Poikkilaakson ala-aste, Lpk Poikkilaakso",Heat,36,36,0,0,0,1.0
+"4504 Poikkilaakson ala-aste, Lpk Poikkilaakso",Electricity,36,30,0,6,0,0.8333333333333334
+4506 Maunulan väestönsuoja,Heat,36,36,0,0,0,1.0
+4506 Maunulan väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4507 Aurinkolahden pk/Lpk Auringonpilkku,Heat,36,36,0,0,0,1.0
+4507 Aurinkolahden pk/Lpk Auringonpilkku,Electricity,36,30,0,6,0,0.8333333333333334
+4509 Lpk Porslahti,Heat,36,36,0,0,0,1.0
+4509 Lpk Porslahti,Electricity,36,30,0,6,0,0.8333333333333334
+"4510 Laajasalon terveyskeskus, 46368 terveyskeskus",Heat,36,36,0,0,0,1.0
+"4510 Laajasalon terveyskeskus, 46368 terveyskeskus",Electricity,36,30,0,6,0,0.8333333333333334
+"4511 Lpk Kajuutta, Perhetalo Kajuutta",Heat,36,36,0,0,0,1.0
+"4511 Lpk Kajuutta, Perhetalo Kajuutta",Electricity,36,0,0,0,36,0.0
+4512 Korttelitalo Ruuti,Heat,36,36,0,0,0,1.0
+4512 Korttelitalo Ruuti,Electricity,36,30,0,6,0,0.8333333333333334
+4513 Aurinkolahden peruskoulu,Heat,36,36,0,0,0,1.0
+4513 Aurinkolahden peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4514 Lpk Savotta,Heat,36,0,0,36,0,0.0
+4514 Lpk Savotta,Electricity,36,0,0,36,0,0.0
+4514 Päiväkoti Savotta,Heat,36,0,0,36,0,0.0
+4514 Päiväkoti Savotta,Electricity,36,36,0,0,0,1.0
+4515 Lpk Auringonkukka,Heat,36,36,0,0,0,1.0
+4515 Lpk Auringonkukka,Electricity,36,30,0,6,0,0.8333333333333334
+4516 Lpk Mestari,Heat,36,36,0,0,0,1.0
+4516 Lpk Mestari,Electricity,36,30,0,6,0,0.8333333333333334
+4517 Leikkipuisto Kurranummi,Heat,36,36,0,0,0,1.0
+4517 Leikkipuisto Kurranummi,Electricity,36,30,0,6,0,0.8333333333333334
+4517 Lp Kurranummi,Heat,36,0,0,36,0,0.0
+4517 Lp Kurranummi,Electricity,36,0,0,36,0,0.0
+"4518 Runeberginkatu 4cA, Stara Kampin luola",Heat,36,36,0,0,0,1.0
+"4518 Runeberginkatu 4cA, Stara Kampin luola",Electricity,36,30,0,6,0,0.8333333333333334
+4519 Lpk Merituuli,Heat,36,36,0,0,0,1.0
+4519 Lpk Merituuli,Electricity,36,30,0,6,0,0.8333333333333334
+4520 Mellunkylän pelastusasema,Heat,36,36,0,0,0,1.0
+4520 Mellunkylän pelastusasema,Electricity,36,30,0,6,0,0.8333333333333334
+4521 Tammisalon korttelitalo/Lpk Tammisalo/koulu,Heat,36,36,0,0,0,1.0
+4521 Tammisalon korttelitalo/Lpk Tammisalo/koulu,Electricity,36,30,0,6,0,0.8333333333333334
+4522 Onnentie 13 (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4522 Onnentie 13 (disabled),Electricity,36,0,0,36,0,0.0
+4525 Lpk Leipuri,Heat,36,36,0,0,0,1.0
+4525 Lpk Leipuri,Electricity,36,30,0,6,0,0.8333333333333334
+4526 Lp Viikkari,Heat,36,36,0,0,0,1.0
+4526 Lp Viikkari,Electricity,36,30,0,6,0,0.8333333333333334
+4527 Merihaan väestönsuoja,Heat,36,35,0,1,0,0.9722222222222222
+4527 Merihaan väestönsuoja,Electricity,36,30,0,6,0,0.8333333333333334
+4528 Lp Asukaspuisto Etupelto,Heat,36,36,0,0,0,1.0
+4528 Lp Asukaspuisto Etupelto,Electricity,36,30,0,6,0,0.8333333333333334
+4530 Haagan peruskoulu,Heat,36,0,0,36,0,0.0
+4530 Haagan peruskoulu,Electricity,36,0,0,36,0,0.0
+4530 Haagan peruskoulu/Päiväkoti Haagan eskarit,Heat,36,36,0,0,0,1.0
+4530 Haagan peruskoulu/Päiväkoti Haagan eskarit,Electricity,36,30,0,6,0,0.8333333333333334
+4531 Väistötila lukiot,Heat,36,36,0,0,0,1.0
+4531 Väistötila lukiot,Electricity,36,30,0,6,0,0.8333333333333334
+4532 Lpk Kivilinna,Heat,36,36,0,0,0,1.0
+4532 Lpk Kivilinna,Electricity,36,30,0,6,0,0.8333333333333334
+"4533 Latokartanon peruskoulu, Lpk Leskenlehti",Heat,36,36,0,0,0,1.0
+"4533 Latokartanon peruskoulu, Lpk Leskenlehti",Electricity,36,30,0,6,0,0.8333333333333334
+4534 Lp Mustakivi,Heat,36,36,0,0,0,1.0
+4534 Lp Mustakivi,Electricity,36,30,0,6,0,0.8333333333333334
+4535 Kampin keskus/kaukoliikenne,Heat,36,0,0,36,0,0.0
+4535 Kampin keskus/kaukoliikenne,Electricity,36,0,0,36,0,0.0
+"4535 Kampin keskus/kaukoliikenne, 999700 rak 001",Heat,36,0,0,36,0,0.0
+"4535 Kampin keskus/kaukoliikenne, 999700 rak 001",Electricity,36,36,0,0,0,1.0
+"4536 Hakamäenkuja 4, Stara toimipiste",Heat,36,36,0,0,0,1.0
+"4536 Hakamäenkuja 4, Stara toimipiste",Electricity,36,30,0,6,0,0.8333333333333334
+4537 Hiidenkiven peruskoulu,Heat,36,36,0,0,0,1.0
+4537 Hiidenkiven peruskoulu,Electricity,36,30,0,6,0,0.8333333333333334
+4539 Lp Kipinäpuisto,Heat,36,0,0,36,0,0.0
+4539 Lp Kipinäpuisto,Electricity,36,36,0,0,0,1.0
+4541 Finlandia-talo,Heat,36,35,1,0,0,1.0
+4541 Finlandia-talo,Electricity,36,1,0,35,0,0.027777777777777776
+4543 Naulakallion väestönsuoja,Heat,36,0,0,36,0,0.0
+4543 Naulakallion väestönsuoja,Electricity,36,36,0,0,0,1.0
+4544 Santahaminan öljyntorjuntavarikko,Heat,36,36,0,0,0,1.0
+4544 Santahaminan öljyntorjuntavarikko,Electricity,36,30,0,6,0,0.8333333333333334
+4544 Santahaminan öljyntorjuntavarikko/PO,Heat,36,0,0,36,0,0.0
+4544 Santahaminan öljyntorjuntavarikko/PO,Electricity,36,0,0,36,0,0.0
+4561 Kallahden uimaranta/PO (disabloitu),Heat,36,0,0,36,0,0.0
+4561 Kallahden uimaranta/PO (disabloitu),Electricity,36,0,1,35,0,0.027777777777777776
+4562 Katajanokan venesatama (disabled),Heat,36,0,0,36,0,0.0
+4562 Katajanokan venesatama (disabled),Electricity,36,0,0,36,0,0.0
+4565 Kumpulan maauimala,Heat,36,36,0,0,0,1.0
+4565 Kumpulan maauimala,Electricity,36,29,0,6,1,0.8055555555555556
+4565 Kumpulan maauimala/PO,Heat,36,0,0,36,0,0.0
+4565 Kumpulan maauimala/PO,Electricity,36,0,0,36,0,0.0
+4566 Kurkimäen liikuntapuisto,Heat,36,36,0,0,0,1.0
+4566 Kurkimäen liikuntapuisto,Electricity,36,0,0,36,0,0.0
+4566 Kurkimäen liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4566 Kurkimäen liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+4567 Käpylän liikuntapuisto,Heat,36,0,0,36,0,0.0
+4567 Käpylän liikuntapuisto,Electricity,36,36,0,0,0,1.0
+4567 Käpylän liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4567 Käpylän liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+4570 Lassilan liikuntapuisto,Heat,36,36,0,0,0,1.0
+4570 Lassilan liikuntapuisto,Electricity,36,30,0,6,0,0.8333333333333334
+4570 Lassilan liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4570 Lassilan liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+4571 Maunulan maja/PO,Heat,36,0,0,36,0,0.0
+4571 Maunulan maja/PO,Electricity,36,0,0,36,0,0.0
+"4571 Maunulan maja/PO, 42104 005",Heat,36,0,0,36,0,0.0
+"4571 Maunulan maja/PO, 42104 005",Electricity,36,0,0,36,0,0.0
+4572 Merimelojien maja,Heat,36,0,0,36,0,0.0
+4572 Merimelojien maja,Electricity,36,0,0,36,0,0.0
+4572 Merimelojien maja/PO,Heat,36,0,0,36,0,0.0
+4572 Merimelojien maja/PO,Electricity,36,0,0,36,0,0.0
+"4572 Merimelojien maja/PO, 3078 maja",Heat,36,0,0,36,0,0.0
+"4572 Merimelojien maja/PO, 3078 maja",Electricity,36,0,0,36,0,0.0
+4575 Myllypuron liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4575 Myllypuron liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+"4575 Myllypuron liikuntapuisto/PO, 46342 rak 027",Heat,36,0,0,36,0,0.0
+"4575 Myllypuron liikuntapuisto/PO, 46342 rak 027",Electricity,36,0,0,36,0,0.0
+4577 Paloheinän ulkoilumaja/PO,Heat,36,0,0,36,0,0.0
+4577 Paloheinän ulkoilumaja/PO,Electricity,36,0,0,36,0,0.0
+"4577 Paloheinän ulkoilumaja/PO, 40650 rak 046",Heat,36,36,0,0,0,1.0
+"4577 Paloheinän ulkoilumaja/PO, 40650 rak 046",Electricity,36,0,0,36,0,0.0
+4579 Pirkkolan liikuntapuisto/työhuone PO,Heat,36,0,0,36,0,0.0
+4579 Pirkkolan liikuntapuisto/työhuone PO,Electricity,36,5,0,31,0,0.1388888888888889
+4580 Pukinmäen liikuntapuisto,Heat,36,36,0,0,0,1.0
+4580 Pukinmäen liikuntapuisto,Electricity,36,30,0,6,0,0.8333333333333334
+4580 Pukinmäen liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4580 Pukinmäen liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+"4580 Pukinmäen liikuntapuisto/PO, 46341 Huoltorakennus",Heat,36,0,0,36,0,0.0
+"4580 Pukinmäen liikuntapuisto/PO, 46341 Huoltorakennus",Electricity,36,0,0,36,0,0.0
+4581 Puotilan liikuntapuisto,Heat,36,36,0,0,0,1.0
+4581 Puotilan liikuntapuisto,Electricity,36,0,0,36,0,0.0
+4581 Puotilan liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4581 Puotilan liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+4584 Soutustadion,Heat,36,36,0,0,0,1.0
+4584 Soutustadion,Electricity,36,18,0,17,1,0.5
+4584 Soutustadion/PO,Heat,36,0,0,36,0,0.0
+4584 Soutustadion/PO,Electricity,36,0,0,36,0,0.0
+4585 Tattarisuon varasto,Heat,36,0,0,36,0,0.0
+4585 Tattarisuon varasto,Electricity,36,36,0,0,0,1.0
+4585 Tattarisuon varasto/PO,Heat,36,0,0,36,0,0.0
+4585 Tattarisuon varasto/PO,Electricity,36,0,0,36,0,0.0
+4586 Töölön pallokenttä/PO,Heat,36,0,0,36,0,0.0
+4586 Töölön pallokenttä/PO,Electricity,36,0,0,36,0,0.0
+"4586 Töölön pallokenttä/PO, 45682 kahvila, varastot ja rinnekatsomo",Heat,36,0,0,36,0,0.0
+"4586 Töölön pallokenttä/PO, 45682 kahvila, varastot ja rinnekatsomo",Electricity,36,36,0,0,0,1.0
+4587 Uimastadion/PO,Heat,36,36,0,0,0,1.0
+4587 Uimastadion/PO,Electricity,36,30,0,6,0,0.8333333333333334
+4589 Pihlajamäen nuoriso- ja tyttöjen puiston keskus,Heat,36,0,0,36,0,0.0
+4589 Pihlajamäen nuoriso- ja tyttöjen puiston keskus,Electricity,36,36,0,0,0,1.0
+4591 Herttoniemen pelastusasema,Heat,36,36,0,0,0,1.0
+4591 Herttoniemen pelastusasema,Electricity,36,30,0,6,0,0.8333333333333334
+4591 Herttoniemen pelastusasema ja Vss/PO,Heat,36,0,0,36,0,0.0
+4591 Herttoniemen pelastusasema ja Vss/PO,Electricity,36,0,0,36,0,0.0
+"4593 Suvilahden Kaasukellot, 999583 kaasukello tiilinen (disabled)",Heat,36,0,0,36,0,0.0
+"4593 Suvilahden Kaasukellot, 999583 kaasukello tiilinen (disabled)",Electricity,36,0,0,36,0,0.0
+4597 Haartmanin sairaala,Heat,36,35,1,0,0,1.0
+4597 Haartmanin sairaala,Electricity,36,30,0,6,0,0.8333333333333334
+4600 Lpk Poutapilvi,Heat,36,0,0,36,0,0.0
+4600 Lpk Poutapilvi,Electricity,36,0,0,36,0,0.0
+4600 Päiväkoti Poutapilvi,Heat,36,36,0,0,0,1.0
+4600 Päiväkoti Poutapilvi,Electricity,36,30,0,6,0,0.8333333333333334
+4603 Jätkäsaaren pelastusasema,Heat,36,36,0,0,0,1.0
+4603 Jätkäsaaren pelastusasema,Electricity,36,30,0,6,0,0.8333333333333334
+4603 Jätkäsaaren pelastusasema/PO,Heat,36,0,0,36,0,0.0
+4603 Jätkäsaaren pelastusasema/PO,Electricity,36,0,0,36,0,0.0
+4605 Laivalahden meriasema,Heat,36,0,0,36,0,0.0
+4605 Laivalahden meriasema,Electricity,36,36,0,0,0,1.0
+4605 Laivalahden meriasema/PO,Heat,36,0,0,36,0,0.0
+4605 Laivalahden meriasema/PO,Electricity,36,0,0,36,0,0.0
+"4605 Laivalahden meriasema/PO, 999662 Laivalahden meriasema",Heat,36,0,0,36,0,0.0
+"4605 Laivalahden meriasema/PO, 999662 Laivalahden meriasema",Electricity,36,0,0,36,0,0.0
+4635 Jätkäsaari L3 varasto (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4635 Jätkäsaari L3 varasto (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+4638 Lpk Alppikylä,Heat,36,0,0,36,0,0.0
+4638 Lpk Alppikylä,Electricity,36,0,0,36,0,0.0
+4638 Päiväkoti Alppikylä,Heat,36,36,0,0,0,1.0
+4638 Päiväkoti Alppikylä,Electricity,36,30,0,6,0,0.8333333333333334
+4639 Lpk Lehtisaari ja ala-aste,Heat,36,35,0,1,0,0.9722222222222222
+4639 Lpk Lehtisaari ja ala-aste,Electricity,36,30,0,6,0,0.8333333333333334
+4644 Malmin päiväkeskus/Latokartanont.14,Heat,36,0,0,36,0,0.0
+4644 Malmin päiväkeskus/Latokartanont.14,Electricity,36,36,0,0,0,1.0
+4645 Lpk Silkkiuikku (paviljonki),Heat,36,0,0,36,0,0.0
+4645 Lpk Silkkiuikku (paviljonki),Electricity,36,36,0,0,0,1.0
+"4646 Sakarinmäen pk ja Lpk, Östersundom skola",Heat,36,36,0,0,0,1.0
+"4646 Sakarinmäen pk ja Lpk, Östersundom skola",Electricity,36,30,0,6,0,0.8333333333333334
+4648 Kehitysvammaisten lasten hoitokoti,Heat,36,0,0,36,0,0.0
+4648 Kehitysvammaisten lasten hoitokoti,Electricity,36,0,0,36,0,0.0
+4648 Yksit. kehitysvammaisten lasten hoitokoti/Karhutorpantie 1,Heat,36,0,0,36,0,0.0
+4648 Yksit. kehitysvammaisten lasten hoitokoti/Karhutorpantie 1,Electricity,36,0,0,36,0,0.0
+"4648 kehitysvammaisten lasten hoitokoti/Karhutorpantie, 54025 päiväkotirakennus",Heat,36,0,0,36,0,0.0
+"4648 kehitysvammaisten lasten hoitokoti/Karhutorpantie, 54025 päiväkotirakennus",Electricity,36,0,0,36,0,0.0
+4649 Lpk Landbo,Heat,36,0,0,36,0,0.0
+4649 Lpk Landbo,Electricity,36,0,0,36,0,0.0
+4649 Toimintakeskus Landbo,Heat,36,0,0,36,0,0.0
+4649 Toimintakeskus Landbo,Electricity,36,36,0,0,0,1.0
+4650 Jätkäsaaren pk luokat 1-2 ja lpk,Heat,36,36,0,0,0,1.0
+4650 Jätkäsaaren pk luokat 1-2 ja lpk,Electricity,36,30,0,6,0,0.8333333333333334
+4651 Kalasataman korttelitalo,Heat,36,36,0,0,0,1.0
+4651 Kalasataman korttelitalo,Electricity,36,32,0,4,0,0.8888888888888888
+4653 Jätkäsaaren pk uudisrakennus,Heat,36,36,0,0,0,1.0
+4653 Jätkäsaaren pk uudisrakennus,Electricity,36,30,0,6,0,0.8333333333333334
+"4655 Päiväkoti Verkkosaari, Daghemmet Nätholmen",Heat,36,36,0,0,0,1.0
+"4655 Päiväkoti Verkkosaari, Daghemmet Nätholmen",Electricity,36,28,2,6,0,0.8333333333333334
+4656 Lpk Borgströminmäki,Heat,36,34,0,0,2,0.9444444444444444
+4656 Lpk Borgströminmäki,Electricity,36,0,0,36,0,0.0
+4658 Lpk Louhi,Heat,36,36,0,0,0,1.0
+4658 Lpk Louhi,Electricity,36,30,0,6,0,0.8333333333333334
+4659 Lpk Fallpakka,Heat,36,36,0,0,0,1.0
+4659 Lpk Fallpakka,Electricity,36,30,0,6,0,0.8333333333333334
+4660 Lpk Kurkimoisio,Heat,36,35,0,1,0,0.9722222222222222
+4660 Lpk Kurkimoisio,Electricity,36,30,0,6,0,0.8333333333333334
+4661 Kalasataman TeHyKe,Heat,36,0,0,36,0,0.0
+4661 Kalasataman TeHyKe,Electricity,36,30,0,6,0,0.8333333333333334
+4663 Hiekkasiilo,Heat,36,0,0,36,0,0.0
+4663 Hiekkasiilo,Electricity,36,0,0,36,0,0.0
+"4665 Lpk Hopealaakso, Dh Silverdalen",Heat,36,0,0,36,0,0.0
+"4665 Lpk Hopealaakso, Dh Silverdalen",Electricity,36,0,0,36,0,0.0
+"4665 Lpk Hopealaakso, Dh Silverdalen, 69022 Päiväkotirakennus 001",Heat,36,36,0,0,0,1.0
+"4665 Lpk Hopealaakso, Dh Silverdalen, 69022 Päiväkotirakennus 001",Electricity,36,30,0,6,0,0.8333333333333334
+4668 Lpk Satakieli,Heat,36,36,0,0,0,1.0
+4668 Lpk Satakieli,Electricity,36,32,0,4,0,0.8888888888888888
+4669 Oodi Helsingin keskustakirjasto,Heat,36,36,0,0,0,1.0
+4669 Oodi Helsingin keskustakirjasto,Electricity,36,30,0,6,0,0.8333333333333334
+4674 Korttelitalo Kanava,Heat,36,36,0,0,0,1.0
+4674 Korttelitalo Kanava,Electricity,36,30,0,6,0,0.8333333333333334
+4675 Viikinmäen korttelitalo,Heat,36,0,0,36,0,0.0
+4675 Viikinmäen korttelitalo,Electricity,36,0,0,36,0,0.0
+"4675 Viikinmäen korttelitalo (Päiväkoti Maarianmaa, Pihlajiston ala-asteen sivukoulu)",Heat,36,36,0,0,0,1.0
+"4675 Viikinmäen korttelitalo (Päiväkoti Maarianmaa, Pihlajiston ala-asteen sivukoulu)",Electricity,36,30,0,6,0,0.8333333333333334
+"4676 Maunulan kirjasto, Sto ja nuoriso",Heat,36,36,0,0,0,1.0
+"4676 Maunulan kirjasto, Sto ja nuoriso",Electricity,36,30,0,6,0,0.8333333333333334
+4678 Lpk Omenapuisto,Heat,36,36,0,0,0,1.0
+4678 Lpk Omenapuisto,Electricity,36,30,0,6,0,0.8333333333333334
+4682 Nuorisotalo Östis ja rivitalo (disabled),Heat,36,0,0,36,0,0.0
+4682 Nuorisotalo Östis ja rivitalo (disabled),Electricity,36,36,0,0,0,1.0
+4687 Stadin am.op/Nilsiänkatu 3,Heat,36,36,0,0,0,1.0
+4687 Stadin am.op/Nilsiänkatu 3,Electricity,36,30,0,6,0,0.8333333333333334
+4688 Latokartanon liikuntahalli,Heat,36,36,0,0,0,1.0
+4688 Latokartanon liikuntahalli,Electricity,36,30,0,6,0,0.8333333333333334
+4688 Latokartanon liikuntahalli PO,Heat,36,0,0,36,0,0.0
+4688 Latokartanon liikuntahalli PO,Electricity,36,0,0,36,0,0.0
+"4697 Ulvilankuja 6, Stara Toimipiste",Heat,36,0,0,36,0,0.0
+"4697 Ulvilankuja 6, Stara Toimipiste",Electricity,36,36,0,0,0,1.0
+"4699 Kannelkoti, vanhainkoti",Heat,36,0,0,36,0,0.0
+"4699 Kannelkoti, vanhainkoti",Electricity,36,0,0,36,0,0.0
+"4699 Kannelkoti, vanhainkoti, Purussa 4/2025",Heat,36,25,0,11,0,0.6944444444444444
+"4699 Kannelkoti, vanhainkoti, Purussa 4/2025",Electricity,36,26,0,10,0,0.7222222222222222
+4701 Pakilakoti,Heat,36,36,0,0,0,1.0
+4701 Pakilakoti,Electricity,36,30,0,6,0,0.8333333333333334
+4703 Pallomylly,Heat,36,36,0,0,0,1.0
+4703 Pallomylly,Electricity,36,30,0,6,0,0.8333333333333334
+4703 Pallomylly/PO,Heat,36,0,0,36,0,0.0
+4703 Pallomylly/PO,Electricity,36,0,0,36,0,0.0
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),Electricity,36,0,0,36,0,0.0
+"4708 Asuintalo, Kuninkaantammentie 20 (disabled)",Heat,36,0,0,36,0,0.0
+"4708 Asuintalo, Kuninkaantammentie 20 (disabled)",Electricity,36,0,11,25,0,0.3055555555555556
+4710 Jätkäsaaren Staran työtukikohta,Heat,36,36,0,0,0,1.0
+4710 Jätkäsaaren Staran työtukikohta,Electricity,36,0,0,36,0,0.0
+"4710 Välimerenkatu 12, Stara toimipiste",Heat,36,0,0,36,0,0.0
+"4710 Välimerenkatu 12, Stara toimipiste",Electricity,36,0,0,36,0,0.0
+4719 Hietarannan kahvila/pkh. /PO (disabled),Heat,36,0,0,36,0,0.0
+4719 Hietarannan kahvila/pkh. /PO (disabled),Electricity,36,10,0,26,0,0.2777777777777778
+4723 Mustikkamaanpolku 10 (disabled),Heat,36,25,0,11,0,0.6944444444444444
+4723 Mustikkamaanpolku 10 (disabled),Electricity,36,34,2,0,0,1.0
+4724 Lpk Meritähti,Heat,36,36,0,0,0,1.0
+4724 Lpk Meritähti,Electricity,36,30,0,6,0,0.8333333333333334
+4751 Kivikon hiihtohalli/PO,Heat,36,0,0,36,0,0.0
+4751 Kivikon hiihtohalli/PO,Electricity,36,20,0,16,0,0.5555555555555556
+4763 Jätkäsaaren liikuntapuiston huoltorakennus,Heat,36,36,0,0,0,1.0
+4763 Jätkäsaaren liikuntapuiston huoltorakennus,Electricity,36,30,0,6,0,0.8333333333333334
+4764 Ala-Malmin liikuntapuisto,Heat,36,0,0,36,0,0.0
+4764 Ala-Malmin liikuntapuisto,Electricity,36,10,0,26,0,0.2777777777777778
+4765 Herttoniemen liikuntapuisto,Heat,36,0,0,36,0,0.0
+4765 Herttoniemen liikuntapuisto,Electricity,36,36,0,0,0,1.0
+4767 Kannelmäen liikuntapuisto,Heat,36,0,0,36,0,0.0
+4767 Kannelmäen liikuntapuisto,Electricity,36,0,0,36,0,0.0
+4769 Lauttasaaren liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4769 Lauttasaaren liikuntapuisto/PO,Electricity,36,10,0,26,0,0.2777777777777778
+4770 Meilahden liikuntapuisto,Heat,36,0,0,36,0,0.0
+4770 Meilahden liikuntapuisto,Electricity,36,0,0,36,0,0.0
+"4770 Meilahden liikuntapuisto, 42186 Meilahden urh.puisto huoltorak",Heat,36,0,0,36,0,0.0
+"4770 Meilahden liikuntapuisto, 42186 Meilahden urh.puisto huoltorak",Electricity,36,0,0,36,0,0.0
+4770 Meilahden liikuntapuisto/PO,Heat,36,0,0,36,0,0.0
+4770 Meilahden liikuntapuisto/PO,Electricity,36,0,0,36,0,0.0
+4773 Siltamäen liikuntapuisto,Heat,36,0,0,36,0,0.0
+4773 Siltamäen liikuntapuisto,Electricity,36,36,0,0,0,1.0
+"4773 Siltamäen liikuntapuisto, 21462 Siltamäen urh.puisto pukusuoja",Heat,36,0,0,36,0,0.0
+"4773 Siltamäen liikuntapuisto, 21462 Siltamäen urh.puisto pukusuoja",Electricity,36,0,0,36,0,0.0
+4774 Tapulikaupungin liikuntapuisto,Heat,36,0,0,36,0,0.0
+4774 Tapulikaupungin liikuntapuisto,Electricity,36,36,0,0,0,1.0
+"4774 Tapulikaupungin liikuntapuisto, 40078 Tapulikaup.urh.puisto pukusuoja",Heat,36,0,0,36,0,0.0
+"4774 Tapulikaupungin liikuntapuisto, 40078 Tapulikaup.urh.puisto pukusuoja",Electricity,36,0,0,36,0,0.0
+4776 Herttoniemenrannan liikuntapuisto,Heat,36,0,0,36,0,0.0
+4776 Herttoniemenrannan liikuntapuisto,Electricity,36,0,0,36,0,0.0
+"4776 Herttoniemenrannan liikuntapuisto, 62016 Herttoniemenrannan liik.puisto varasto",Heat,36,0,0,36,0,0.0
+"4776 Herttoniemenrannan liikuntapuisto, 62016 Herttoniemenrannan liik.puisto varasto",Electricity,36,0,0,36,0,0.0
+4777 Roihuvuoren liikuntapuisto,Heat,36,36,0,0,0,1.0
+4777 Roihuvuoren liikuntapuisto,Electricity,36,30,0,6,0,0.8333333333333334
+"4777 Roihuvuoren liikuntapuisto, 25827 Roihuvuoren urh.kenttä pukusuoja",Heat,36,0,0,36,0,0.0
+"4777 Roihuvuoren liikuntapuisto, 25827 Roihuvuoren urh.kenttä pukusuoja",Electricity,36,0,0,36,0,0.0
+4781 Rastilan leirintäalue,Heat,36,34,0,0,2,0.9444444444444444
+4781 Rastilan leirintäalue,Electricity,36,30,0,6,0,0.8333333333333334
+4782 Akseli Toivosen kenttä,Heat,36,0,0,36,0,0.0
+4782 Akseli Toivosen kenttä,Electricity,36,36,0,0,0,1.0
+4783 Steniuksenkenttä Haaga,Heat,36,0,0,36,0,0.0
+4783 Steniuksenkenttä Haaga,Electricity,36,0,0,36,0,0.0
+"4783 Steniuksenkenttä Haaga, 34991 Haagan urheilukenttä pukusuoja",Heat,36,0,0,36,0,0.0
+"4783 Steniuksenkenttä Haaga, 34991 Haagan urheilukenttä pukusuoja",Electricity,36,0,0,36,0,0.0
+4784 Heteniitynkenttä,Heat,36,0,0,36,0,0.0
+4784 Heteniitynkenttä,Electricity,36,0,0,36,0,0.0
+4784 Vuosaaren urheilukenttä,Heat,36,0,0,36,0,0.0
+4784 Vuosaaren urheilukenttä,Electricity,36,0,0,36,0,0.0
+"4784 Vuosaaren urheilukenttä, 33182 Heteniityn kentän pukusuoja",Heat,36,0,0,36,0,0.0
+"4784 Vuosaaren urheilukenttä, 33182 Heteniityn kentän pukusuoja",Electricity,36,0,0,36,0,0.0
+4787 Kaisaniemenkenttä,Heat,36,0,0,36,0,0.0
+4787 Kaisaniemenkenttä,Electricity,36,0,0,36,0,0.0
+"4787 Kaisaniemenkenttä, 267 Kaisaniemen kentän pukusuoja",Heat,36,0,0,36,0,0.0
+"4787 Kaisaniemenkenttä, 267 Kaisaniemen kentän pukusuoja",Electricity,36,20,0,16,0,0.5555555555555556
+4788 Koivusaari,Heat,36,0,0,36,0,0.0
+4788 Koivusaari,Electricity,36,0,0,36,0,0.0
+"4788 Koivusaari, 36910 Koivusaari asuinrakennus",Heat,36,0,0,36,0,0.0
+"4788 Koivusaari, 36910 Koivusaari asuinrakennus",Electricity,36,0,0,36,0,0.0
+4789 Hemholmen,Heat,36,0,0,36,0,0.0
+4789 Hemholmen,Electricity,36,0,0,36,0,0.0
+"4789 Hemholmen, 41010 Hemholmen päärakennus",Heat,36,0,0,36,0,0.0
+"4789 Hemholmen, 41010 Hemholmen päärakennus",Electricity,36,0,0,36,0,0.0
+4789 Hemholmen/Kotiluoto,Heat,36,0,0,36,0,0.0
+4789 Hemholmen/Kotiluoto,Electricity,36,0,0,36,0,0.0
+4790 Vallilanlaakson huoltorakennus,Heat,36,0,0,36,0,0.0
+4790 Vallilanlaakson huoltorakennus,Electricity,36,0,0,36,0,0.0
+"4790 Vallilanlaakson huoltorakennus, 35804 Vallilanlaakson huoltorakennus",Heat,36,0,0,36,0,0.0
+"4790 Vallilanlaakson huoltorakennus, 35804 Vallilanlaakson huoltorakennus",Electricity,36,0,0,36,0,0.0
+4791 Vesalan liikuntapuisto,Heat,36,0,0,36,0,0.0
+4791 Vesalan liikuntapuisto,Electricity,36,36,0,0,0,1.0
+"4791 Vesalan liikuntapuisto, 37583 Vesalan urh.kenttä pukusuojarak.",Heat,36,0,0,36,0,0.0
+"4791 Vesalan liikuntapuisto, 37583 Vesalan urh.kenttä pukusuojarak.",Electricity,36,0,0,36,0,0.0
+4792 Munkkiniemen urheilukenttä,Heat,36,0,0,36,0,0.0
+4792 Munkkiniemen urheilukenttä,Electricity,36,0,0,36,0,0.0
+"4792 Munkkiniemen urheilukenttä, 8895 Munkkiniemen urh.kenttä pukusuoja",Heat,36,0,0,36,0,0.0
+"4792 Munkkiniemen urheilukenttä, 8895 Munkkiniemen urh.kenttä pukusuoja",Electricity,36,36,0,0,0,1.0
+4795 Pihlajamäen urheilukenttä,Heat,36,0,0,36,0,0.0
+4795 Pihlajamäen urheilukenttä,Electricity,36,0,0,36,0,0.0
+"4795 Pihlajamäen urheilukenttä, 38515 Pihlajamäen urh.kenttä pukusuoja",Heat,36,0,0,36,0,0.0
+"4795 Pihlajamäen urheilukenttä, 38515 Pihlajamäen urh.kenttä pukusuoja",Electricity,36,3,0,33,0,0.08333333333333333
+4796 Merikylpylän puisto,Heat,36,0,0,36,0,0.0
+4796 Merikylpylän puisto,Electricity,36,0,0,36,0,0.0
+"4796 Merikylpylän puisto, 36955 Merikylpylän uimaranta pukusuoja",Heat,36,0,0,36,0,0.0
+"4796 Merikylpylän puisto, 36955 Merikylpylän uimaranta pukusuoja",Electricity,36,0,0,36,0,0.0
+4797 Pitäjänmäen urheilukenttä,Heat,36,36,0,0,0,1.0
+4797 Pitäjänmäen urheilukenttä,Electricity,36,30,0,6,0,0.8333333333333334
+"4797 Pitäjänmäen urheilukenttä, 38923 Pitäjänmäen urh.kenttä pukusuoja",Heat,36,0,0,36,0,0.0
+"4797 Pitäjänmäen urheilukenttä, 38923 Pitäjänmäen urh.kenttä pukusuoja",Electricity,36,0,0,36,0,0.0
+4799 Väinämöisen kentän pukusuoja,Heat,36,0,0,36,0,0.0
+4799 Väinämöisen kentän pukusuoja,Electricity,36,36,0,0,0,1.0
+"4799 Väinämöisen kentän pukusuoja, 46254 Väinämöisen kentän pukusuojarak.",Heat,36,0,0,36,0,0.0
+"4799 Väinämöisen kentän pukusuoja, 46254 Väinämöisen kentän pukusuojarak.",Electricity,36,0,0,36,0,0.0
+4800 Väinö Tannerin kenttä,Heat,36,0,0,36,0,0.0
+4800 Väinö Tannerin kenttä,Electricity,36,0,0,36,0,0.0
+"4800 Väinö Tannerin kenttä, 1871 Väinö Tannerin kentän pukusuoja",Heat,36,0,0,36,0,0.0
+"4800 Väinö Tannerin kenttä, 1871 Väinö Tannerin kentän pukusuoja",Electricity,36,0,0,36,0,0.0
+4801 Marjaniemen uimaranta,Heat,36,0,0,36,0,0.0
+4801 Marjaniemen uimaranta,Electricity,36,36,0,0,0,1.0
+"4801 Marjaniemen uimaranta, 41060 Marjaniemen uimaranta pukusuoja",Heat,36,0,0,36,0,0.0
+"4801 Marjaniemen uimaranta, 41060 Marjaniemen uimaranta pukusuoja",Electricity,36,0,0,36,0,0.0
+4802 Annalan urheilukenttä pukusuoja,Heat,36,0,0,36,0,0.0
+4802 Annalan urheilukenttä pukusuoja,Electricity,36,0,0,36,0,0.0
+"4802 Annalan urheilukenttä pukusuoja, 35484 Annalan urheilukenttä pukusuoja",Heat,36,0,0,36,0,0.0
+"4802 Annalan urheilukenttä pukusuoja, 35484 Annalan urheilukenttä pukusuoja",Electricity,36,0,0,36,0,0.0
+4802 Annalan urheilukenttä/pukusuoja,Heat,36,0,0,36,0,0.0
+4802 Annalan urheilukenttä/pukusuoja,Electricity,36,0,0,36,0,0.0
+4804 Moisiontien urh.k. pukusuoja,Heat,36,0,0,36,0,0.0
+4804 Moisiontien urh.k. pukusuoja,Electricity,36,0,0,36,0,0.0
+"4804 Moisiontien urh.k. pukusuoja, 999556 Moisiontien urh.k. pukusuoja",Heat,36,0,0,36,0,0.0
+"4804 Moisiontien urh.k. pukusuoja, 999556 Moisiontien urh.k. pukusuoja",Electricity,36,0,0,36,0,0.0
+"4806 Metsälänkenttä, huoltorakennus",Heat,36,0,0,36,0,0.0
+"4806 Metsälänkenttä, huoltorakennus",Electricity,36,0,0,36,0,0.0
+"4806 Metsälänkenttä, huoltorakennus, 37840 Metsälänkenttä, huoltorakennus",Heat,36,0,0,36,0,0.0
+"4806 Metsälänkenttä, huoltorakennus, 37840 Metsälänkenttä, huoltorakennus",Electricity,36,0,0,36,0,0.0
+4816 Uunisaari,Heat,36,0,0,36,0,0.0
+4816 Uunisaari,Electricity,36,0,0,36,0,0.0
+"4816 Uunisaari, 40908 Uunisaari, puurak. Huolto-wc-varasto",Heat,36,0,0,36,0,0.0
+"4816 Uunisaari, 40908 Uunisaari, puurak. Huolto-wc-varasto",Electricity,36,0,0,36,0,0.0
+4817 Pirttimäen ulkoilualue,Heat,36,0,0,36,0,0.0
+4817 Pirttimäen ulkoilualue,Electricity,36,0,0,36,0,0.0
+4818 Luukin ulkoilualue,Heat,36,0,0,36,0,0.0
+4818 Luukin ulkoilualue,Electricity,36,0,0,36,0,0.0
+62016 Herttoniemenrannan liikuntapuiston varasto,Heat,36,0,0,36,0,0.0
+62016 Herttoniemenrannan liikuntapuiston varasto,Electricity,36,0,0,36,0,0.0
+6449 Lpk Ilves/Hillerikuja 1b,Heat,36,0,0,36,0,0.0
+6449 Lpk Ilves/Hillerikuja 1b,Electricity,36,0,0,36,0,0.0
+6449 Päiväkoti Siilitie (Ilvestalo/Hillerikuja 1b),Heat,36,0,0,36,0,0.0
+6449 Päiväkoti Siilitie (Ilvestalo/Hillerikuja 1b),Electricity,36,0,0,36,0,0.0
+6450 Lpk Immola,Heat,36,0,10,26,0,0.2777777777777778
+6450 Lpk Immola,Electricity,36,0,0,36,0,0.0
+"6468 Kinaporinkatu 9, monipuolinen palvelukeskus (disabled)",Heat,36,25,0,11,0,0.6944444444444444
+"6468 Kinaporinkatu 9, monipuolinen palvelukeskus (disabled)",Electricity,36,1,0,35,0,0.027777777777777776
+"6469 Kylänvanhimmantie 25, Oulunkylä",Heat,36,36,0,0,0,1.0
+"6469 Kylänvanhimmantie 25, Oulunkylä",Electricity,36,30,0,6,0,0.8333333333333334
+"6470 Ostoskuja 3, Kontulan terveysasema",Heat,36,0,0,36,0,0.0
+"6470 Ostoskuja 3, Kontulan terveysasema",Electricity,36,0,0,36,0,0.0
+"6470 Ostoskuja 3, Kontulan terveysasema, Helsingin Toimitilat Kiinteistö Oy",Heat,36,36,0,0,0,1.0
+"6470 Ostoskuja 3, Kontulan terveysasema, Helsingin Toimitilat Kiinteistö Oy",Electricity,36,30,0,6,0,0.8333333333333334
+"6471 Meripihkatie 8, Pihlajamäen terveysasema",Heat,36,36,0,0,0,1.0
+"6471 Meripihkatie 8, Pihlajamäen terveysasema",Electricity,36,30,0,6,0,0.8333333333333334
+"6472 Vuorensyrjä 8, Jakomäen terveysasema",Heat,36,36,0,0,0,1.0
+"6472 Vuorensyrjä 8, Jakomäen terveysasema",Electricity,36,30,0,6,0,0.8333333333333334
+"6473 Luutnantintie 12-16, Malminkartanon terveyskeskus",Heat,36,36,0,0,0,1.0
+"6473 Luutnantintie 12-16, Malminkartanon terveyskeskus",Electricity,36,30,0,6,0,0.8333333333333334
+"6474 Malmin virastotalo/Pikkalankatu 5, Helsingin Toimitilat Kiinteistö Oy",Heat,36,36,0,0,0,1.0
+"6474 Malmin virastotalo/Pikkalankatu 5, Helsingin Toimitilat Kiinteistö Oy",Electricity,36,30,0,6,0,0.8333333333333334
+"6474 Pikkalankatu 5, Malmin virastotalo",Heat,36,0,0,36,0,0.0
+"6474 Pikkalankatu 5, Malmin virastotalo",Electricity,36,0,0,36,0,0.0
+"6475 Toinen linja 7, toimistorakennus (disabled)",Heat,36,0,0,36,0,0.0
+"6475 Toinen linja 7, toimistorakennus (disabled)",Electricity,36,0,0,36,0,0.0
+"6476 Vilppulantie 14, Stadin ammattiopisto",Heat,36,36,0,0,0,1.0
+"6476 Vilppulantie 14, Stadin ammattiopisto",Electricity,36,30,0,6,0,0.8333333333333334
+"6477 Muotoilijankatu 3, Stadin ammattiopisto",Heat,36,36,0,0,0,1.0
+"6477 Muotoilijankatu 3, Stadin ammattiopisto",Electricity,36,30,0,6,0,0.8333333333333334
+"6478 Savonkatu 4, Stadin ammattiopisto",Heat,36,36,0,0,0,1.0
+"6478 Savonkatu 4, Stadin ammattiopisto",Electricity,36,30,0,6,0,0.8333333333333334
+"6483 Laitatuulenkaari 2, Päiväkoti Jollas",Heat,36,36,0,0,0,1.0
+"6483 Laitatuulenkaari 2, Päiväkoti Jollas",Electricity,36,30,0,6,0,0.8333333333333334
+6489 Stadin ammattiopisto/Myllypuro,Heat,36,0,0,36,0,0.0
+6489 Stadin ammattiopisto/Myllypuro,Electricity,36,0,0,36,0,0.0
+"6489 Stadin ammattiopisto/Myllypuro/Vuokkiniemenkatu 30, 30246 koulurakennus",Heat,36,36,0,0,0,1.0
+"6489 Stadin ammattiopisto/Myllypuro/Vuokkiniemenkatu 30, 30246 koulurakennus",Electricity,36,24,0,12,0,0.6666666666666666
+"6492 Kontukuja 5, Kontulan monipuolinen palvelukeskus",Heat,36,36,0,0,0,1.0
+"6492 Kontukuja 5, Kontulan monipuolinen palvelukeskus",Electricity,36,30,0,6,0,0.8333333333333334
+65869 Hgin medialukion väistötila/parakki,Heat,36,25,0,11,0,0.6944444444444444
+65869 Hgin medialukion väistötila/parakki,Electricity,36,7,0,29,0,0.19444444444444445
+"6587 Helsingin luonnontiedelukio, Käpylän väistötilat",Heat,36,0,0,36,0,0.0
+"6587 Helsingin luonnontiedelukio, Käpylän väistötilat",Electricity,36,0,0,36,0,0.0
+"6587 Helsingin luonnontiedelukio, Käpylän väistötilat , 5842 koulurakennus",Heat,36,0,0,36,0,0.0
+"6587 Helsingin luonnontiedelukio, Käpylän väistötilat , 5842 koulurakennus",Electricity,36,0,0,36,0,0.0
+"6587 Maunulan ala-aste ja Pohjoismainen yhtenäiskoulu, väistötila",Heat,36,36,0,0,0,1.0
+"6587 Maunulan ala-aste ja Pohjoismainen yhtenäiskoulu, väistötila",Electricity,36,30,0,6,0,0.8333333333333334
+"67066 Paviljonki 001, 67066 Parmaco",Heat,36,8,0,28,0,0.2222222222222222
+"67066 Paviljonki 001, 67066 Parmaco",Electricity,36,5,0,31,0,0.1388888888888889
+6708 Läntinen sosiaalikeskus,Heat,36,0,0,36,0,0.0
+6708 Läntinen sosiaalikeskus,Electricity,36,0,0,36,0,0.0
+"6708 Läntinen sosiaalikeskus, 8598 Läntinen sosiaalikeskus",Heat,36,0,0,36,0,0.0
+"6708 Läntinen sosiaalikeskus, 8598 Läntinen sosiaalikeskus",Electricity,36,0,0,36,0,0.0
+"6743 Kivikonkuja 4, terveydenhuollon päätearkisto",Heat,36,0,0,36,0,0.0
+"6743 Kivikonkuja 4, terveydenhuollon päätearkisto",Electricity,36,0,0,36,0,0.0
+6743 Päätearkisto/Helsingin Toimitilat Kiinteistö Oy,Heat,36,36,0,0,0,1.0
+6743 Päätearkisto/Helsingin Toimitilat Kiinteistö Oy,Electricity,36,30,0,6,0,0.8333333333333334
+67519 tilaelementti rak 001,Heat,36,31,0,5,0,0.8611111111111112
+67519 tilaelementti rak 001,Electricity,36,5,0,31,0,0.1388888888888889
+"6760 Kaupunkiympäristön toimiala, 44572 Kaupunkiympäristön toimitalo (disabled)",Heat,36,0,0,36,0,0.0
+"6760 Kaupunkiympäristön toimiala, 44572 Kaupunkiympäristön toimitalo (disabled)",Electricity,36,1,0,35,0,0.027777777777777776
+6761 Päiväkoti Franzenia,Heat,36,36,0,0,0,1.0
+6761 Päiväkoti Franzenia,Electricity,36,30,0,6,0,0.8333333333333334
+6783 Lpk Torpparinmäki ja Lpk Kotitorppa väistötilat,Heat,36,0,0,36,0,0.0
+6783 Lpk Torpparinmäki ja Lpk Kotitorppa väistötilat,Electricity,36,0,0,36,0,0.0
+"6783 Päiväkoti Torpparintupa, paviljonkipäiväkoti",Heat,36,0,0,36,0,0.0
+"6783 Päiväkoti Torpparintupa, paviljonkipäiväkoti",Electricity,36,26,0,10,0,0.7222222222222222
+6786 Myllypuron peruskoulu (Yläkivenrinne 6/Paviljongit ),Heat,36,5,0,31,0,0.1388888888888889
+6786 Myllypuron peruskoulu (Yläkivenrinne 6/Paviljongit ),Electricity,36,5,0,31,0,0.1388888888888889
+6786 Paviljongit- Myllypuron koulu,Heat,36,0,0,36,0,0.0
+6786 Paviljongit- Myllypuron koulu,Electricity,36,0,0,36,0,0.0
+6792 Paviljonki- Helsingin medialukion lisätila,Heat,36,0,0,36,0,0.0
+6792 Paviljonki- Helsingin medialukion lisätila,Electricity,36,0,0,36,0,0.0
+"6792 Paviljonki- Helsingin medialukion lisätila, 65869 Hgin medialukion väistötila/parakki",Heat,36,0,0,36,0,0.0
+"6792 Paviljonki- Helsingin medialukion lisätila, 65869 Hgin medialukion väistötila/parakki",Electricity,36,0,0,36,0,0.0
+67927 päiväkotirakennus,Heat,36,29,0,7,0,0.8055555555555556
+67927 päiväkotirakennus,Electricity,36,30,0,6,0,0.8333333333333334
+6795 Paviljonki- lpk Violanpuisto,Heat,36,0,0,36,0,0.0
+6795 Paviljonki- lpk Violanpuisto,Electricity,36,0,0,36,0,0.0
+"6795 Paviljonki- lpk Violanpuisto, 67177 paviljonki 01",Heat,36,0,0,36,0,0.0
+"6795 Paviljonki- lpk Violanpuisto, 67177 paviljonki 01",Electricity,36,0,0,36,0,0.0
+"6795 Päiväkoti Violanpuisto, Työväenopiston opetustila, LP Vallila lisätila,paviljonk",Heat,36,0,0,36,0,0.0
+"6795 Päiväkoti Violanpuisto, Työväenopiston opetustila, LP Vallila lisätila,paviljonk",Electricity,36,36,0,0,0,1.0
+"6795 Päiväkoti Violanpuisto, paviljonki",Heat,36,0,0,36,0,0.0
+"6795 Päiväkoti Violanpuisto, paviljonki",Electricity,36,0,0,36,0,0.0
+68058 päiväkoti paviljonki,Heat,36,18,0,18,0,0.5
+68058 päiväkoti paviljonki,Electricity,36,0,0,36,0,0.0
+"68061 Rak 001, paviljonki",Heat,36,29,0,7,0,0.8055555555555556
+"68061 Rak 001, paviljonki",Electricity,36,30,0,6,0,0.8333333333333334
+68071 väistötilapaviljonki,Heat,36,20,0,16,0,0.5555555555555556
+68071 väistötilapaviljonki,Electricity,36,5,0,31,0,0.1388888888888889
+68074 päiväkotirakennus 001,Heat,36,18,0,18,0,0.5
+68074 päiväkotirakennus 001,Electricity,36,0,0,36,0,0.0
+"68091 rak 001, päiväkoti paviljonki",Heat,36,28,0,8,0,0.7777777777777778
+"68091 rak 001, päiväkoti paviljonki",Electricity,36,30,0,6,0,0.8333333333333334
+6818 Kannelmäen peruskoulun lisätilat,Heat,36,0,0,36,0,0.0
+6818 Kannelmäen peruskoulun lisätilat,Electricity,36,0,0,36,0,0.0
+6821 Päiväkoti Seulanen lisätila (Suutarilan ala-aste),Heat,36,0,0,36,0,0.0
+6821 Päiväkoti Seulanen lisätila (Suutarilan ala-aste),Electricity,36,0,0,36,0,0.0
+"6821 Suutarilan ala-asteen lisätila, päiväkoti",Heat,36,0,0,36,0,0.0
+"6821 Suutarilan ala-asteen lisätila, päiväkoti",Electricity,36,0,0,36,0,0.0
+"6821 Suutarilan ala-asteen lisätila, päiväkoti, 67519 tilaelementti rak 001",Heat,36,0,0,36,0,0.0
+"6821 Suutarilan ala-asteen lisätila, päiväkoti, 67519 tilaelementti rak 001",Electricity,36,0,0,36,0,0.0
+68232 Paviljonkipäiväkoti Kulosaari Rak 001,Heat,36,29,0,7,0,0.8055555555555556
+68232 Paviljonkipäiväkoti Kulosaari Rak 001,Electricity,36,30,0,6,0,0.8333333333333334
+6825 Arabian peruskoulun lisätilapaviljongit Rak A ja Rak B,Heat,36,0,0,36,0,0.0
+6825 Arabian peruskoulun lisätilapaviljongit Rak A ja Rak B,Electricity,36,0,0,36,0,0.0
+6825 Arabian pk lisätila,Heat,36,0,0,36,0,0.0
+6825 Arabian pk lisätila,Electricity,36,0,0,36,0,0.0
+6828 Konalan ala-asteen lisätila ja Päiväkoti Karhi lisätila (paviljonki),Heat,36,0,0,36,0,0.0
+6828 Konalan ala-asteen lisätila ja Päiväkoti Karhi lisätila (paviljonki),Electricity,36,36,0,0,0,1.0
+6828 Paviljongit- Konalan koulu ja päiväkoti Karhi,Heat,36,0,0,36,0,0.0
+6828 Paviljongit- Konalan koulu ja päiväkoti Karhi,Electricity,36,0,0,36,0,0.0
+6829 Helsingin Kalasataman Kymppi Koy,Heat,36,36,0,0,0,1.0
+6829 Helsingin Kalasataman Kymppi Koy,Electricity,36,30,0,6,0,0.8333333333333334
+"6829 Helsingin Kalasataman Kymppi Koy, 66440 Kymp-talo rak 001",Heat,36,0,0,36,0,0.0
+"6829 Helsingin Kalasataman Kymppi Koy, 66440 Kymp-talo rak 001",Electricity,36,0,0,36,0,0.0
+6829 Helsingin kalasataman KYMP,Heat,36,0,0,36,0,0.0
+6829 Helsingin kalasataman KYMP,Electricity,36,0,0,36,0,0.0
+"68373 Rakennus 001, paviljonkipäiväkoti",Heat,36,20,0,16,0,0.5555555555555556
+"68373 Rakennus 001, paviljonkipäiväkoti",Electricity,36,30,0,6,0,0.8333333333333334
+6838 Paviljonki- lpk Vilppula ja Suvi,Heat,36,0,0,36,0,0.0
+6838 Paviljonki- lpk Vilppula ja Suvi,Electricity,36,0,0,36,0,0.0
+"6838 Paviljonki- lpk Vilppula ja Suvi, 67927 päiväkotirakennus",Heat,36,0,0,36,0,0.0
+"6838 Paviljonki- lpk Vilppula ja Suvi, 67927 päiväkotirakennus",Electricity,36,0,0,36,0,0.0
+6842 Paviljonki päiväkoti Kallahti lisätila,Heat,36,0,0,36,0,0.0
+6842 Paviljonki päiväkoti Kallahti lisätila,Electricity,36,24,0,12,0,0.6666666666666666
+6842 Paviljonki- lpk Kallahti lisätila,Heat,36,0,0,36,0,0.0
+6842 Paviljonki- lpk Kallahti lisätila,Electricity,36,0,0,36,0,0.0
+"6842 Paviljonki- lpk Kallahti lisätila, 68061 Rak 001",Heat,36,0,0,36,0,0.0
+"6842 Paviljonki- lpk Kallahti lisätila, 68061 Rak 001",Electricity,36,0,0,36,0,0.0
+6843 Lp Kannelmäki,Heat,36,0,0,36,0,0.0
+6843 Lp Kannelmäki,Electricity,36,0,0,36,0,0.0
+"6843 Lp Kannelmäki, 68237 Lp 001",Heat,36,25,0,11,0,0.6944444444444444
+"6843 Lp Kannelmäki, 68237 Lp 001",Electricity,36,5,0,31,0,0.1388888888888889
+"6844 Lpk Vartiokylän lisätilat, paviljonki, 68058 rakennus 001",Heat,36,0,0,36,0,0.0
+"6844 Lpk Vartiokylän lisätilat, paviljonki, 68058 rakennus 001",Electricity,36,0,0,36,0,0.0
+6844 Paviljonki- lpk Kukkaniitty ja Blomängen,Heat,36,0,0,36,0,0.0
+6844 Paviljonki- lpk Kukkaniitty ja Blomängen,Electricity,36,0,0,36,0,0.0
+"6849 Kalasataman peruskoulun lisätila, Kasko, paviljonki",Heat,36,0,0,36,0,0.0
+"6849 Kalasataman peruskoulun lisätila, Kasko, paviljonki",Electricity,36,0,0,36,0,0.0
+6849 Paviljonki- lpk Ariel,Heat,36,0,0,36,0,0.0
+6849 Paviljonki- lpk Ariel,Electricity,36,0,0,36,0,0.0
+"6849 Paviljonki- lpk Ariel, 68091 rak 001",Heat,36,0,0,36,0,0.0
+"6849 Paviljonki- lpk Ariel, 68091 rak 001",Electricity,36,0,0,36,0,0.0
+6850 Paviljonki- lpk Satulinna ja leikkip Tapuli,Heat,36,0,0,36,0,0.0
+6850 Paviljonki- lpk Satulinna ja leikkip Tapuli,Electricity,36,0,0,36,0,0.0
+"6850 Paviljonki- lpk Satulinna ja leikkip Tapuli, 68074 päiväkotirakennus 001",Heat,36,0,0,36,0,0.0
+"6850 Paviljonki- lpk Satulinna ja leikkip Tapuli, 68074 päiväkotirakennus 001",Electricity,36,0,0,36,0,0.0
+6853 Paviljonki- lpk Perhonen,Heat,36,0,0,36,0,0.0
+6853 Paviljonki- lpk Perhonen,Electricity,36,0,0,36,0,0.0
+"6853 Paviljonki- lpk Perhonen, 68373 Rakennus 001",Heat,36,0,0,36,0,0.0
+"6853 Paviljonki- lpk Perhonen, 68373 Rakennus 001",Electricity,36,0,0,36,0,0.0
+6855 Paviljonki- Kontulan koulu,Heat,36,0,0,36,0,0.0
+6855 Paviljonki- Kontulan koulu,Electricity,36,0,0,36,0,0.0
+"6855 Paviljonki- Kontulan koulu, 68071 väistötilapaviljonki",Heat,36,0,0,36,0,0.0
+"6855 Paviljonki- Kontulan koulu, 68071 väistötilapaviljonki",Electricity,36,0,0,36,0,0.0
+6881 Vuoniityn peruskoulun lisätilapaviljonki (Heteniityntie 4),Heat,36,19,1,16,0,0.5555555555555556
+6881 Vuoniityn peruskoulun lisätilapaviljonki (Heteniityntie 4),Electricity,36,11,0,25,0,0.3055555555555556
+6881 Vuoniityn peruskoulun lisätilat,Heat,36,0,0,36,0,0.0
+6881 Vuoniityn peruskoulun lisätilat,Electricity,36,0,0,36,0,0.0
+"6881 Vuoniityn peruskoulun lisätilat, 69388 Rak 03 lisätilat",Heat,36,0,0,36,0,0.0
+"6881 Vuoniityn peruskoulun lisätilat, 69388 Rak 03 lisätilat",Electricity,36,0,0,36,0,0.0
+6882 Roihuvuoren ala-asteen ja esiopetuksen lisätilat,Heat,36,0,0,36,0,0.0
+6882 Roihuvuoren ala-asteen ja esiopetuksen lisätilat,Electricity,36,0,0,36,0,0.0
+"6882 Roihuvuoren ala-asteen ja esiopetuksen lisätilat, 69273 Paviljonki 01 lisätilat",Heat,36,0,0,36,0,0.0
+"6882 Roihuvuoren ala-asteen ja esiopetuksen lisätilat, 69273 Paviljonki 01 lisätilat",Electricity,36,0,0,36,0,0.0
+"6882 Roihuvuoren ala-asteen, LPK Roihuvuoren ja LPK Porolahden eskarit lisätilat",Heat,36,36,0,0,0,1.0
+"6882 Roihuvuoren ala-asteen, LPK Roihuvuoren ja LPK Porolahden eskarit lisätilat",Electricity,36,11,0,25,0,0.3055555555555556
+6883 Kannelmäen peruskoulun lisätilat II,Heat,36,0,0,36,0,0.0
+6883 Kannelmäen peruskoulun lisätilat II,Electricity,36,0,0,36,0,0.0
+"6883 Kannelmäen peruskoulun lisätilat II, 69276 Rak 002 paviljonki 69276",Heat,36,0,0,36,0,0.0
+"6883 Kannelmäen peruskoulun lisätilat II, 69276 Rak 002 paviljonki 69276",Electricity,36,0,0,36,0,0.0
+6885 Oulunkylän ala-asteen lisätilat (paviljonki),Heat,36,5,0,31,0,0.1388888888888889
+6885 Oulunkylän ala-asteen lisätilat (paviljonki),Electricity,36,5,0,31,0,0.1388888888888889
+"6885 Oulunkylän ala-asteen lisätilat, paviljonki 69350",Heat,36,0,0,36,0,0.0
+"6885 Oulunkylän ala-asteen lisätilat, paviljonki 69350",Electricity,36,0,0,36,0,0.0
+"6885 Oulunkylän ala-asteen lisätilat, paviljonki 69350, 69350 Rak 001 paviljonki 69350",Heat,36,0,0,36,0,0.0
+"6885 Oulunkylän ala-asteen lisätilat, paviljonki 69350, 69350 Rak 001 paviljonki 69350",Electricity,36,0,0,36,0,0.0
+6889 Paviljonki- lpk Longinoja ja lp Filpus,Heat,36,0,0,36,0,0.0
+6889 Paviljonki- lpk Longinoja ja lp Filpus,Electricity,36,0,0,36,0,0.0
+"6889 Paviljonki- lpk Longinoja ja lp Filpus, 69150 Rak 002 paviljonki 69150",Heat,36,0,0,36,0,0.0
+"6889 Paviljonki- lpk Longinoja ja lp Filpus, 69150 Rak 002 paviljonki 69150",Electricity,36,0,0,36,0,0.0
+6889 Päiväkoti Kotinummi/Päiväkoti Ylä-Malmi (alatalo)/Paviljonki,Heat,36,0,0,36,0,0.0
+6889 Päiväkoti Kotinummi/Päiväkoti Ylä-Malmi (alatalo)/Paviljonki,Electricity,36,0,0,36,0,0.0
+"6911 Puistolanraitin a-a koulu,TOI-luokkien lisätila",Heat,36,0,0,36,0,0.0
+"6911 Puistolanraitin a-a koulu,TOI-luokkien lisätila",Electricity,36,0,0,36,0,0.0
+"6911 Puistolanraitin a-a koulu,TOI-luokkien lisätila, 69364 Rak 02 TOI-lisätilat",Heat,36,0,0,36,0,0.0
+"6911 Puistolanraitin a-a koulu,TOI-luokkien lisätila, 69364 Rak 02 TOI-lisätilat",Electricity,36,0,0,36,0,0.0
+6911 Puistolanraitin ala-asteen TOI-lisätilat,Heat,36,31,0,5,0,0.8611111111111112
+6911 Puistolanraitin ala-asteen TOI-lisätilat,Electricity,36,5,0,31,0,0.1388888888888889
+69150 Rak 002 Lpk ja Lp paviljonki 69150,Heat,36,29,0,7,0,0.8055555555555556
+69150 Rak 002 Lpk ja Lp paviljonki 69150,Electricity,36,30,0,6,0,0.8333333333333334
+6917 Nurkkatien monitoimitalon päiväkodin lisätila,Heat,36,0,0,36,0,0.0
+6917 Nurkkatien monitoimitalon päiväkodin lisätila,Electricity,36,0,0,36,0,0.0
+"6917 Nurkkatien monitoimitalon päiväkodin lisätila, 69327 69327-Paviljonki rak 001",Heat,36,0,0,36,0,0.0
+"6917 Nurkkatien monitoimitalon päiväkodin lisätila, 69327 69327-Paviljonki rak 001",Electricity,36,0,0,36,0,0.0
+6921 Metsolan ala-asteen väistötilat/ulkoavuokratut (disabled),Heat,36,0,0,36,0,0.0
+6921 Metsolan ala-asteen väistötilat/ulkoavuokratut (disabled),Electricity,36,0,0,36,0,0.0
+69276 Rak 002 paviljonki 69276,Heat,36,5,0,31,0,0.1388888888888889
+69276 Rak 002 paviljonki 69276,Electricity,36,0,0,36,0,0.0
+69327 69327-Paviljonki rak 001,Heat,36,29,0,7,0,0.8055555555555556
+69327 69327-Paviljonki rak 001,Electricity,36,5,0,31,0,0.1388888888888889
+"6935 Lpk Livornonkatu, DH Albert ja RPPK Peukaloinen (disabled)",Heat,36,0,0,36,0,0.0
+"6935 Lpk Livornonkatu, DH Albert ja RPPK Peukaloinen (disabled)",Electricity,36,0,0,36,0,0.0
+69350 Rak 001 paviljonki 69350,Heat,36,0,0,36,0,0.0
+69350 Rak 001 paviljonki 69350,Electricity,36,0,0,36,0,0.0
+6941 Porolahden TOI-luokkien lisätila,Heat,36,0,0,36,0,0.0
+6941 Porolahden TOI-luokkien lisätila,Electricity,36,0,0,36,0,0.0
+"6941 Porolahden TOI-luokkien lisätila, 70663 Paviljonki rak 001",Heat,36,0,0,36,0,0.0
+"6941 Porolahden TOI-luokkien lisätila, 70663 Paviljonki rak 001",Electricity,36,0,0,36,0,0.0
+6941 Porolahden TOI-luokkien lisätilat,Heat,36,5,0,31,0,0.1388888888888889
+6941 Porolahden TOI-luokkien lisätilat,Electricity,36,5,0,31,0,0.1388888888888889
+"6944 Stadin AO Logistiikka, Valuraudankuja 3",Heat,36,0,0,36,0,0.0
+"6944 Stadin AO Logistiikka, Valuraudankuja 3",Electricity,36,0,0,36,0,0.0
+"6944 Stadin AO Logistiikka, Valuraudankuja 3, 18017 tsto 004, Stadin AO Logistiikka",Heat,36,0,0,36,0,0.0
+"6944 Stadin AO Logistiikka, Valuraudankuja 3, 18017 tsto 004, Stadin AO Logistiikka",Electricity,36,0,0,36,0,0.0
+"6944 Stadin ammatti- ja aikuisopisto Logistiikka, Valuraudank.",Heat,36,0,0,36,0,0.0
+"6944 Stadin ammatti- ja aikuisopisto Logistiikka, Valuraudank.",Electricity,36,36,0,0,0,1.0
+"6945 Kannelmäen peruskoulu (RUNO väistötilat), Kannelmäen alueen paviljongit",Heat,36,33,0,3,0,0.9166666666666666
+"6945 Kannelmäen peruskoulu (RUNO väistötilat), Kannelmäen alueen paviljongit",Electricity,36,5,0,31,0,0.1388888888888889
+"6945 Lpk Vanhainen, Lpk Kannelmäki, Kannelmäen pk",Heat,36,0,0,36,0,0.0
+"6945 Lpk Vanhainen, Lpk Kannelmäki, Kannelmäen pk",Electricity,36,0,0,36,0,0.0
+6948 Jätkäsaaren leikkipuisto,Heat,36,0,0,36,0,0.0
+6948 Jätkäsaaren leikkipuisto,Electricity,36,0,0,36,0,0.0
+6953 Lp Kimmon väistötilat,Heat,36,0,0,36,0,0.0
+6953 Lp Kimmon väistötilat,Electricity,36,0,0,36,0,0.0
+6965 Gymnasiet Lärkan väistötila,Heat,36,0,0,36,0,0.0
+6965 Gymnasiet Lärkan väistötila,Electricity,36,0,0,36,0,0.0
+"6965 Gymnasiet Lärkan väistötila, Pitäjänmäen nuorisotalo",Heat,36,0,0,36,0,0.0
+"6965 Gymnasiet Lärkan väistötila, Pitäjänmäen nuorisotalo",Electricity,36,0,0,36,0,0.0
+6967 Lpk Kanervan väistötilat,Heat,36,0,0,36,0,0.0
+6967 Lpk Kanervan väistötilat,Electricity,36,0,0,36,0,0.0
+"73726 Rak 001, päiväkotirakennus",Heat,36,0,0,36,0,0.0
+"73726 Rak 001, päiväkotirakennus",Electricity,36,0,0,36,0,0.0
+8598 Läntinen sosiaalikeskus,Heat,36,0,0,36,0,0.0
+8598 Läntinen sosiaalikeskus,Electricity,36,0,0,36,0,0.0
+999556 Moisiontien urh.k. pukusuoja,Heat,36,0,0,36,0,0.0
+999556 Moisiontien urh.k. pukusuoja,Electricity,36,0,0,36,0,0.0
+New property 7,Heat,36,0,0,36,0,0.0
+New property 7,Electricity,36,0,0,36,0,0.0

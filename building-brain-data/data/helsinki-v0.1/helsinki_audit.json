@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "source_assets_verified": 274,
+  "property_locations": 1073,
+  "energy_grid_rows": 77256,
+  "source_monthly_records": 37144,
+  "weather_rows": 26304,
+  "expected_weather_hours": 26304,
+  "energy_quality": {
+    "ok": 36730,
+    "missing": 40112,
+    "conflicting_source_records": 47,
+    "zero_review": 331,
+    "unexpected_unit": 36
+  },
+  "normalized_csv_sha256": {
+    "fmi_hourly_temperature.csv": "536d97dc72a4fc5e69c2bbb298ac73008987b2ada115d00466e05e8ea58cdb8f",
+    "fmi_monthly_temperature.csv": "36e00132cf810137f989af946ef97914060c7954555720dcacb249c4ffa6f7f6",
+    "helsinki_building_links.csv": "dd358898bd9a662a5cd31e425c652841ceec7499218aba28358bef4ec4f5463e",
+    "helsinki_energy_weather.csv": "09fbf62df0cc7701f9a0a0e1a6d22cd65f0a9ed84008574628437d17b377a23d",
+    "helsinki_monthly_energy.csv": "6f7072dca1e4dc93c9bd96e0ea6ebc22f86b243567cb41fef4059f46183bf460",
+    "helsinki_property_metadata.csv": "3fa25793e78903a93a8421c88f2f96e88bfb587be5c4c35aecbf8bfbafc6a6fb",
+    "helsinki_quality.csv": "c83dd6ff1062820cab5012a634ddbf5d1cfa264fc110638f3f7d8674b6880300"
+  },
+  "missing_values_imputed": false
+}

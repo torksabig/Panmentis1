@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "distinct_buildings": 1000,
+  "hourly_rows": 17544,
+  "observed_readings": 17066854,
+  "artifact_hashes": "passed",
+  "metadata_alignment": "passed",
+  "split_alignment": "passed"
+}

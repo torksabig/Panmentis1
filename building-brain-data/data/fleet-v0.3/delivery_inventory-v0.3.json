@@ -1,0 +1,110 @@
+{
+  "files": [
+    {
+      "file": "acquire_fleet.py",
+      "bytes": 2105,
+      "sha256": "44704d520d0c6d665558a2362b1dfcf48d590e799cd92ee340359abb43300b15"
+    },
+    {
+      "file": "prepare_fleet.py",
+      "bytes": 12729,
+      "sha256": "ae8d6d4f1fa56bec21eca389f021aebba539bb3707d7ca607553fb94f1cd1139"
+    },
+    {
+      "file": "extract.py",
+      "bytes": 17566,
+      "sha256": "e9f6b24685c8ac1f2e096d0f418267057ad1ba666a5fa9beb5ae907c2bead0ca"
+    },
+    {
+      "file": "prepare.py",
+      "bytes": 18791,
+      "sha256": "451121c97b4bdd0ac50e4f71a67665e0e70ec70988d4c1b154add3582f09b853"
+    },
+    {
+      "file": "acquire_boiler.py",
+      "bytes": 1936,
+      "sha256": "04de66858166b8039e7144b34f0b198dcd4ebe052db8049dd506848a6ba322b9"
+    },
+    {
+      "file": "README-fleet-v0.3.md",
+      "bytes": 5559,
+      "sha256": "c9e92e751b25488c6617eb000f9b8c91e46268b9f6cf971b61461df58437c482"
+    },
+    {
+      "file": "tests/test_acquire.py",
+      "bytes": 1389,
+      "sha256": "b9ad3d8215b4b631cd0d08993055f12826c6508111f4b255fe305f192eccdb4e"
+    },
+    {
+      "file": "tests/test_extract.py",
+      "bytes": 5806,
+      "sha256": "83785e3a42dcde9ea269e333d92cabdeec226a9a74c960d2f347022e8ee25b95"
+    },
+    {
+      "file": "tests/test_fleet.py",
+      "bytes": 4939,
+      "sha256": "589480f6e744527fdff46e73537532444029ac473d579f6c761e5c1fe7cd772d"
+    },
+    {
+      "file": "tests/test_prepare.py",
+      "bytes": 3047,
+      "sha256": "706592c6f950a5f4508b5841a5c33134f005e05bcc8280739276a186fe79bac0"
+    },
+    {
+      "file": "data/fleet-v0.3/FLEET_REPORT-v0.3.md",
+      "bytes": 2079,
+      "sha256": "24713332add6d1630c8acbc6cb572d2a3b61bf94c3d1bbfc524ab2abce838ec2"
+    },
+    {
+      "file": "data/fleet-v0.3/bdg2_electricity_1000_buildings.csv.gz",
+      "bytes": 46246553,
+      "sha256": "fec2643e4e75424fb5f1cc94b39067603a747790282a7a01b1f26efa51dc91ec"
+    },
+    {
+      "file": "data/fleet-v0.3/fleet_audit-v0.3.json",
+      "bytes": 208,
+      "sha256": "f208db9e659070a58a2782be886ce7d02c27e00743bb94aeed9a0aef19119d2b"
+    },
+    {
+      "file": "data/fleet-v0.3/fleet_building_metadata.csv",
+      "bytes": 168379,
+      "sha256": "83000bff4c3be0da5f660d0c5126f62df2c4f9f5e2e89f5de528f74861df1dcf"
+    },
+    {
+      "file": "data/fleet-v0.3/fleet_manifest-v0.3.json",
+      "bytes": 417425,
+      "sha256": "ecf917db44b36a161fb34689d5fa75f4f942b1063576c95d2a11b8ebd78d1504"
+    },
+    {
+      "file": "data/fleet-v0.3/fleet_quality_summary.csv",
+      "bytes": 73185,
+      "sha256": "26acfcd2c29bedb51048ecc0ce3916ba5373104777d33448f832ce6f0143d75c"
+    },
+    {
+      "file": "data/fleet-v0.3/fleet_splits.csv",
+      "bytes": 541481,
+      "sha256": "a51b21b314b96c66aa6a11c01e22487f9fdf6b5200af47b046e16553b0018ee8"
+    },
+    {
+      "file": "data/fleet-v0.3/fleet_time_flags.json",
+      "bytes": 3124,
+      "sha256": "0403be37b1ef2231a14a61230997c173a53feb0b3620101b36eaa384b21123df"
+    },
+    {
+      "file": "data/fleet_source_manifest.json",
+      "bytes": 1984,
+      "sha256": "972ff61651efa768f12439ba0d58ed7e9571c58488a688341e77d4b6033cdb28"
+    },
+    {
+      "file": "data/raw/bdg2/metadata.csv",
+      "bytes": 272024,
+      "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02"
+    },
+    {
+      "file": "data/raw/bdg2/LICENSE",
+      "bytes": 21227,
+      "sha256": "1df42bd84afc40e676a0cbf3d34e30e5151e3f0d995a68b406178dad3b0e23dc"
+    }
+  ],
+  "excluded_raw_meter": "Re-download using acquire_fleet.py; verified original is 174977911 bytes"
+}

@@ -1,0 +1,9 @@
+{
+  "url": "https://helsinki-openapi.nuuka.cloud/swagger/Nuuka%20Open%20API/swagger.json",
+  "resolved_url": "https://helsinki-openapi.nuuka.cloud/swagger/Nuuka%20Open%20API/swagger.json",
+  "file": "data/helsinki-v0.1/raw/nuuka_swagger.json",
+  "bytes": 20386,
+  "sha256": "666fd112c27108dd8303b61d06bf62c78afe4a0c16804714561d890c6c981ab0",
+  "complete_asset": true,
+  "retrieved_at": "2026-10-31T22:46:50.839256+00:00"
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Company Brain · Aether Applied</title>
+  <link rel="stylesheet" href="/static/company_brain.css">
+  <link rel="stylesheet" href="/static/company_brain_help.css">
+  <link rel="stylesheet" href="/static/company_brain_processes.css">
+  <script src="/static/company_brain.js" defer></script>
+  <link rel="stylesheet" href="/static/company_brain_crm.css">
+  <script src="/static/company_brain_crm.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <button id="new-task" class="new-task">+ New task</button>
+    <button id="dashboard" class="dashboard-link" disabled>Processes</button>
+    <section class="pending-tasks" aria-labelledby="pending-heading">
+      <div class="pending-heading"><h3 id="pending-heading">Pending tasks</h3><span id="pending-count" aria-label="Pending task count">—</span></div>
+      <nav id="pending-list" aria-label="Pending tasks"></nav>
+      <p id="pending-empty" hidden>No pending tasks</p>
+    </section>
+  </aside>
+  <main>
+    <header class="topbar"><div>Company Brain</div><div class="topbar-actions"><span id="mode-badge" class="badge">Loading configuration</span><details class="help"><summary aria-label="About this workspace">?</summary><div class="help-bubble"><p id="notice">Loading workspace…</p><p>Tasks and results stay saved after you close or reload the page. This workspace is local and single-user.</p></div></details></div></header>
+    <div class="workspace">
+      <section class="conversation">
+        <div id="welcome">
+          <h1>What shall we<br>work on today?</h1>
+          <section class="crm-dashboard" aria-labelledby="attention-heading">
+            <div class="heading-help"><h2 id="attention-heading">Needs attention</h2><details class="help help-left"><summary aria-label="Needs attention explained">?</summary><div class="help-bubble"><p>Worker status uses a saved heartbeat, including while idle. CRM checks use the last saved snapshot and never change Notion. Overdue actions appear first; missing information is not treated as overdue. Shows up to five deals.</p></div></details></div>
+            <p id="worker-health" role="status">Checking worker…</p>
+            <p id="attention-status" role="status">Checking CRM…</p>
+            <ul id="attention-list"></ul>
+          </section>
+          <section class="crm-dashboard" aria-labelledby="crm-heading">
+            <div class="crm-heading"><div class="heading-help"><h2 id="crm-heading">CRM</h2><details class="help help-left"><summary aria-label="CRM tracking explained">?</summary><div class="help-bubble"><p>Notion is the source of truth. Refresh reads deals, pipelines and stages into a saved local snapshot; it never changes Notion or contacts customers.</p><p>Checks flag missing owners, companies, next actions, dates and pipeline inconsistencies. Open deals become overdue after their due date in Helsinki time. On-hold and closed deals are not overdue.</p><p>These are rule-based checks, not an AI quality-assurance agent. Task drafts do not automatically receive CRM context. A chat connection to Notion does not authenticate this dashboard.</p></div></details></div><button id="crm-refresh" type="button">Refresh</button></div>
+            <p id="crm-status" role="status" aria-live="polite">Loading saved CRM…</p>
+            <div id="crm-filters" class="crm-filters" role="group" aria-label="CRM views"></div>
+            <div id="crm-list" class="crm-list" aria-busy="true"></div>
+          </section>
+          <section aria-labelledby="process-heading" class="process-dashboard">
+            <div class="heading-help"><h2 id="process-heading">Processes</h2><details class="help help-left"><summary aria-label="About process templates">?</summary><div class="help-bubble"><p>Select a process to prepare a task, then add your inputs and delegate it. Selecting a card does not start work or replace what you have typed.</p><p>These are manual draft workflows, not running automations. Customer documents use the Aether brochure style and require human review before release.</p></div></details></div>
+            <div id="process-grid" class="process-grid" aria-label="Process templates" aria-busy="true"><p class="process-loading">Loading processes…</p></div>
+          </section>
+        </div>
+        <div id="thread" hidden>
+          <h2 id="task-title" class="sr-only"></h2>
+          <div class="message user-message" aria-label="Your request"><p id="objective"></p></div>
+          <div id="brain-response" class="message brain-message" aria-label="Company Brain response"><p id="answer" aria-live="polite"></p></div>
+          <div id="deliverables" class="deliverables"></div>
+        </div>
+        <form id="composer">
+          <div class="process-picker"><label class="sr-only" for="process">Process template</label><select id="process"><option value="">General task</option></select><details class="help help-left"><summary aria-label="Process template explained">?</summary><div class="help-bubble"><p id="process-description">Choose a versioned process template or keep a general task.</p><p>Templates run manually on supplied inputs. Scheduled automations and CRM writes are not enabled. CRM tracking is read-only and separate from tasks. All customer outputs remain drafts for human review.</p></div></details></div>
+          <label class="sr-only" for="prompt">Task objective</label>
+          <textarea id="prompt" rows="3" maxlength="8000" placeholder="Describe the outcome you need…" required></textarea>
+          <div class="composer-bottom"><details class="help help-left"><summary aria-label="How to submit a task">?</summary><div class="help-bubble"><p>Describe the result you want. Each submission creates a separate saved task.</p><p>Press Ctrl / ⌘ + Enter to submit. Follow its status and saved results in this workspace.</p></div></details><button id="submit" type="submit">Delegate task</button></div>
+        </form>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+      <aside class="activity-panel">
+        <div class="panel-header"><div class="heading-help"><h3>Execution</h3><details class="help"><summary aria-label="Execution limits explained">?</summary><div class="help-bubble"><p>The system limits model calls, tool calls, runtime and spending. Charged / reserved includes conservative reservations for requests whose final cost is unknown.</p><p>Task budgets cover model inference at configured prices, not infrastructure or unrelated AWS usage.</p></div></details></div><span id="task-status" class="badge">Ready</span></div>
+        <dl class="metrics"><div><dt>Model calls</dt><dd id="calls">—</dd></div><div><dt>Tool calls</dt><dd id="tools">—</dd></div><div><dt>Charged / reserved</dt><dd id="cost">$0.00</dd></div><div><dt>Task budget</dt><dd id="budget">—</dd></div><div><dt>Runtime limit</dt><dd id="runtime">—</dd></div></dl>
+        <div class="permission-block"><div class="heading-help"><h3>Tools</h3><details class="help"><summary aria-label="Authorized tools explained">?</summary><div class="help-bubble"><p>Task tools are limited to calculations and saved documents. Email, shell commands, production changes and CRM writes are not enabled. Manual read-only CRM refresh is separate from task tools.</p></div></details></div><div id="grants"></div></div>
+        <div class="activity-heading"><div class="heading-help"><h3>Activity</h3><details class="help"><summary aria-label="Activity and cancellation explained">?</summary><div class="help-bubble"><p>Activity records task execution and checkpoints. Saved work survives restart recovery.</p><p>Cancel stops further work and keeps saved results. It cannot abort an already-running Bedrock request; an uncertain charge remains reserved.</p></div></details></div><button id="cancel" hidden>Cancel task</button></div>
+        <ol id="events" class="events"></ol>
+      </aside>
+    </div>
+  </main>
+  <dialog id="artifact-dialog"><div class="dialog-heading"><h2 id="artifact-title">Deliverable</h2><div class="heading-help"><details class="help"><summary aria-label="About this deliverable">?</summary><div class="help-bubble"><p id="artifact-provenance"></p><p>Results are saved as Markdown. Generated content is not independently verified.</p></div></details><button id="close-artifact" aria-label="Close preview">Close</button></div></div><pre id="artifact-content"></pre><a id="artifact-download" class="download">Download Markdown</a><a id="artifact-preview" class="download" target="_blank" rel="noopener" hidden>Branded preview / PDF</a></dialog>
+</body>
+</html>

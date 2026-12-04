@@ -1,0 +1,25 @@
+{
+  "source": "lbnl_boiler",
+  "data_kind": "simulation",
+  "licence_status": "review_required",
+  "assets": [
+    {
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant.zip",
+      "resolved_url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant.zip",
+      "file": "raw/lbnl/boiler_scenarios.zip",
+      "bytes": 317766502,
+      "sha256": "b182eaa660e07066a825df1acda36e3111da9882f8d3d48d0ebd56ab95c35709",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:25:50.804293+00:00"
+    },
+    {
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant_ttl.zip",
+      "resolved_url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant_ttl.zip",
+      "file": "raw/lbnl/boiler_brick.zip",
+      "bytes": 713,
+      "sha256": "94c0ffa93e2a699ec5591543b5673b0a2a70cba54c7b04ec5f476e699399a1a3",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:25:50.835664+00:00"
+    }
+  ]
+}

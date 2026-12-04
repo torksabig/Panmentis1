@@ -1,0 +1,7 @@
+{
+  "name": "aether-crm-infrastructure",
+  "private": true,
+  "scripts": {"build": "tsc --noEmit", "synth": "cdk synth --strict"},
+  "devDependencies": {"aws-cdk": "^2.170.0", "typescript": "^5.7.2", "tsx": "^4.19.2"},
+  "dependencies": {"aws-cdk-lib": "^2.170.0", "constructs": "^10.4.2"}
+}

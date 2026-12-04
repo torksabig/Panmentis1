@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Company Brain snapshot
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=300
+Unit=aether-brain-backup.service
+
+[Install]
+WantedBy=timers.target

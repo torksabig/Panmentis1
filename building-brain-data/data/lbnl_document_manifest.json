@@ -1,0 +1,9 @@
+{
+  "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant.pdf",
+  "resolved_url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant.pdf",
+  "file": "raw/lbnl/boiler_guide.pdf",
+  "bytes": 474100,
+  "sha256": "bbd9b6651463ed9e04b7556117cbb08e1219d9e2151d13e7fb7e47f1b7b71289",
+  "complete_asset": true,
+  "retrieved_at": "2026-10-31T22:24:59.858919+00:00"
+}

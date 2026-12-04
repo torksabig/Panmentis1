@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ artifact.title }} · Aether Applied</title>
+  <link rel="stylesheet" href="/static/process_document_v1.css">
+  <script src="/static/process_document.js" defer></script>
+</head>
+<body>
+  <nav class="document-toolbar" aria-label="Document actions"><span>Draft · {{ 'Demo, no inference' if provenance.mode == 'demo' else 'Not independently verified' }} · Template {{ contract.version }}</span><button id="print-document">Print / save PDF</button></nav>
+  <main>
+    <section class="document-page cover">
+      <div class="cover-main"><p class="brand">AETHER<br>APPLIED</p><div><p class="cover-subtitle">Aether Applied · Qorina</p><h1>{{ artifact.title }}</h1><p class="cover-accent">{{ contract.name }}</p></div><p class="draft-note">DRAFT — HUMAN REVIEW REQUIRED<br>{{ 'Demonstration template only. No customer analysis was performed.' if provenance.mode == 'demo' else 'Generated draft. Claims and evidence require review before external release.' }}</p></div>
+      <div class="contents"><p>Contents</p><ol>{% for section in sections %}<li><span>{{ loop.index }}</span>{{ section.heading }}</li>{% endfor %}</ol></div>
+    </section>
+    {% for section in sections %}
+    <section class="document-page content-page"><p class="section-label">{{ contract.name }}</p><h2>{{ section.heading }}</h2><div class="content-card">{{ section.body }}</div><footer><span>{{ loop.index + 1 }} · Draft / {{ contract.version }}</span><span>Aether Applied</span></footer></section>
+    {% endfor %}
+  </main>
+</body>
+</html>

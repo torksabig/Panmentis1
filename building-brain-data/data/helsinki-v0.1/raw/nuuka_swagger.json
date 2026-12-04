@@ -1,0 +1,690 @@
+{
+  "x-generator": "NSwag v13.1.6.0 (NJsonSchema v10.0.28.0 (Newtonsoft.Json v12.0.0.0))",
+  "swagger": "2.0",
+  "info": {
+    "title": "Nuuka Open API",
+    "description": "Nuuka open API is an interface for fetching the basic information and energy data of Helsinki’s utility and service properties. It requires no authentication. \nThe Property endpoints are useful for finding the desired property and the additional information related to it, including the buildings that the property consist of. \nPossible categories for energy data are energy, heat, water and cooling. The data can be fetched on monthly, daily and hourly levels. \nAvailability of different levels of precisions depends on time and the property in question. The most precise hourly data is generally available from 2015 onwards. \nThe data is updated once a day, and the results are returned in JSON format. \nThe stored data is not thoroughly validated, and can contain errors. \n\nExample queries: \n1) List all properties \nhttps://helsinki-openapi.nuuka.cloud/api/v1.0/Property/List \n2) Fetch the daily electricity usage ( ReportingGroup=Electricity) of a property (PropertyName=1000 Hakaniemen Kauppahalli) of year 2019 \nhttps://helsinki-openapi.nuuka.cloud/api/v1.0/EnergyData/Daily/ListByProperty?Record=LocationName&SearchString=1000%20Hakaniemen%20kauppahalli&ReportingGroup=Electricity&StartTime=2019-01-01&EndTime=2019-12-31 \n\nSupport and feedback: support.openapi@nuukasolutions.fi",
+    "version": "v1"
+  },
+  "host": "helsinki-openapi.nuuka.cloud",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/api/v{version}/EnergyData/Hourly/ListByProperty": {
+      "get": {
+        "tags": [
+          "EnergyData"
+        ],
+        "summary": "Get the hourly level energy data of the properties matching the search",
+        "description": "Maximum amount of rows returned limited to 100 000.",
+        "operationId": "EnergyData_GetHourlyConsumption",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "Record",
+            "in": "query",
+            "description": "The record being targeted by the search. Searching by PropertyNumber or BuildingCode require exact matches, and the BuildingCode returns data from the property the buildings belongs to. Searching by PropertyName or PurposeOfUse also return partial matches",
+            "x-schema": {
+              "$ref": "#/definitions/E_EnergyRecord"
+            },
+            "x-nullable": false,
+            "enum": [
+              "LocationName",
+              "PropertyCode",
+              "PurposeOfUse",
+              "BuildingCode"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "SearchString",
+            "in": "query",
+            "description": "Min 2 characters",
+            "minLength": 2,
+            "x-nullable": true
+          },
+          {
+            "type": "string",
+            "name": "ReportingGroup",
+            "in": "query",
+            "x-schema": {
+              "$ref": "#/definitions/E_ReportingGroup"
+            },
+            "x-nullable": false,
+            "enum": [
+              "Electricity",
+              "Heat",
+              "Water",
+              "DistrictCooling"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "StartTime",
+            "in": "query",
+            "format": "date-time",
+            "x-nullable": false
+          },
+          {
+            "type": "string",
+            "name": "EndTime",
+            "in": "query",
+            "format": "date-time",
+            "x-nullable": false
+          },
+          {
+            "type": "string",
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "x-nullable": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "x-nullable": false,
+            "description": "Returns hourly energy consumption for given property / properties for given time period.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS_EnergyData"
+              }
+            }
+          },
+          "400": {
+            "x-nullable": false,
+            "description": "Something was wrong with the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          },
+          "404": {
+            "x-nullable": false,
+            "description": "No information found with the selected values.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/EnergyData/Daily/ListByProperty": {
+      "get": {
+        "tags": [
+          "EnergyData"
+        ],
+        "summary": "Get daily level energy data of the properties matching the search",
+        "description": "Maximum amount of rows returned limited to 100 000.",
+        "operationId": "EnergyData_GetDailyConsumption",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "Record",
+            "in": "query",
+            "description": "The record being targeted by the search. Searching by PropertyNumber or BuildingCode require exact matches, and the BuildingCode returns data from the property the buildings belongs to. Searching by PropertyName or PurposeOfUse also return partial matches",
+            "x-schema": {
+              "$ref": "#/definitions/E_EnergyRecord"
+            },
+            "x-nullable": false,
+            "enum": [
+              "LocationName",
+              "PropertyCode",
+              "PurposeOfUse",
+              "BuildingCode"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "SearchString",
+            "in": "query",
+            "description": "Min 2 characters",
+            "minLength": 2,
+            "x-nullable": true
+          },
+          {
+            "type": "string",
+            "name": "ReportingGroup",
+            "in": "query",
+            "x-schema": {
+              "$ref": "#/definitions/E_ReportingGroup"
+            },
+            "x-nullable": false,
+            "enum": [
+              "Electricity",
+              "Heat",
+              "Water",
+              "DistrictCooling"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "StartTime",
+            "in": "query",
+            "format": "date-time",
+            "x-nullable": false
+          },
+          {
+            "type": "string",
+            "name": "EndTime",
+            "in": "query",
+            "format": "date-time",
+            "x-nullable": false
+          },
+          {
+            "type": "string",
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "x-nullable": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "x-nullable": false,
+            "description": "Returns daily energy consumption for given property / properties for given time period.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS_EnergyData"
+              }
+            }
+          },
+          "400": {
+            "x-nullable": false,
+            "description": "Something was wrong with the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          },
+          "404": {
+            "x-nullable": false,
+            "description": "No information found with the selected values.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/EnergyData/Monthly/ListByProperty": {
+      "get": {
+        "tags": [
+          "EnergyData"
+        ],
+        "summary": "Get the monthly level energy data of the properties matching the search",
+        "description": "Maximum amount of rows returned limited to 100 000.",
+        "operationId": "EnergyData_GetMonthlyConsumption",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "Record",
+            "in": "query",
+            "description": "The record being targeted by the search. Searching by PropertyNumber or BuildingCode require exact matches, and the BuildingCode returns data from the property the buildings belongs to. Searching by PropertyName or PurposeOfUse also return partial matches",
+            "x-schema": {
+              "$ref": "#/definitions/E_EnergyRecord"
+            },
+            "x-nullable": false,
+            "enum": [
+              "LocationName",
+              "PropertyCode",
+              "PurposeOfUse",
+              "BuildingCode"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "SearchString",
+            "in": "query",
+            "description": "Min 2 characters",
+            "minLength": 2,
+            "x-nullable": true
+          },
+          {
+            "type": "string",
+            "name": "ReportingGroup",
+            "in": "query",
+            "x-schema": {
+              "$ref": "#/definitions/E_ReportingGroup"
+            },
+            "x-nullable": false,
+            "enum": [
+              "Electricity",
+              "Heat",
+              "Water",
+              "DistrictCooling"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "StartTime",
+            "in": "query",
+            "format": "date-time",
+            "x-nullable": false
+          },
+          {
+            "type": "string",
+            "name": "EndTime",
+            "in": "query",
+            "format": "date-time",
+            "x-nullable": false
+          },
+          {
+            "type": "boolean",
+            "name": "Normalization",
+            "in": "query",
+            "description": "Normalization factors only exist for Heat data",
+            "x-nullable": false
+          },
+          {
+            "type": "string",
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "x-nullable": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "x-nullable": false,
+            "description": "Returns monthly energy consumption for given property / properties for given time period.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/TS_EnergyData"
+              }
+            }
+          },
+          "400": {
+            "x-nullable": false,
+            "description": "Something was wrong with the request.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          },
+          "404": {
+            "x-nullable": false,
+            "description": "No information found with the selected values.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/Property/List": {
+      "get": {
+        "tags": [
+          "Property"
+        ],
+        "summary": "Get a list of all available properties.",
+        "operationId": "Property_GetAllPropertyInfo",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "x-nullable": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "x-nullable": false,
+            "description": "Returns a list of properties",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/MD_Property2"
+              }
+            }
+          },
+          "404": {
+            "x-nullable": false,
+            "description": "No data found",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          }
+        }
+      }
+    },
+    "/api/v{version}/Property/Search": {
+      "get": {
+        "tags": [
+          "Property"
+        ],
+        "summary": "Get properties and buildings by search parameter",
+        "operationId": "Property_GetPropertiesBySearchFilter",
+        "parameters": [
+          {
+            "type": "string",
+            "name": "SearchString",
+            "in": "query",
+            "description": "Min 2 characters",
+            "minLength": 2,
+            "x-nullable": true
+          },
+          {
+            "type": "string",
+            "name": "SearchFromRecord",
+            "in": "query",
+            "x-schema": {
+              "$ref": "#/definitions/E_LocationRecord"
+            },
+            "x-nullable": false,
+            "enum": [
+              "LocationName",
+              "BuildingType",
+              "PropertyCode",
+              "PurposeOfUse",
+              "BuildingCode"
+            ]
+          },
+          {
+            "type": "string",
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "x-nullable": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "x-nullable": false,
+            "description": "Returns a list of locations matching the search criteria",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/MD_Property1"
+              }
+            }
+          },
+          "404": {
+            "x-nullable": false,
+            "description": "No locations found with the given search criteria.",
+            "schema": {
+              "$ref": "#/definitions/ErrorMessage"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "TS_EnergyData": {
+      "type": "object",
+      "required": [
+        "timestamp"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reportingGroup": {
+          "type": "string"
+        },
+        "locationName": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number",
+          "format": "double"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "ErrorMessage": {
+      "type": "object",
+      "required": [
+        "errorCode"
+      ],
+      "properties": {
+        "errorNote": {
+          "type": "string"
+        },
+        "errorCode": {
+          "$ref": "#/definitions/E_ErrorCode"
+        }
+      }
+    },
+    "E_ErrorCode": {
+      "type": "string",
+      "description": "",
+      "x-enumNames": [
+        "Unauthorized",
+        "GeneralException",
+        "TimeOutException",
+        "MissingSettingsException",
+        "MissingParametersException",
+        "DataAmountsExceeded"
+      ],
+      "enum": [
+        "Unauthorized",
+        "GeneralException",
+        "TimeOutException",
+        "MissingSettingsException",
+        "MissingParametersException",
+        "DataAmountsExceeded"
+      ]
+    },
+    "E_EnergyRecord": {
+      "type": "string",
+      "description": "",
+      "x-enumNames": [
+        "LocationName",
+        "PropertyCode",
+        "PurposeOfUse",
+        "BuildingCode"
+      ],
+      "enum": [
+        "LocationName",
+        "PropertyCode",
+        "PurposeOfUse",
+        "BuildingCode"
+      ]
+    },
+    "E_ReportingGroup": {
+      "type": "string",
+      "description": "",
+      "x-enumNames": [
+        "Electricity",
+        "Heat",
+        "Water",
+        "DistrictCooling"
+      ],
+      "enum": [
+        "Electricity",
+        "Heat",
+        "Water",
+        "DistrictCooling"
+      ]
+    },
+    "MD_Property2": {
+      "type": "object",
+      "properties": {
+        "locationName": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "propertyName": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "propertyCode": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        }
+      }
+    },
+    "MD_Property1": {
+      "type": "object",
+      "properties": {
+        "locationName": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "propertyName": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "propertyCode": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "yearOfIntroduction": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "purposeOfUse": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "totalArea": {
+          "type": "number",
+          "format": "double"
+        },
+        "heatedArea": {
+          "type": "number",
+          "format": "double"
+        },
+        "volume": {
+          "type": "number",
+          "format": "double"
+        },
+        "buildingType": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "latitude": {
+          "type": "string"
+        },
+        "longitude": {
+          "type": "string"
+        },
+        "reportingGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MD_ReportingGroup"
+          }
+        },
+        "buildings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MD_Building1"
+          }
+        }
+      }
+    },
+    "MD_ReportingGroup": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 50,
+          "minLength": 0
+        },
+        "energyType": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 0
+        },
+        "isTopGroup": {
+          "type": "boolean"
+        }
+      }
+    },
+    "MD_Building1": {
+      "type": "object",
+      "properties": {
+        "locationName": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "propertyName": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 0
+        },
+        "propertyCode": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "buildingCode": {
+          "type": "string",
+          "maxLength": 300,
+          "minLength": 0
+        },
+        "yearOfIntroduction": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "purposeOfUse": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "totalArea": {
+          "type": "number",
+          "format": "double"
+        },
+        "heatedArea": {
+          "type": "number",
+          "format": "double"
+        },
+        "volume": {
+          "type": "number",
+          "format": "double"
+        },
+        "buildingType": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 0
+        },
+        "longitude": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "string"
+        },
+        "reportingGroups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/MD_ReportingGroup"
+          }
+        }
+      }
+    },
+    "E_LocationRecord": {
+      "type": "string",
+      "description": "",
+      "x-enumNames": [
+        "LocationName",
+        "BuildingType",
+        "PropertyCode",
+        "PurposeOfUse",
+        "BuildingCode"
+      ],
+      "enum": [
+        "LocationName",
+        "BuildingType",
+        "PropertyCode",
+        "PurposeOfUse",
+        "BuildingCode"
+      ]
+    }
+  }
+}

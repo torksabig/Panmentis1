@@ -1,0 +1,10 @@
+[Unit]
+Description=Verified Company Brain local database snapshot
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/aether-brain/app
+Environment="BRAIN_DATABASE=%h/.local/share/aether-brain/data/company-brain.sqlite3"
+ExecStart=%h/.local/share/aether-brain/app/.venv/bin/python -m company_brain.backup --directory %h/.local/share/aether-brain/backups
+UMask=0077
+NoNewPrivileges=true

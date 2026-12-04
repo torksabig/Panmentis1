@@ -1,0 +1,94 @@
+{
+  "source": "bdg2",
+  "revision": "9b97ccbe90096aff42ed4fd6493bf7ae692d7118",
+  "assets": [
+    {
+      "url": "https://api.github.com/repos/buds-lab/building-data-genome-project-2/commits/master",
+      "resolved_url": "https://api.github.com/repos/buds-lab/building-data-genome-project-2/commits/master",
+      "file": "raw/bdg2/commit.json",
+      "bytes": 27282,
+      "sha256": "eabca09d9b6151bf3733719c1f45492141cb2f4b6d18b3c87bf54c3960a8734a",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:19:46.494749+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/9b97ccbe90096aff42ed4fd6493bf7ae692d7118/LICENSE",
+      "resolved_url": "https://raw.githubusercontent.com/buds-lab/building-data-genome-project-2/9b97ccbe90096aff42ed4fd6493bf7ae692d7118/LICENSE",
+      "file": "raw/bdg2/LICENSE",
+      "bytes": 21227,
+      "sha256": "1df42bd84afc40e676a0cbf3d34e30e5151e3f0d995a68b406178dad3b0e23dc",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:19:46.727446+00:00"
+    },
+    {
+      "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/9b97ccbe90096aff42ed4fd6493bf7ae692d7118/data/metadata/metadata.csv",
+      "resolved_url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/9b97ccbe90096aff42ed4fd6493bf7ae692d7118/data/metadata/metadata.csv",
+      "file": "raw/bdg2/metadata.csv",
+      "bytes": 272024,
+      "sha256": "992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:19:47.316223+00:00"
+    },
+    {
+      "url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/9b97ccbe90096aff42ed4fd6493bf7ae692d7118/data/meters/cleaned/gas_cleaned.csv",
+      "resolved_url": "https://media.githubusercontent.com/media/buds-lab/building-data-genome-project-2/9b97ccbe90096aff42ed4fd6493bf7ae692d7118/data/meters/cleaned/gas_cleaned.csv",
+      "file": "raw/bdg2/gas_cleaned.csv",
+      "bytes": 22002654,
+      "sha256": "b3b059d32e8a16a92fb274e2e90483fac9b7797e42a9e07840ab9df130266405",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:19:49.354301+00:00"
+    }
+  ],
+  "normalized": "normalized/bdg2_gas.csv",
+  "selection": {
+    "first_hours": 168,
+    "first_buildings": 3,
+    "partial_dataset": true
+  },
+  "quality": {
+    "rows": 504,
+    "quality_counts": {
+      "ok": 336,
+      "missing": 168
+    },
+    "duplicate_keys": 0,
+    "missing_values_imputed": false,
+    "sha256": "c170a97bd2230c8ce1a463bae2f4c7cb213f04b2c8a960c4365625eb3ac10a4b"
+  },
+  "warnings": [
+    "Source local timestamps retained; DST ambiguity not resolved",
+    "No client-specific calibration",
+    "Meter unit unknown unless explicitly supplied"
+  ],
+  "engine_version": "0.1.0",
+  "source_notes": {
+    "bdg2": {
+      "url": "https://github.com/buds-lab/building-data-genome-project-2",
+      "kind": "measured",
+      "benefit": "Meter forecasting, consumption baselines and anomaly screening",
+      "limitation": "Not client telemetry; not sufficient for HVAC control validation",
+      "license": "Upstream LICENSE: Creative Commons Attribution-ShareAlike 4.0"
+    },
+    "fmi": {
+      "url": "https://en.ilmatieteenlaitos.fi/open-data",
+      "kind": "measured_weather",
+      "benefit": "Weather context for Finnish heating demand",
+      "limitation": "Weather alone cannot establish a building's energy consumption",
+      "license": "Review FMI open-data terms and retain attribution"
+    },
+    "lbnl_fdd": {
+      "url": "https://faultdetection.lbl.gov/data/",
+      "kind": "mixed",
+      "benefit": "Equipment fault-detection examples and labelled evaluation",
+      "limitation": "Simulation/lab/field origin and labels differ by dataset",
+      "license": "Review each OpenEI submission before reuse"
+    },
+    "boptest": {
+      "url": "https://ibpsa.github.io/project1-boptest/",
+      "kind": "simulation",
+      "benefit": "Repeatable virtual HVAC-control experiments",
+      "limitation": "Simulation results do not prove real-building savings",
+      "license": "Review simulator and testcase licences"
+    }
+  }
+}

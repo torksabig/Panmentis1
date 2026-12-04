@@ -1,0 +1,37 @@
+.process-picker { position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.process-picker select { max-width: calc(100% - 40px); background: transparent; color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 13px; }
+#artifact-preview { margin-left: 20px; }
+#artifact-preview[hidden] { display: none; }
+.process-picker .help { position: static; }
+.process-picker .help-bubble { left: 0; right: auto; top: auto; bottom: calc(100% + 10px); width: min(360px, 100%); max-height: 50vh; overflow-y: auto; }
+.dashboard-link { margin-top: 12px; padding: 10px 12px; text-align: left; border: 0; border-radius: 6px; color: inherit; background: transparent; }
+.dashboard-link:hover { background: #203361; }
+.pending-tasks { margin-top: 28px; min-width: 0; }
+.pending-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.pending-heading h3 { font-size: 13px; }
+#pending-count, #pending-empty { font-size: 12px; color: #b4c0d6; }
+#pending-list { display: grid; gap: 5px; max-height: 60vh; overflow: auto; }
+#pending-list button { background: transparent; border: 0; color: #b4c0d6; text-align: left; border-radius: 5px; padding: 11px; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+#pending-list button.selected { background: #203361; color: white; }
+#pending-list small { display: block; color: #b4c0d6; font-size: 10px; margin-top: 4px; }
+.pending-process { display: block; color: #c9d5e8; font-size: 11px; margin-top: 6px; }
+.process-dashboard { margin: 28px 0; }
+.process-dashboard h2 { margin: 0; font-family: inherit; font-size: 16px; }
+.process-dashboard > .heading-help { position: relative; margin-bottom: 16px; }
+.process-dashboard > .heading-help .help { position: static; }
+.process-dashboard > .heading-help .help-bubble { width: min(360px, 100%); }
+.process-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.process-loading { font-size: 13px; color: var(--muted); }
+.process-card { position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 10px; background: #ffffff; }
+.process-select { flex: 1; align-self: stretch; min-width: 0; min-height: 66px; padding: 12px; border: 0; border-radius: 6px; background: transparent; color: var(--ink); font-size: 13px; line-height: 1.4; text-align: left; }
+.process-select:hover, .process-select[aria-pressed="true"] { background: var(--accent-soft); }
+.process-card .help { position: static; }
+.process-card .help-bubble { left: 0; right: auto; width: 100%; max-height: 45vh; overflow-y: auto; }
+@media(max-width:560px) {
+  .sidebar { flex-wrap: wrap; }
+  .pending-tasks { width: 100%; margin-top: 18px; }
+  #pending-list { max-height: 160px; }
+  .dashboard-link { margin: 0 0 0 12px; font-size: 12px; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-select { min-height: 54px; }
+}

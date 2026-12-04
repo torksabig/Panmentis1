@@ -1,0 +1,119 @@
+.topbar-actions, .heading-help {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.help {
+  position: relative;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.help summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  list-style: none;
+  cursor: pointer;
+}
+
+.help summary::-webkit-details-marker {
+  display: none;
+}
+
+.help summary:hover, .help[open] summary {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.help summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.help-bubble {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 10;
+  width: min(270px, calc(100vw - 48px));
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 8px 28px #0313371a;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+  text-align: left;
+}
+
+.help-bubble p, .permission-block .help-bubble p, #artifact-provenance {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.help-bubble p + p {
+  margin-top: 10px;
+}
+
+.help-left .help-bubble {
+  right: auto;
+  left: 0;
+}
+
+.activity-panel .heading-help {
+  position: relative;
+}
+
+.activity-panel .heading-help .help {
+  position: static;
+}
+
+.activity-panel .help-bubble {
+  right: auto;
+  left: 0;
+  width: 240px;
+  max-width: calc(100vw - 48px);
+}
+
+.activity-panel h3 {
+  font-size: 14px;
+}
+
+.metrics {
+  margin-top: 26px;
+}
+
+.metrics div, #grants span {
+  font-size: 12px;
+}
+
+.message p {
+  margin-top: 0;
+}
+
+#task-list {
+  margin-top: 24px;
+}
+
+@media(max-width:560px) {
+  .sidebar {
+    justify-content: flex-start;
+  }
+
+  #task-list {
+    margin-top: 0;
+  }
+
+}

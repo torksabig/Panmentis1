@@ -1,0 +1,68 @@
+{
+  "dataset": "Helsinki public energy + FMI temperature 2023\u20132025",
+  "files": [
+    {
+      "name": "building-brain-helsinki-v0.1.zip",
+      "bytes": 3252685,
+      "sha256": "fd5d7a276212c2d6713a7630e0362680dd0e5ae9e4398df73d644921f2967331"
+    },
+    {
+      "name": "fmi_hourly_temperature.csv",
+      "bytes": 2199578,
+      "sha256": "536d97dc72a4fc5e69c2bbb298ac73008987b2ada115d00466e05e8ea58cdb8f"
+    },
+    {
+      "name": "fmi_monthly_temperature.csv",
+      "bytes": 4463,
+      "sha256": "36e00132cf810137f989af946ef97914060c7954555720dcacb249c4ffa6f7f6"
+    },
+    {
+      "name": "helsinki_building_links.csv",
+      "bytes": 128172,
+      "sha256": "dd358898bd9a662a5cd31e425c652841ceec7499218aba28358bef4ec4f5463e"
+    },
+    {
+      "name": "helsinki_energy_weather.csv",
+      "bytes": 14583319,
+      "sha256": "09fbf62df0cc7701f9a0a0e1a6d22cd65f0a9ed84008574628437d17b377a23d"
+    },
+    {
+      "name": "helsinki_monthly_energy.csv",
+      "bytes": 11291286,
+      "sha256": "6f7072dca1e4dc93c9bd96e0ea6ebc22f86b243567cb41fef4059f46183bf460"
+    },
+    {
+      "name": "helsinki_property_metadata.csv",
+      "bytes": 204416,
+      "sha256": "3fa25793e78903a93a8421c88f2f96e88bfb587be5c4c35aecbf8bfbafc6a6fb"
+    },
+    {
+      "name": "helsinki_quality.csv",
+      "bytes": 144269,
+      "sha256": "c83dd6ff1062820cab5012a634ddbf5d1cfa264fc110638f3f7d8674b6880300"
+    },
+    {
+      "name": "helsinki_manifest.json",
+      "bytes": 204371,
+      "sha256": "cd27ad38ce64b4906637db23637b7c6fd0678b281ed139494acd5e96dd0a2641"
+    },
+    {
+      "name": "helsinki_audit.json",
+      "bytes": 1150,
+      "sha256": "fad6b543793c525e11b6174567e70ed6e01e021222adc04018bd825c492e69b4"
+    },
+    {
+      "name": "HELSINKI_REPORT-v0.1.md",
+      "bytes": 2474,
+      "sha256": "088e5c64fdff29a1fdc9650e58e9db8ec57ef30a0933861b02208ffe67f08e51"
+    },
+    {
+      "name": "README-helsinki-v0.1.md",
+      "bytes": 3811,
+      "sha256": "71d71fda805ff5d980afef1e816da495f1c748c905df9134a03a6a3c11c9b042"
+    }
+  ],
+  "verification": "28 unit tests passed; all 274 raw source hashes and normalized records audited; packaged copy independently audited",
+  "identity_limit": "1073 distinct API location names are not confirmed unique physical buildings",
+  "missing_values_imputed": false
+}

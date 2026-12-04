@@ -1,0 +1,326 @@
+{
+  "sources": {
+    "bdg2": {
+      "url": "https://github.com/buds-lab/building-data-genome-project-2",
+      "kind": "measured",
+      "benefit": "Meter forecasting, consumption baselines and anomaly screening",
+      "limitation": "Not client telemetry; not sufficient for HVAC control validation",
+      "license": "Upstream LICENSE: Creative Commons Attribution-ShareAlike 4.0"
+    },
+    "fmi": {
+      "url": "https://en.ilmatieteenlaitos.fi/open-data",
+      "kind": "measured_weather",
+      "benefit": "Weather context for Finnish heating demand",
+      "limitation": "Weather alone cannot establish a building's energy consumption",
+      "license": "Review FMI open-data terms and retain attribution"
+    },
+    "lbnl_fdd": {
+      "url": "https://faultdetection.lbl.gov/data/",
+      "kind": "mixed",
+      "benefit": "Equipment fault-detection examples and labelled evaluation",
+      "limitation": "Simulation/lab/field origin and labels differ by dataset",
+      "license": "Review each OpenEI submission before reuse"
+    },
+    "boptest": {
+      "url": "https://ibpsa.github.io/project1-boptest/",
+      "kind": "simulation",
+      "benefit": "Repeatable virtual HVAC-control experiments",
+      "limitation": "Simulation results do not prove real-building savings",
+      "license": "Review simulator and testcase licences"
+    }
+  },
+  "fdd_dataset_pages": [
+    "https://faultdetection.lbl.gov/dataset/rtu/",
+    "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+    "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+    "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+    "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+    "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+    "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/"
+  ],
+  "fdd_submissions": [],
+  "fdd_assets": [
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/rtu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_RTU/LBNL_FDD_Data_Sets_RTU.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/rtu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_RTU/LBNL_FDD_Data_Sets_RTU.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/rtu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_RTU/LBNL_FDD_Data_Sets_RTU_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/rtu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_RTU/LBNL_FDD_Data_Sets_RTU_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Boiler_Plant/LBNL_FDD_Data_Sets_Boiler_Plant_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Chiller_Plant/LBNL_FDD_Data_Sets_Chiller_Plant.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Chiller_Plant/LBNL_FDD_Data_Sets_Chiller_Plant.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Chiller_Plant/LBNL_FDD_Data_Sets_Chiller_Plant_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_Chiller_Plant/LBNL_FDD_Data_Sets_Chiller_Plant_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_DDAHU/LBNL_FDD_Data_Sets_DDAHU.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_DDAHU/LBNL_FDD_Data_Sets_DDAHU.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_DDAHU/LBNL_FDD_Data_Sets_DDAHU_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_DDAHU/LBNL_FDD_Data_Sets_DDAHU_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FCU/LBNL_Data_Sets_FCU_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FCU/LBNL_FDD_Data_Sets_FCU.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FCU/LBNL_FDD_Data_Sets_FCU.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FCU/LBNL_FDD_Data_Sets_FCU_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FPU/LBNL_FDD_Data_Sets_FPU.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FPU/LBNL_FDD_Data_Sets_FPU.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FPU/LBNL_FDD_Data_Sets_FPU_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_FPU/LBNL_FDD_Data_Sets_FPU_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_SDAHU/LBNL_FDD_Data_Sets_SDAHU.pdf",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_SDAHU/LBNL_FDD_Data_Sets_SDAHU.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_SDAHU/LBNL_FDD_Data_Sets_SDAHU_all_3.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    },
+    {
+      "dataset_page": "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/",
+      "url": "https://fdddata.lbl.gov/data/Simulated_LBNL_FDD_Data_Sets_SDAHU/LBNL_FDD_Data_Sets_SDAHU_ttl.zip",
+      "provenance": "review_dataset_page",
+      "downloaded": false
+    }
+  ],
+  "boptest_testcases": null,
+  "errors": {
+    "boptest": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1144)>"
+  },
+  "assets": [
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/rtu/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/rtu/",
+      "file": "raw/catalog/fdd_dataset_0.html",
+      "bytes": 66750,
+      "sha256": "be11395748c88a09072d395de9c20b991aca44fb38c92d9227b48806d1704340",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:34.073169+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/simulated-boiler-plant/",
+      "file": "raw/catalog/fdd_dataset_1.html",
+      "bytes": 66493,
+      "sha256": "0f17f59f0e039b3b9cb773d68c354db9a374364ca26f05bfc8dd86dccf002a57",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:34.472399+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/simulated-chiller-plant/",
+      "file": "raw/catalog/fdd_dataset_2.html",
+      "bytes": 66533,
+      "sha256": "f4afd1a7f84e4b4cf8f724b4c78e8e8d74142427790481c18b0e00b7d571f1d9",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:34.863787+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/simulated-dd-ahu-dataset/",
+      "file": "raw/catalog/fdd_dataset_3.html",
+      "bytes": 66586,
+      "sha256": "e0f215175eac5e81587becd0f5ea12efdc8ef128f15188cdfcd5da19c93e92a5",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:35.246652+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/simulated-fan-coil-unit-data-set/",
+      "file": "raw/catalog/fdd_dataset_4.html",
+      "bytes": 66262,
+      "sha256": "eb4b6014de56db540120cd6c0b6f98cb770582edd139632aa0c6fe775b616e10",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:35.635276+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/simulated-fpu/",
+      "file": "raw/catalog/fdd_dataset_5.html",
+      "bytes": 66761,
+      "sha256": "52c8b64d4049e6a013f5319d4f2ad7f5c6c7282d91b99ee550bfbe78ad6bc72e",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:36.021741+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/",
+      "resolved_url": "https://faultdetection.lbl.gov/dataset/simulated-sd-ahu/",
+      "file": "raw/catalog/fdd_dataset_6.html",
+      "bytes": 65131,
+      "sha256": "59fc438efe4f45bcb085143c030b4fb33f66fdcf41864247d4f6dd215a48ea18",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:36.423540+00:00"
+    },
+    {
+      "url": "https://faultdetection.lbl.gov/data/",
+      "resolved_url": "https://faultdetection.lbl.gov/data/",
+      "file": "raw/catalog/fdd_catalog.html",
+      "bytes": 59110,
+      "sha256": "582014ebd66104697391c9e4f452c21b741216a9664da2dbe79d5e4f68ff3646",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:21:33.685286+00:00"
+    }
+  ],
+  "warnings": [
+    "Discovery is not dataset extraction",
+    "No simulator was created, advanced or controlled",
+    "FDD labels and licences require per-submission review"
+  ],
+  "engine_version": "0.1.0",
+  "source_notes": {
+    "bdg2": {
+      "url": "https://github.com/buds-lab/building-data-genome-project-2",
+      "kind": "measured",
+      "benefit": "Meter forecasting, consumption baselines and anomaly screening",
+      "limitation": "Not client telemetry; not sufficient for HVAC control validation",
+      "license": "Upstream LICENSE: Creative Commons Attribution-ShareAlike 4.0"
+    },
+    "fmi": {
+      "url": "https://en.ilmatieteenlaitos.fi/open-data",
+      "kind": "measured_weather",
+      "benefit": "Weather context for Finnish heating demand",
+      "limitation": "Weather alone cannot establish a building's energy consumption",
+      "license": "Review FMI open-data terms and retain attribution"
+    },
+    "lbnl_fdd": {
+      "url": "https://faultdetection.lbl.gov/data/",
+      "kind": "mixed",
+      "benefit": "Equipment fault-detection examples and labelled evaluation",
+      "limitation": "Simulation/lab/field origin and labels differ by dataset",
+      "license": "Review each OpenEI submission before reuse"
+    },
+    "boptest": {
+      "url": "https://ibpsa.github.io/project1-boptest/",
+      "kind": "simulation",
+      "benefit": "Repeatable virtual HVAC-control experiments",
+      "limitation": "Simulation results do not prove real-building savings",
+      "license": "Review simulator and testcase licences"
+    }
+  }
+}

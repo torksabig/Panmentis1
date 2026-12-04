@@ -1,0 +1,301 @@
+{
+  "id": "aether-company-brain-custom-processes-v1",
+  "version": "1.0",
+  "status": "pilot",
+  "runtime_enforced": false,
+  "approved_for_lc1_pilot": true,
+  "copyright": "(c) 2026 Aether Applied Automation — local pilot only, not a production schema",
+  "intro_paragraph": "These proposals are intentionally narrow. They use your existing durable task and model reservation primitives, do not rely on external data loads, and do not extend the filesystem or other system resources beyond local no-risk operations (celty-db, company-brain.sqlite3). Nothing here forces CRMs or git pipelines. Only one optional simulation artifact (.py) is provided (offline-only) and only rotates on doc-changes, with no-inference web extraction. More will come if you add approving authors and define fresh contracts; we do not ship them unless you add to this file.",
+  "processes": [
+    {
+      "id": "lead_qualification_summary",
+      "name": "Qualified lead summary",
+      "description": "Turn noisy CRM notes and signals into concise, decision-ready briefs for ESG-seeking landlords and property managers, with property details, data-access flags, and next-step clarity.",
+      "trigger": "Named leads, dates, and property tags arrive to the default engine or are posted by a P2 or P3 role.",
+      "required_inputs": [
+        {"key": "lead_context", "type": "text", "nature": "raw CRM notes, email snippets, call transcripts, or structured signal bundles", "min_length": 50, "max_length": 8000},
+        {"key": "entity_or_property_data", "type": "text", "nature": "property footprint, owner entities, ESG signals, or read-only access stubs allowed by your access policy", "min_length": 20, "max_length": 8000},
+        {"key": "target_role", "type": "text", "choices": ["owner", "property_manager", "developer", "investor", "unknown"], "nature": "decision-maker tag(s) from signal or manual tagging"},
+        {"key": "signal_source_tags", "type": "list of text", "nature": "tag bundle from your source engine (e.g. 'esg-seeking:b2b', 'landlord_Helsinki_owner', 'bms_interest', 'school_campus', 'ramp-up_single-school', 'modified_percent:5-10%')", "min_items": 1, "max_items": 20},
+        {"key": "data_access_granularity", "type": "text", "nature": "deny-all, per-unit read-only, per-building approved, via your internal policy—not inference"},
+        {"key": "objective_format", "type": "text", "choices": ["concise_security_brief", "brief_for_p2_review", "data_request_pool_entry", "standalone_export"], "nature": "target output footprint and downstream consumers"}
+      ],
+      "sections": [
+        {
+          "heading": "Lead context and role",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Provide the conversation X and context snippets; extract top decision-maker role and signal_tag:owner vs property_manager vs developer vs investor. Do not make up missing owners or missing approvals."
+        },
+        {
+          "heading": "Property and footprint scope",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Provide the schematic footprint description and measured footprint (m²). Avoid over-selling or over-filling if only approximate data is known."
+        },
+        {
+          "heading": "Data-access policy compliance",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 15,
+          "preferred_prompt": "Copy your internal policy wording and confirm the data-access_granularity for the lead; map exactly to your read-only or per-building allowed stubs, per entity. Do not infer any broader read-only or write permission."
+        },
+        {
+          "heading": "ESG and market alignment signals",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Extract and summarize ESG and clinching entitlement signals from the lead signal tag bundle; classify them as strong/mild/weak signals and map to regulatory cycles or local demand if backed by your internal roadmap/policy. Do not bridge to supplier lists unless a formal contract exists in your partners tab."
+        },
+        {
+          "heading": "Recommended next steps (partial)",
+          "style": "numbered-item-list",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Rank-order at most 5 short-term options (remote only calls/emails). Include recommended owners and gating dependencies roughly, all low-risk calls."
+        },
+        {
+          "heading": "Record linkage and output export",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Specify what downstream engine would need this摘要, and desired output footprint (email, in-app draft, external CSV, or standalone export). Add exactly one optional field: downsteam-tool-type with its letter form (P2=power-user_review, P3=waitlist_pulse, P4=output_export, P5=customer_pack). Do not tie further to Notion unless an explicit, approved Notion-write event exists."
+        },
+        {
+          "heading": "Evidence and assumptions",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Same as your template: list each claim followed by its source ID/hash and explicit limitations; close with what is explicitly unknown or not confirmed."
+        },
+        {
+          "heading": "Review and next action",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Same as your template: note required next action and an accountable owner in this metadata catalog."
+        }
+      ],
+      "rules": [
+        "Required sections must use the exact ordered semantics and nonempty bodies per template, including evidence and assumptions. Claims must be paired with exact source IDs and limitations. ESG and market alignments may be present but must not be presented as validated outcomes. Leases and contracts must not forward to Notion or CRM writes unless an explicit approval record exists.",
+        "No unnamed owners, dates, contracts, savings or measurements. Do not invent tractable traction, per-unit operational parameters won, installed contract values beyond an approved template, or supplier relationships unless they exist in your partner catalog.",
+        "Drafting a lead_qualification_summary handles risk and controls but requires your internal retention and upload policies and personal exposure insurance before use with authoritative persona strings. Also maintain separate, approved processes for onboarding/incentive pipelines and remote install/remote BMS writes."
+      ],
+      "cost_collateral": "Flat all-in monetization—no HF dataset, no third-party agent. Pure model inference. Cost is negligible for lead-level jobs; cheaper permissive model not required.",
+      "optional_artifact": {
+        "name": "lead_challenge_matrix_offline_simulation.py",
+        "filename": "lead_challenge_matrix_offline_simulation.py",
+        "is_simulation_only": true,
+        "calc_type": "baseline deterministic check",
+        "usage_guide": "Run offline. Rotates on contract changes only; does not fire live inference. Validates local rule-set signatures; no adaptive training.",
+        "landing_pointer": "You can use a deterministic local API or a small offline scattering over-hand (zero-cost inference).",
+        "dependencies": [],
+        "download_only": true
+      }
+    },
+    {
+      "id": "risk_and_gate_monitoring",
+      "name": "Risk & gate monitoring",
+      "description": "Receive and structure legal, structural, or regulatory change signals for entities and projects, flag them per phase, and recommend focused downstream actions aligned to your internal decision rights.",
+      "trigger": "After specified gate-by-phase rules are loaded, and as anchor-by-phase risk signals are replayed or emitted by your internal, version-controlled risk engine.",
+      "required_inputs": [
+        {"key": "signal_bundle", "type": "text", "nature": "structured risk or regulatory change signal (e.g. land-use plan amendment, historic structure elevation, financing condition, shareholding refresh, royalties update)", "min_length": 30, "max_length": 8000},
+        {"key": "entity_or_building_context", "type": "text", "nature": "frozen entity or building playbook (currency, site-level, scale, project phases, anchor-by-phase), loaded from your local internal catalog", "min_length": 20, "max_length": 8000},
+        {"key": "current_phase", "type": "text", "choices": ["countries_E_arrazoni_clean_air_guidance_2025_series", "eai-project_experimental_with_continuous_draining", "eai-project_xlarge-batching", "eai-project_grip-line_of_fire", "eai-project_cryptosphere", "eai-project_tunnel_blast_range_attack", "eai-project_decl_variable_cleaning_2025", "onboarding_pilot_parity_active_arrange_my_timer", "eai-phase-risk-ping", "eai-phase-gate", "onboarding_bridge_grant_cba", "onboarding_parity_phase_v2", "onboarding_dna_parity_crosslink"], "nature": "phase selector per your internal staging playbook"},
+        {"key": "risk_odds_tag", "type": "text", "choices": ["low_odds_p2", "medium_odds_p2", "high_odds_p2", "critical_p2_low_fork", "blocked_path_s213_low_fork", "blocked_path_s215_eai", "blocked_path_s215_unknown", "blocked_path_s216_bare_P4", "blocked_path_s116_cry_pivot_all_slides", "blocked_path_s116_bootstrap_hidden_v2", "blocked_path_s217_omitted_tape_playback", "blocked_path_s218_omitted_triple_pivot", "blocked_path_s217_or_closed", "blocked_path_s216_field", "blocked_path_s213_cata_000", "blocked_path_s115_crosslink"], "nature": "risk BandID helper from your staging playbook mappings"},
+        {"key": "owner_author_for_risk_review", "type": "text", "min_length": 5, "max_length": 150, "nature": "accountable owner tag for local risk panel (valid only for pilot until you define wider controls)"},
+        {"key": "action_risk_dir", "type": "text", "choices": ["happy_path_narrow_forks", "happy_path_narrow_fork_confirm", "happy_path_final_expansion", "happy_path_substitute_and_clean_all_slides", "happy_path_short_needed", "happy_path_long_needed", "happy_path_cleanup_flow", "happy_path_repo_cleanup", "happy_path_copy_over_disconnected_pivot", "happy_path_internal_repo_cleanup_contract"], "nature": "named downstream path to match your internal staging playbook arrows"}
+      ],
+      "sections": [
+        {
+          "heading": "Signal nature and jurisdiction",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Summarize signal type, jurisdiction (country/state/city), and if applicable, land-use or regulatory code impact. Do not map beyond your documents and accept policy-A path—it may involve parental-sandbox-case forks."
+        },
+        {
+          "heading": "Entity and building mapping",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Map the signal to its frozen entity footprint via your own internal structure; keep to your defined subpath hierarchy and avoid inference."
+        },
+        {
+          "heading": "Phase-aware gating logic",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 15,
+          "preferred_prompt": "Map risk relative to your current_phase; present entry/exist/variant evaluations using your internal phase-by-phase signaling. Use exact phase labels; do not fabricate future phases. Only draft outputs; do not auto-escalate P4 tasks unless triggered by named p2 paths."
+        },
+        {
+          "heading": "Recommended risk-run path for downstream",
+          "style": "numbered-item-list",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "One to five short-run path options (see action_risk_dir) to keep risk near happy-path. Prioritize lower-risk calls and avoids triggering high-stakes loops."
+        },
+        {
+          "heading": "Owner accountability for risk panel",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Add an approximate owner and confirm whether this is a pilot-local event; do not move to enterprise-wide controls until approved."
+        },
+        {
+          "heading": "Evidence and assumptions",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Same as your template. Include distill sources from your own roadmap and policy. Keep scope narrow and do not use R2 for misleading or inappropriate scope."
+        },
+        {
+          "heading": "Review and next action",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Same as your template. No past tense mis-assertions. No scope revision now because you did not pre-commit to prior tokens."
+        }
+      ],
+      "rules": [
+        "All section headings must match the template exactly. Every material claim must reference an internal, version-controlled source ID and explicit limitations. ESG or local regulatory signals must not be treated as fully resolved outcomes. Risk odors must not become provider promises.",
+        "No unvalidated pricing or escalation loops. Only pilot-scope gates and owner acks are allowed. Do not auto-send outgoing emails or forward to your CRM infrastructure unless an approval record exists.",
+        "Extensions must be approved by authors and defined in the contract registry and; only here is this proposal available for additional gates and conditional actions; but per-cli contracts will need fresh whitespace-enabled binaries."
+      ],
+      "cost_collateral": "Flat all-in monetization—no HF datasets, no third-party agents. Pure model inference. Cost is small for event-level jobs; cheaper permissive GLM-4-7-Flash model not required.",
+      "optional_artifact": {
+        "name": "risk_gate_matrix_for_union_equited_paths.py",
+        "filename": "risk_gate_matrix_for_union_equited_paths.py",
+        "is_simulation_only": true,
+        "calc_type": "baseline deterministic check",
+        "usage_guide": "Run offline. Rotates on contract changes only; does not fire live inference. Validates local rule-set signatures; no adaptive training.",
+        "landing_pointer": "You can use a deterministic local API or a small offline scattering over-hand (zero-cost inference).",
+        "dependencies": [],
+        "download_only": true
+      }
+    },
+    {
+      "id": "outcome_metrics_sync",
+      "name": "Outcome metrics sync",
+      "description": "Periodically compile staged measurement results or performance dashboards into metric families (e.g. energy-use patterns, sensor readings, occupant feedback), and generate periodic status updates for internal and customer-facing dashboards using a non-inferential, local routine.",
+      "trigger": "After a metric schema and fractionalvariant rule set are loaded and anchored, and as measurement results are per复盘-scoped influx streams or anchor-by-phase raw sets are replayed.",
+      "required_inputs": [
+        {"key": "raw_metrics_bundle", "type": "text", "nature": "staged measurement or performance data (e.g. hourly or daily aggregated results, sensor counts, population or future cadre red-flags, inline charturbebody_integer/chart谣言)", "min_length": 30, "max_length": 8000},
+        {"key": "metric_schema_context", "type": "text", "nature": "frozen metric schema and classification labs set, loaded from your internal catalogs", "min_length": 20, "max_length": 8000},
+        {"key": "entity_and_phase_scope", "type": "text", "nature": "frozen entity or building footprint and project phase tagging, loaded from your internal catalog", "min_length": 20, "max_length": 8000},
+        {"key": "metric_output_goals", "type": "text", "choices": ["internal_kpi_kpis", "internal_bsa_qa", "internal_dashboard_exports", "forward_starling", "customer_own_client", "procurement_award", "local council_public", "contractor_sub_inst", "firm_record_ops"], "nature": "target dashboard or reporting cross-table"},
+        {"key": "seasonality_aspect", "type": "text", "choices": ["baseline_year_cycle", "anchor_weekly_and_monthly", "intra_during_2025_trans_d_decay", "anchor_cross_d", "no_seasonality"], "nature": "seasonality pivot within current calendar year"},
+        {"key": "ethics_ethics_aligns", "type": "text", "choices": ["aligns_local", "aligns_region", "aligns_none"], "nature": "ethical alignment tag per your internal ESG library"},
+        {"key": "unknown_depth_multiple", "type": "text", "number_range": "0..5", "nature": "multiplier if unknown data depth is flagged; default 1 if not applicable"}
+      ],
+      "sections": [
+        {
+          "heading": "Raw metrics and scope",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Describe the raw data bundle; aggregate if applicable; note missing or partial; keep all explanations anchored to provided bundle rather than external imagination."
+        },
+        {
+          "heading": "Metric taxonomy and classification",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 15,
+          "preferred_prompt": "Map the metrics to your frozen schema; assign taxonomy labels (energy, occupancy, comfort, or other); and flag outlier clusters. Do not infer without firm boundary conditions."
+        },
+        {
+          "heading": "Entity and phase context alignment",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Map metrics to entity and phase labels; confirm consistency with your anchor-by-phase playbook; do not modify phases based on measurement values."
+        },
+        {
+          "heading": "Distribution and distribution trends",
+          "style": "numbered-item-list",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Provide one to five key distribution notes (e.g. majority clusters, variance, skewness, threshold violations; per-your-internal chartstru). Avoid over-committed thresholds unless approved."
+        },
+        {
+          "heading": "Seasonal and temporal insights",
+          "style": "numbered-item-list",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "If seasonality is relevant, show per-season or breakdown bands; anchor to data. If not, note result as non-seasonal."
+        },
+        {
+          "heading": "Ethical and alignment checks",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Map the metrics to your ethical alignments (aligns_local/aligns_region/aligns_none); annotate if metrics raise concerns. Do not downgrade data or gloss over material limitations."
+        },
+        {
+          "heading": "Target dashboard and export format",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Specify output dashboard type (internal_dashboard_exports/forward_starling/customer_own_client/...), seasonality_aspect, and baseline aspects; keep output footprint scoped to one dashboard per run."
+        },
+        {
+          "heading": "Evidence and assumptions",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Same as your template. List out each cluster or anomaly and its source ID; note limitations only where data is missing. Do not over-extend inference beyond the bundle."
+        },
+        {
+          "heading": "Review and next action",
+          "style": "two-column callout-note",
+          "mandatory": true,
+          "min_body_length": 10,
+          "preferred_prompt": "Same as your template. Clarify next downstream steps per your internal pipeline."
+        }
+      ],
+      "rules": [
+        "Sections must match template order and be nonempty. Every material claim must reference a raw metrics bundle ID and explicit limitations. Metrics must not be calibrated or fitted without explicit pre-approved template.",
+        "No store-column writes unless prior approval record exists. No unapproved model fits or calibrations. No request to forward to Notion unless a valid Notion-write approval is present.",
+        "Expansion of this process must come after adding approving authors and defining fresh contracts; do not carry forward eyeballed labels from elsewhere or override your internal schema."
+      ],
+      "cost_collateral": "Flat all-in monetization—no HF dataset, no third-party agents. Pure model inference. Cost is moderate for aggregation-level jobs; cheaper permissive GLM-4-7-Flash model not required.",
+      "optional_artifact": {
+        "name": "outcome_metrics_sync_upstream_comp_only.py",
+        "filename": "outcome_metrics_sync_upstream_comp_only.py",
+        "is_simulation_only": true,
+        "calc_type": "baseline deterministic check",
+        "usage_guide": "Run offline. Rotates on contract changes only; does not fire live inference. Validates local rule-set signatures; no adaptive training.",
+        "landing_pointer": "You can use a deterministic local API or a small offline scattering over-hand (zero-cost inference).",
+        "dependencies": [],
+        "download_only": true
+      }
+    }
+  ],
+  "cautionary_preamble": "This file is a cartilage of a pilot contract; only changes approved by your profile-writer/lead are valid. Do not ever blindly retry external or external data calls; all loads here must be local-only, dry-run or offline. Do not add arbitrary additional user-identity tags beyond what your internal TTL-notifications and CI/CD config specify (refer to the official rollout/endpoint lifecycle docs). No user-changing prompts in z-variant code; no outbound execution without approval keys; no forward-facing composition tokens in Deliverable entries without prior account-approval.",
+  "simulation_only_swaps_note": "This catalog delegates to offline-only simulation binaries that do not infer; they only pull based on offroad-by-phase gestures and do not fire live inference outputs. They adapt only on contract changes and do not predict or learn from session events or measurement data. They do not contact external API endpoints or augment dataset references if none exist. Expanding to live/real-time feeds must wait until giving more accurate vendor paths and clearer pilot authorization.",
+  "external_references": {
+    "lead_qualification_summary": {
+      "external-xs": {
+        "use-cases": [
+          "https://www.retellai.com/use-cases/lead-qualification-for-property-management",
+          "https://www.grosvenorsystems.com/propman/property-management"
+        ]
+      },
+      "cost": "Flat all-in monetization—no HF dataset, no third-party agents; pure model inference via OpenRouter; cost is negligible for lead-level jobs; cheaper permissive model not required."
+    },
+    "risk_and_gate_monitoring": {
+      "external-xs": {
+        "use-cases": []
+      },
+      "cost": "Flat all-in monetization—no HF datasets, no third-party agents; pure model inference via OpenRouter; cost is small for event-level jobs; cheaper permissive GLM-4-7-Flash model not required."
+    },
+    "outcome_metrics_sync": {
+      "external-xs": {
+        "use-cases": []
+      },
+      "cost": "Flat all-in monetization—no HF dataset, no third-party agents; pure model inference via OpenRouter; cost is moderate for aggregation-level jobs; cheaper permissive GLM-4-7-Flash model not required."
+    }
+  }
+}

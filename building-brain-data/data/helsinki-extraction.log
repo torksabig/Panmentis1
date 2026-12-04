@@ -1,0 +1,120 @@
+Helsinki 1/38: 10
+Helsinki 2/38: 15
+Helsinki 3/38: 16
+Helsinki 4/38: 17
+Helsinki 5/38: 18
+Helsinki 6/38: 19
+Helsinki 7/38: 20
+Helsinki 8/38: 21
+Helsinki 9/38: 22
+Helsinki 10/38: 23
+Helsinki 11/38: 24
+Helsinki 12/38: 29
+Helsinki 13/38: 31
+Helsinki 14/38: 32
+Helsinki 15/38: 33
+Helsinki 16/38: 34
+Helsinki 17/38: 35
+Helsinki 18/38: 36
+Helsinki 19/38: 38
+Helsinki 20/38: 40
+Helsinki 21/38: 41
+Helsinki 22/38: 42
+Helsinki 23/38: 43
+Helsinki 24/38: 44
+Helsinki 25/38: 45
+Helsinki 26/38: 46
+Helsinki 27/38: 47
+Helsinki 28/38: 48
+Helsinki 29/38: 62
+Helsinki 30/38: 64
+Helsinki 31/38: 65
+Helsinki 32/38: 67
+Helsinki 33/38: 68
+Helsinki 34/38: 69
+Helsinki 35/38: 73
+Helsinki 36/38: 85
+Helsinki 37/38: 99
+Helsinki 38/38: Ne
+FMI windows: 10
+FMI windows: 20
+FMI windows: 30
+FMI windows: 40
+FMI windows: 50
+FMI windows: 60
+FMI windows: 70
+FMI windows: 80
+FMI windows: 90
+FMI windows: 100
+FMI windows: 110
+FMI windows: 120
+FMI windows: 130
+FMI windows: 140
+FMI windows: 150
+{
+  "version": "helsinki-v0.1",
+  "created_at": "2026-10-31T22:50:00.803055+00:00",
+  "period": [
+    "2023-01",
+    "2025-12"
+  ],
+  "catalog": "https://hri.fi/data/api/3/action/package_show?id=helsingin-kaupungin-palvelukiinteistojen-energiankulutustietoja",
+  "attribution": "City of Helsinki / Nuuka open API; Finnish Meteorological Institute",
+  "helsinki_license": {
+    "title": "Creative Commons Attribution 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "weather_license": {
+    "title": "CC BY 4.0",
+    "url": "https://en.ilmatieteenlaitos.fi/open-data-licence"
+  },
+  "properties_listed": 1073,
+  "property_metadata_available": 782,
+  "raw_property_list_rows": 1810,
+  "duplicate_location_rows_collapsed": 737,
+  "metadata_conflict_locations": [
+    "1753 Entinen Lpk Pelimanni ja as. rakennus Purkuun 2025",
+    "4007 Minervaskolan/Daghemmet Apollo/Helsingin Toimitilat Kiinteist\u00f6 Oy",
+    "4030 Laamannintie 17, Stara Haltialan tila (disabled)",
+    "4053 Toukolan konepaja/PO",
+    "4188 Liusketien v\u00e4est\u00f6nsuoja",
+    "4231 Malmin peruskoulu (Pohjola/Kirkonkyl\u00e4ntie 17)",
+    "4253 P\u00e4iv\u00e4koti Nuotti (Ryhm\u00e4 Pukinm\u00e4ki/Palsamipolku  10)",
+    "4309 Kannelm\u00e4en peruskoulu/Runonlaulajantie 40",
+    "6489 Stadin ammattiopisto/Myllypuro/Vuokkiniemenkatu 30, 30246 koulurakennus"
+  ],
+  "linked_building_codes_unique": 808,
+  "properties_with_positive_heat": 557,
+  "properties_with_positive_electricity": 652,
+  "properties_with_full_positive_heat": 430,
+  "properties_with_full_positive_electricity": 89,
+  "energy_grid_rows": 77256,
+  "energy_quality": {
+    "ok": 36730,
+    "missing": 40112,
+    "conflicting_source_records": 47,
+    "zero_review": 331,
+    "unexpected_unit": 36
+  },
+  "source_unique_monthly_records": 37144,
+  "overlap_duplicates_removed": 34981,
+  "conflicting_month_keys": 47,
+  "weather_rows": 26304,
+  "weather_quality": {
+    "ok": 26294,
+    "missing": 10
+  },
+  "weather_complete_months": 31,
+  "missing_values_imputed": false,
+  "errors": [],
+  "limitations": [
+    "Counts refer to API location names, not confirmed unique physical properties. Multiple names can share property codes; entity resolution is required.",
+    "Properties are not individual buildings; never sum these counts with BDG2 as a deduplicated building fleet.",
+    "Monthly meters support baselines and screening, not hourly HVAC control or causal savings validation.",
+    "City weather proxy; no property microclimate or indoor conditions.",
+    "Energy timestamps have no declared timezone; month labels retained without UTC conversion.",
+    "Catalog states EPSG:3857 but response coordinates appear geographic; coordinates not normalized.",
+    "API data may contain gaps and be revised. Zero values require review.",
+    "No holdout split created; split by property and time before ML evaluation."
+  ]
+}

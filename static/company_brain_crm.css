@@ -1,0 +1,13 @@
+.crm-dashboard{margin:32px 0;border:1px solid var(--line);border-radius:8px;padding:20px;background:#ffffff}
+.crm-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.crm-heading h2{font:18px Arial,Helvetica,sans-serif;margin:0}
+#crm-refresh,.crm-filters button{border:1px solid var(--line);background:transparent;border-radius:5px;padding:8px 10px;font-size:12px;color:var(--ink)}
+#crm-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.crm-filters{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.crm-filters button[aria-pressed=true]{background:var(--accent-soft);border-color:#8038ff}
+.crm-list{display:grid;gap:10px;max-height:420px;overflow:auto}
+.crm-card{border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
+.crm-card h3{font-size:14px;margin:0 0 6px;font-weight:600}
+.crm-card p,.crm-empty{font-size:12px;margin:5px 0;line-height:1.6}
+.crm-card .crm-meta{color:var(--muted)}
+.crm-card a{font-size:12px;color:var(--accent);text-decoration:underline}

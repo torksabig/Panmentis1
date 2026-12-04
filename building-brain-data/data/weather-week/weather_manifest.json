@@ -1,0 +1,70 @@
+{
+  "source": "fmi",
+  "assets": [
+    {
+      "url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&place=Helsinki&starttime=2024-01-01T00%3A00%3A00%2B00%3A00&endtime=2024-01-07T23%3A00%3A00%2B00%3A00&timestep=60&parameters=t2m%2Crh%2Cws_10min",
+      "resolved_url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&place=Helsinki&starttime=2024-01-01T00%3A00%3A00%2B00%3A00&endtime=2024-01-07T23%3A00%3A00%2B00%3A00&timestep=60&parameters=t2m%2Crh%2Cws_10min",
+      "file": "raw/fmi/weather.xml",
+      "bytes": 175068,
+      "sha256": "0e2d2bcee15ac01738610412ec65d7fc5d6606ac643c8ca630ddb90a82d31a5c",
+      "complete_asset": true,
+      "retrieved_at": "2026-10-31T22:29:27.424081+00:00"
+    }
+  ],
+  "normalized": "normalized/fmi_weather.csv",
+  "quality": {
+    "rows": 504,
+    "quality_counts": {
+      "ok": 502,
+      "missing": 2
+    },
+    "duplicate_keys": 0,
+    "missing_values_imputed": false,
+    "sha256": "c5fd54c314933bed680f0c33c14f0ee5da7d76ed2126c977a2589b1b87bfb6be"
+  },
+  "request": {
+    "service": "WFS",
+    "version": "2.0.0",
+    "request": "getFeature",
+    "storedquery_id": "fmi::observations::weather::timevaluepair",
+    "place": "Helsinki",
+    "starttime": "2024-01-01T00:00:00+00:00",
+    "endtime": "2024-01-07T23:00:00+00:00",
+    "timestep": 60,
+    "parameters": "t2m,rh,ws_10min"
+  },
+  "warnings": [
+    "Weather is not building telemetry; do not join unrelated buildings by date alone"
+  ],
+  "engine_version": "0.1.0",
+  "source_notes": {
+    "bdg2": {
+      "url": "https://github.com/buds-lab/building-data-genome-project-2",
+      "kind": "measured",
+      "benefit": "Meter forecasting, consumption baselines and anomaly screening",
+      "limitation": "Not client telemetry; not sufficient for HVAC control validation",
+      "license": "Upstream LICENSE: Creative Commons Attribution-ShareAlike 4.0"
+    },
+    "fmi": {
+      "url": "https://en.ilmatieteenlaitos.fi/open-data",
+      "kind": "measured_weather",
+      "benefit": "Weather context for Finnish heating demand",
+      "limitation": "Weather alone cannot establish a building's energy consumption",
+      "license": "Review FMI open-data terms and retain attribution"
+    },
+    "lbnl_fdd": {
+      "url": "https://faultdetection.lbl.gov/data/",
+      "kind": "mixed",
+      "benefit": "Equipment fault-detection examples and labelled evaluation",
+      "limitation": "Simulation/lab/field origin and labels differ by dataset",
+      "license": "Review each dataset's terms and retain its citation before reuse"
+    },
+    "boptest": {
+      "url": "https://ibpsa.github.io/project1-boptest/",
+      "kind": "simulation",
+      "benefit": "Repeatable virtual HVAC-control experiments",
+      "limitation": "Simulation results do not prove real-building savings",
+      "license": "Review simulator and testcase licences"
+    }
+  }
+}

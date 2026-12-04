@@ -1,0 +1,7 @@
+{
+  "file": "raw/lbnl/boiler_topology.ttl",
+  "sha256": "1d1bfeb29ba61a687977c00e0cd9251debf9b5a79c8a98eb63875cb719754226",
+  "source_archive": "raw/lbnl/boiler_brick.zip",
+  "source_member": "LBNL_FDD_Data_Sets_Boiler_Plant_ttl.ttl",
+  "licence_status": "review_required"
+}

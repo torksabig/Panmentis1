@@ -1,0 +1,9 @@
+{
+  "url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/Property/Search?SearchFromRecord=LocationName&SearchString=69",
+  "resolved_url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/Property/Search?SearchFromRecord=LocationName&SearchString=69",
+  "file": "data/helsinki-v0.1/raw/properties_33.json",
+  "bytes": 24930,
+  "sha256": "d6582216f09270b3b05b49cb578005ee45a4067fbccfd34ce80cb5ab7580ee7d",
+  "complete_asset": true,
+  "retrieved_at": "2026-10-31T22:48:17.826567+00:00"
+}

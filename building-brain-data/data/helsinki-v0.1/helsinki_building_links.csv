@@ -1,0 +1,900 @@
+property_id,building_code,building_name,meter_scope
+1000 Hakaniemen kauppahalli,1031710103,"1000 Hakaniemen kauppahalli, 2062 kauppahalli",property_main_meter_not_individual_building
+1001 Hietalahden kauppahalli,103075027V,"1001 Hietalahden kauppahalli, 528 kauppahalli",property_main_meter_not_individual_building
+1002 Vanha kauppahalli,103055951H,"1002 Vanha kauppahalli, 410 kauppahalli",property_main_meter_not_individual_building
+1037 Vuotalo,1023286761,"1037 Vuotalo, 42390 Vuotalo",property_main_meter_not_individual_building
+1508 Monitoimitalo Puustelli,100924340V,"1508 Monitoimitalo Puustelli, 12204 monitoimitalo",property_main_meter_not_individual_building
+1511 Pauligin huvila (disabled),103238448H,"1511 Pauligin huvila,  3059 Pauligin huvila rak 001",property_main_meter_not_individual_building
+1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,101983630H,"1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,  27816 kouluviipale",property_main_meter_not_individual_building
+1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,101983631J,"1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,  27817 koulurakennus",property_main_meter_not_individual_building
+1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,101983632K,"1515 Myllypuron peruskoulu/Lpk Neulanen/Neulapadont. 6,  27818 lastenpäiväkoti",property_main_meter_not_individual_building
+1521 Harjun NT (disabled),103254209X,"1521 Harjun NT, 4662 Nuta",property_main_meter_not_individual_building
+1526 Annantalo,103055959S,"1526 Annantalo, 541 Annantalo",property_main_meter_not_individual_building
+1527 Koskelan NT,103349794A,"1527 Koskelan NT, 6133 Nuta",property_main_meter_not_individual_building
+1528 Apollon yhteiskoulu,100924338T,"1528 Apollon yhteiskoulu,  12202 koulu",property_main_meter_not_individual_building
+"1540 Virastotalo, Dagmarinkatu 6 (disabled)",1031902270,"1540 Virastotalo, Dagmarinkatu 6,  2758 virastotalo",property_main_meter_not_individual_building
+1544 Lpk Linnunlaulu ja Lpk Arla,1031710169,"1544 Lpk Linnunlaulu ja Lpk Arla, 2072 lastenpäiväkoti Rak 005",property_main_meter_not_individual_building
+1544 Lpk Linnunlaulu ja Lpk Arla,103171017A,"1544 Lpk Linnunlaulu ja Lpk Arla, 2073 lastenpäiväkoti Rak 006",property_main_meter_not_individual_building
+1544 Lpk Linnunlaulu ja Lpk Arla,103171018B,"1544 Lpk Linnunlaulu ja Lpk Arla, 2074 lastenpäiväkoti Tr 009",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,,"1550 Fallkullan kartano/Kotieläintila, 999952 999/puuliiteri 3",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,,"1550 Fallkullan kartano/Kotieläintila, 999954 998/talousrakennus",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100232873F,"1550 Fallkullan kartano/Kotieläintila, 39044 007/puimala",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100232874H,"1550 Fallkullan kartano/Kotieläintila, 39045 008/kotieläintarha",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100232875J,"1550 Fallkullan kartano/Kotieläintila,  39046 010/ kalustos./kellari",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100232876K,"1550 Fallkullan kartano/Kotieläintila, 39047 012/ponitalli",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100232879N,"1550 Fallkullan kartano/Kotieläintila, 39050 017/Ponitalli",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100242672K,"1550 Fallkullan kartano/Kotieläintila, 39210 004/talousrakennus",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100242673L,"1550 Fallkullan kartano/Kotieläintila, 39221 025/fallkullan päärak.",property_main_meter_not_individual_building
+1550 Fallkullan kartano/Kotieläintila,100242674M,"1550 Fallkullan kartano/Kotieläintila, 39223 029/puutarh. as.rak.",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,,"1556 Harakan luontokeskus, 999946 lastentalo",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,,"1556 Harakan luontokeskus, 999947 Kasematti 3",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,,"1556 Harakan luontokeskus, 999948 Kasematti 4",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,,"1556 Harakan luontokeskus, 999949 Kasematti 2",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,,"1556 Harakan luontokeskus, 999950 rantavaja",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,,"1556 Harakan luontokeskus, 999951 Kasematti 1",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,102317375F,"1556 Harakan luontokeskus, 40700 Luontokeskus",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,102317376H,"1556 Harakan luontokeskus, 40701 Talonmies",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,102317377J,"1556 Harakan luontokeskus, 40702 Taidetalo",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,102317378K,"1556 Harakan luontokeskus, 40703 Lennätinrakennus",property_main_meter_not_individual_building
+1556 Harakan luontokeskus,102317379L,"1556 Harakan luontokeskus, 40704 kiinteistön huolto rak.",property_main_meter_not_individual_building
+1580 Kruununmakasiini,100889837V,"1580 Kruununmakasiini, 35731 kruunumakasiini",property_main_meter_not_individual_building
+"1591 Etelä-Haagan kirjasto, NT",1034342346,"1591 Etelä-Haagan kirjasto, NT, 7924 kirjasto",property_main_meter_not_individual_building
+1597 Lpk Lauttasaaren Ankkalampi (disabloitu),100268023B,"1597 Lpk Lauttasaaren Ankkalampi, 36950 lastenpäiväkoti",property_main_meter_not_individual_building
+1597 Lpk Lauttasaaren Ankkalampi (disabloitu),100268027F,"1597 Lpk Lauttasaaren Ankkalampi,  36954 varastorakennus",property_main_meter_not_individual_building
+1598 Jakomäen kirjasto,1031402594,"1598 Jakomäen kirjasto, 25054 kirjasto",property_main_meter_not_individual_building
+"1603 Korttelitalo Merirasti (Päiväkoti Merirasti, Merilahden peruskoulu, nuorisotalo)",100095489R,"1603 Korttelitalo Merirasti, 34186 varastorakennus 003",property_main_meter_not_individual_building
+"1603 Korttelitalo Merirasti (Päiväkoti Merirasti, Merilahden peruskoulu, nuorisotalo)",100095490S,"1603 Korttelitalo Merirasti, 34187 varastorakennus 004",property_main_meter_not_individual_building
+1608 Koskelan ala-aste /Lpk Herttua,103349782X,"1608 Koskelan ala-aste /Lpk Herttua, 6121 koulurakennus",property_main_meter_not_individual_building
+1608 Koskelan ala-aste /Lpk Herttua,103349783Y,"1608 Koskelan ala-aste /Lpk Herttua, 6122 lastenpäiväkoti",property_main_meter_not_individual_building
+1610 Laakavuoren korttelitalo/a-a/Lpk,102129341V,"1610 Laakavuoren korttelitalo/a-a/Lpk, 31829 koulurakennus",property_main_meter_not_individual_building
+1610 Laakavuoren korttelitalo/a-a/Lpk,102129342W,"1610 Laakavuoren korttelitalo/a-a/Lpk, 31830 lastenpäiväkoti",property_main_meter_not_individual_building
+1621 Ravintola Kappeli ja lava (disabloitu),103055949E,"1621 Ravintola Kappeli ja lava,  411 ravintola",property_main_meter_not_individual_building
+1621 Ravintola Kappeli ja lava (disabloitu),103055950F,"1621 Ravintola Kappeli ja lava, 412 lava",property_main_meter_not_individual_building
+"1627 Kurkimäen korttelitalo, Lpk ja Lp",101710999Y,"1627 Kurkimäen korttelitalo, Lpk ja Lp, 30390 korttelitalo",property_main_meter_not_individual_building
+"1630 K 4, Elefanttikortteli",,"1630 K 4, Elefanttikortteli, 999606 Sederholmin talo",property_main_meter_not_individual_building
+"1630 K 4, Elefanttikortteli",,"1630 K 4, Elefanttikortteli, 999607 Remanderin talo",property_main_meter_not_individual_building
+"1630 K 4, Elefanttikortteli",,"1630 K 4, Elefanttikortteli, 999608 Falkman",property_main_meter_not_individual_building
+"1630 K 4, Elefanttikortteli",,"1630 K 4, Elefanttikortteli, 999609 Brummer/Pormestarin virka-asunto",property_main_meter_not_individual_building
+"1630 K 4, Elefanttikortteli",103017636J,"1630 K 4, Elefanttikortteli, 21 Govinius",property_main_meter_not_individual_building
+"1630 K 4, Elefanttikortteli",103017637K,"1630 K 4, Elefanttikortteli, 22 K 3/ Valkoinen sali",property_main_meter_not_individual_building
+1637 Leikkipuisto Kesanto,,"1637 Lp Kesanto, 21467 leikkipuisto",property_main_meter_not_individual_building
+1637 Leikkipuisto Kesanto,100242641K,"1637 Lp Kesanto,  21466 asuinrakennus",property_main_meter_not_individual_building
+1644 Duunarimuseo,103180635K,"1644 Työväen asuntomuseo, 2598 museo",property_main_meter_not_individual_building
+"1648 Kanneltalo, monitoimitalo",100914546X,"1648 Kanneltalo, monitoimitalo, 12065 monitoimitalo",property_main_meter_not_individual_building
+"1648 Kanneltalo, monitoimitalo",100914547Y,"1648 Kanneltalo, monitoimitalo, 51208 pysäköintitalo",property_main_meter_not_individual_building
+1650 Hoplaxskolan,1016816485,"1650 Hoplaxskolan/Dh Sockenstugan, 30028 koulurakennus A",property_main_meter_not_individual_building
+1650 Hoplaxskolan,1016816496,"1650 Hoplaxskolan/Dh Sockenstugan, 30029 päivkotirakennus",property_main_meter_not_individual_building
+1650 Hoplaxskolan,1016816507,"1650 Hoplaxskolan/Dh Sockenstugan, 30030 koulurakennus B",property_main_meter_not_individual_building
+"1652 Laajasalon kirj.NT ja Lpk Koulutanhua,Rppk Nuppula (disabled)",1021476682,"1652 Laajasalon kirj.NT ja Lpk Koulutanhua,Rppk Nuppula,  32124 kirjasto",property_main_meter_not_individual_building
+"1655 Lpk Virkkula, Ruiskumestarin talo",,"1655 Lpk Virkkula, Ruiskumestarin talo, 999934 Puucee",property_main_meter_not_individual_building
+"1655 Lpk Virkkula, Ruiskumestarin talo",103027148C,"1655 Lpk Virkkula, Ruiskumestarin talo, 180 lastenpäiväkoti",property_main_meter_not_individual_building
+"1655 Lpk Virkkula, Ruiskumestarin talo",103027149D,"1655 Lpk Virkkula, Ruiskumestarin talo, 181 ruiskumestarin talo 002",property_main_meter_not_individual_building
+"1655 Lpk Virkkula, Ruiskumestarin talo",103027150E,"1655 Lpk Virkkula, Ruiskumestarin talo, 182 ruiskumestarin talo 003",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",1032541833,"1668 Kyläsaarenkatu 8, Stara toimipiste, 4639 Rak 3, (D) kuivaamo",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",1032541844,"1668 Kyläsaarenkatu 8, Stara toimipiste, 4640 Rak 5, Kierrätyskeskus J",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",1032541855,"1668 Kyläsaarenkatu 8, Stara toimipiste, 4641 tstokoppi",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",1032541877,"1668 Kyläsaarenkatu 8, Stara toimipiste, 4643 Rak 8, Valvomo G",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254197J,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46008 Rak 474, kulkuneuv.suoja",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254198K,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46009 Rak 475, muu varasto",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254199L,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46010 Rak 476, kulkuneuv.suoja",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254200M,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46011 Rak 477, muu varasto",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254201N,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46012 Rak 478, kulkuneuv.suoja",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254202P,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46013 Rak 479, muu varasto",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254203R,"1668 Kyläsaarenkatu 8, Stara toimipiste, 46014 Rak 480, muu varasto",property_main_meter_not_individual_building
+"1668 Kyläsaarenkatu 8, Stara toimipiste",103254204S,"1668 Kyläsaarenkatu 8, Stara toimipiste, 56286 Rak 481 sosiaalitilaparakki",property_main_meter_not_individual_building
+1686 Ruoholahden nuorisotalo Koralli,1033039051,"1686 Ruoholahden nuorisotalo Koralli, 4441 Nuta",property_main_meter_not_individual_building
+1689 Asunnottomien palvelukeskus (disabled),1031997539,"1689 Asunnottomien palvelukeskus, 2816 palvelukeskus",property_main_meter_not_individual_building
+1690 Oulunkylän seurahuone,103356881X,"1690 Oulunkylän seurahuone, 6313 seurahuone",property_main_meter_not_individual_building
+1708 Pihlajamäen nuorisotalo,1014569616,"1708 Pihlajamäen nuorisotalo, 16970 Nuta",property_main_meter_not_individual_building
+1713 Lasipalatsi Keskinäinen Koy (disabled),1030750055,"1713 Lasipalatsi Keskinäinen Koy,  944 Fastighets Ab Glaspalatset i Helsingfors",property_main_meter_not_individual_building
+"1714 Linja-autoasema, Narikka (disabled)",1030750066,"1714 Linja-autoasema, Narikka,  945 Linja-autoasema",property_main_meter_not_individual_building
+1715 Ratikkamuseo,103219348C,"1715 Raitiovaunumuseo, 3244 museo",property_main_meter_not_individual_building
+1720 Rikhardinkadun kirjasto,1030462397,"1720 Rikhardinkadun kirjasto, 442 kirjasto",property_main_meter_not_individual_building
+1721 Lpk Aleksi ja Dh Alexia,,"1721 Lpk Aleksi ja Dh Alexia, 31 lastenpäiväkoti",property_main_meter_not_individual_building
+1721 Lpk Aleksi ja Dh Alexia,103017642R,"1721 Lpk Aleksi ja Dh Alexia, 29 lastenpäiväkoti",property_main_meter_not_individual_building
+1729 Lpk Luotsi/Seilorit,103132642D,"1729 Lpk Luotsi/Seilorit, 1643 lastenpäiväkoti",property_main_meter_not_individual_building
+"1730 Betania-talo, Lpk Meripirtti",103093933R,"1730 Betania-talo, Lpk Meripirtti, 1151 Betania-talo",property_main_meter_not_individual_building
+1740 Nurkkatien monitoimitalo (Puistolanraitin koulu/Päiväkoti Nurkka/LP Nurkka),103063293B,"1740 Nurkkatien monitoimitalo, 24069 koulurakennus",property_main_meter_not_individual_building
+1741 Grundskolan Norsen Kronohagen-enheten/Lpk Virkkula,1030271459,"1741 Grundskolan Norsen Kronohagen-enheten/Lpk Virkkula, 177 koulurakennus",property_main_meter_not_individual_building
+1741 Grundskolan Norsen Kronohagen-enheten/Lpk Virkkula,103027146A,"1741 Grundskolan Norsen Kronohagen-enheten/Lpk Virkkula, 178 lastenpäiväkoti",property_main_meter_not_individual_building
+"1746 Lauttasaaren kirjasto, nuorisotalo ja Kielikylpy lpk Sälen",1007531697,"1746 Lauttasaaren NT, kirjasto, lpk, 10139 Kirjasto",property_main_meter_not_individual_building
+1752 Malmitalo,1014761185,"1752 Malmitalo, 17217 monitoimitalo",property_main_meter_not_individual_building
+1753 Entinen Lpk Pelimanni ja as. rakennus Purkuun 2025,100914530D,12052 päiväkotirakennus,property_main_meter_not_individual_building
+1753 Entinen Lpk Pelimanni ja as. rakennus Purkuun 2025,100914531E,"1753 Lpk Pelimanni/Pelimannintie 16,  12053 koulurakennus",property_main_meter_not_individual_building
+1753 Entinen Lpk Pelimanni ja as. rakennus Purkuun 2025,100914532F,12054 asuintalo,property_main_meter_not_individual_building
+1755 Lpk Pihlaja,1032477652,"1755 Lpk Pihlaja, 3624 lastenpäiväkoti",property_main_meter_not_individual_building
+"1761 K30, Leijonakortteli",,"1761 K30, Leijonakortteli, 999920 2 Bockin talo",property_main_meter_not_individual_building
+"1761 K30, Leijonakortteli",103027184J,"1761 K30, Leijonakortteli, 216 1 Kaupungintalo",property_main_meter_not_individual_building
+"1761 K30, Leijonakortteli",103027185K,"1761 K30, Leijonakortteli, 217 3 Hellenius, Burtz talot",property_main_meter_not_individual_building
+"1764 K31, Sarvikuono kortteli",,"1764 K31, Sarvikuono kortteli,  999917 Brofeldt/Rahatoimisto",property_main_meter_not_individual_building
+"1764 K31, Sarvikuono kortteli",,"1764 K31, Sarvikuono kortteli, 999918 Sonck / lyhtysali",property_main_meter_not_individual_building
+"1764 K31, Sarvikuono kortteli",,"1764 K31, Sarvikuono kortteli, 999919 Sunnin talo",property_main_meter_not_individual_building
+"1764 K31, Sarvikuono kortteli",103027186L,"1764 K31, Sarvikuono kortteli, 218 Fennia",property_main_meter_not_individual_building
+"1764 K31, Sarvikuono kortteli",103027187M,"1764 K31, Sarvikuono kortteli, 219 Kiseleff",property_main_meter_not_individual_building
+"1764 K31, Sarvikuono kortteli",103027189P,"1764 K31, Sarvikuono kortteli, 221 Apteekintalo",property_main_meter_not_individual_building
+1771 Pohjoiskaari  50 (disabloitu),1007241216,"1771 Pohjoiskaari  50,  9730 ar 003",property_main_meter_not_individual_building
+1771 Pohjoiskaari  50 (disabloitu),1007241227,"1771 Pohjoiskaari  50,  9731 tr 008",property_main_meter_not_individual_building
+"1793 Vallilan kirjasto, Lpk Runo",1032542829,"1793 Vallilan kirjasto, Lpk Runo, 4675 kirjasto",property_main_meter_not_individual_building
+"1793 Vallilan kirjasto, Lpk Runo",103254283A,"1793 Vallilan kirjasto, Lpk Runo, 4676 lastenpäiväkoti",property_main_meter_not_individual_building
+1801 Lpk Munkkivuori /NT,100704235P,"1801 Lpk Munkkivuori /NT, 9406 lastenpäiväkoti",property_main_meter_not_individual_building
+1804 Riihenkulma 2/Vanha Helsingintie 2,,"1804 Riihenkulma 2/Vanha Helsingintie 2, 37313 Ala-Malmin aa lisätila",property_main_meter_not_individual_building
+1804 Riihenkulma 2/Vanha Helsingintie 2,,"1804 Riihenkulma 2/Vanha Helsingintie 2, 37314 tr 002",property_main_meter_not_individual_building
+"1805 Konalan ala-asteen koulu, NT",,"1805 Konalan ala-asteen koulu, NT,  61065 tilaelementti",property_main_meter_not_individual_building
+"1805 Konalan ala-asteen koulu, NT",100782067D,"1805 Konalan ala-asteen koulu, NT, 10544 koulurakennus",property_main_meter_not_individual_building
+1812 Kulttuurikeskus Stoa,101955457P,"1812 Kulttuurikeskus Stoa, 27503 monitoimitalo",property_main_meter_not_individual_building
+1832 Lpk Tammi/Metsolan ala-asteen koulu,1026043004,"1832 Lpk Tammi/Metsolan ala-asteen koulu, 12950 lastenpäiväkoti",property_main_meter_not_individual_building
+1833 Lpk Kotilo (disabled),103149728K,"1833 Lpk Kotilo,  25192 lastenpäiväkoti",property_main_meter_not_individual_building
+1833 Lpk Kotilo (disabled),103149729L,"1833 Lpk Kotilo,  25193 lastenpäiväkoti",property_main_meter_not_individual_building
+1838 Lp Piika,,"1838 Lp Piika, 999910 leikkipuisto",property_main_meter_not_individual_building
+1838 Lp Piika,1009633110,"1838 Lp Piika, 10838 leikkipuisto",property_main_meter_not_individual_building
+1838 Lp Piika,1009633121,"1838 Lp Piika, 10839 leikkipuisto",property_main_meter_not_individual_building
+1838 Lp Piika,1009633132,"1838 Lp Piika, 10840 leikkipuisto",property_main_meter_not_individual_building
+1841 Lpk Suursuo (disabled),103434155M,"1841 Lpk Suursuo,  7851 lastenpäiväkoti",property_main_meter_not_individual_building
+1841 Lpk Suursuo (disabled),103434156N,"1841 Lpk Suursuo,  7852 kirjasto",property_main_meter_not_individual_building
+1862 Kallion virastotalo,103170991F,"1862 Kallion virastotalo, 2407 virastotalo",property_main_meter_not_individual_building
+1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano,,"1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano, 999894 autotalli",property_main_meter_not_individual_building
+1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano,101868500M,"1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano, 26382 kartanorakennus",property_main_meter_not_individual_building
+1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano,101868501N,"1885 Itä-Helsingin musiikkiopisto ja Strömsin kartano, 26383 opistorakennus",property_main_meter_not_individual_building
+1892 Toimintakeskus Cäpsä,1033343194,"1892 Toimintakeskus Cäpsä, 5832 Cäpsä",property_main_meter_not_individual_building
+1918 Eläintarhanhuvila 14 (disabled),103171019C,"1918 Eläintarhanhuvila 14, 2075 Eläintarhanhuvila 14",property_main_meter_not_individual_building
+"1939 Vironniemen toimitalo, hammashoitola, kotihoito",103027040W,"1939 Vironniemen toimitalo, hammashoitola, kotihoito, 74 Vironniemen toimitalo",property_main_meter_not_individual_building
+"1940 Käpylän kirjasto, Lpk Alku",103334278T,"1940 Käpylän kirjasto, Lpk Alku, 35738 kirjasto ja lpk",property_main_meter_not_individual_building
+"1952 Munkkiniemen kirjasto, NT ja Rppk Svanen",103455629B,"1952 Munkkiniemen kirjasto, NT ja Rppk Svanen, 8965 Kirjasto",property_main_meter_not_individual_building
+1959 Lpk Luotsi,103122875B,"1959 Lpk Luotsi, 1647 lastenpäiväkoti",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,,"1967 Tuomarinkylän kartano/Ylläpito, 999867 996 puuliiteri",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,,"1967 Tuomarinkylän kartano/Ylläpito, 999868 995 muonamiehen mökki",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307608D,"1967 Tuomarinkylän kartano/Ylläpito, 40623 014 keltainen rakennus",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307609E,"1967 Tuomarinkylän kartano/Ylläpito, 40624 015 pajarakennus",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307611H,"1967 Tuomarinkylän kartano/Ylläpito, 40626 017 isokellari",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307614L,"1967 Tuomarinkylän kartano/Ylläpito, 40629 020 ratasvaja",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307616N,"1967 Tuomarinkylän kartano/Ylläpito, 40631 022 asuinrakennus",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307617P,"1967 Tuomarinkylän kartano/Ylläpito, 40632 023 pehtoorin talo",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307618R,"1967 Tuomarinkylän kartano/Ylläpito, 40633 024 päärakennus",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307619S,"1967 Tuomarinkylän kartano/Ylläpito, 40634 025 ravintola, kahvila",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307620T,"1967 Tuomarinkylän kartano/Ylläpito, 40635 026 lasten museo",property_main_meter_not_individual_building
+1967 Tuomarinkylän kartano/Ylläpito,102307622V,"1967 Tuomarinkylän kartano/Ylläpito, 40637 033 lanttukellari",property_main_meter_not_individual_building
+1982 Lasten liikennekaupunki,102317373D,"1982 Lasten liikennekaupunki, 48874 liikennepuisto",property_main_meter_not_individual_building
+1984 Niskala (disabled),,"1984 Niskala,  999866 työtila",property_main_meter_not_individual_building
+1991 Vuorilahden kurssikeskus (disabled),1022979263,"1991 Vuorilahden kurssikeskus, 40324 tm asunto",property_main_meter_not_individual_building
+1991 Vuorilahden kurssikeskus (disabled),1022979274,"1991 Vuorilahden kurssikeskus, 40325 Päärakennus",property_main_meter_not_individual_building
+1991 Vuorilahden kurssikeskus (disabled),1022979285,"1991 Vuorilahden kurssikeskus, 40326 ruokala ja sauna",property_main_meter_not_individual_building
+"2016 Nordsjö-Rastis lågstadie, Dh Rastis",101777017K,"2016 Nordsjö-Rastis lågstadie, Dh Rastis, 34034 varastorakennus",property_main_meter_not_individual_building
+"2016 Nordsjö-Rastis lågstadie, Dh Rastis",101777018L,"2016 Nordsjö-Rastis lågstadie, Dh Rastis, 34035 koulurakennus",property_main_meter_not_individual_building
+2042 Voimalamuseo,100173267P,"2042 Voimalamuseo, 35466 höyryvoimala",property_main_meter_not_individual_building
+2042 Voimalamuseo,100173268R,"2042 Voimalamuseo, 35468 vesivoimala",property_main_meter_not_individual_building
+2042 Voimalamuseo,100173269S,"2042 Voimalamuseo, 35469 mylly",property_main_meter_not_individual_building
+2059 Liikuntamylly,101992770B,"2059 Liikuntamylly, 27899 liikuntamylly",property_main_meter_not_individual_building
+2100 Kallahden nuorisotalo,102310159P,"2100 Kallahden nuorisotalo, 42439 Nuta",property_main_meter_not_individual_building
+2105 Asukas- ja nuorisotalo Ankkuri (disabled),103207044F,"2105 Asukas- ja nuorisotalo Ankkuri, 25844 talo",property_main_meter_not_individual_building
+2120 Mäntymäenkentän olympiarakennus (disabled),103238446E,"2120 Mäntymäenkentän olympiarakennus, 3057 rak 031",property_main_meter_not_individual_building
+2123 Lpk Pakilan lastenpaikka,1033900862,"2123 Lpk Pakilan lastenpaikka, 6985 lasten päiväkoti",property_main_meter_not_individual_building
+2123 Lpk Pakilan lastenpaikka,1033900873,"2123 Lpk Pakilan lastenpaikka, 6986 lastenpäiväkoti tr",property_main_meter_not_individual_building
+2128 Kallion kirjasto,103170908T,"2128 Kallion kirjasto, 2324 kirjasto",property_main_meter_not_individual_building
+2145 Lpk Kissankello,103136898P,"2145 Lpk Kissankello, 48767 lastenpäiväkoti",property_main_meter_not_individual_building
+2167 Päiväkoti Vikkeri,103117024L,"2167 Lpk Vikkeri, 50838 lastenpäiväkoti",property_main_meter_not_individual_building
+"2169 Roihuvuoren aa, Marjaniemen koulu",101955417D,"2169 Roihuvuoren aa, Marjaniemen koulu,  49297 kouluviipale 009",property_main_meter_not_individual_building
+"2169 Roihuvuoren aa, Marjaniemen koulu",101955418E,"2169 Roihuvuoren aa, Marjaniemen koulu,  49298 kouluviipale 010",property_main_meter_not_individual_building
+2177 Lpk Toivo,103136985H,"2177 Lpk Toivo, 51231 lastenpäiväkoti",property_main_meter_not_individual_building
+2179 Lpk Aalto,103356864C,"2179 Lpk Aalto, 51150 lastenpäiväkoti",property_main_meter_not_individual_building
+2182 Lpk Inkivääri,1001253887,"2182 Lpk Inkivääri, 50922 lastenpäiväkoti",property_main_meter_not_individual_building
+2183 Latokartanon peruskoulu,103127000D,"2183 Latokartanon peruskoulu, 51243 koulurakennus",property_main_meter_not_individual_building
+"2186 Lpk Ilomäki, Lp Kiiltotähti",1021567855,"2186 Lpk Ilomäki, Lp Kiiltotähti, 51284 lasten päiväkoti ja leikkipuisto",property_main_meter_not_individual_building
+2187 Viikin nuorisotalo,103515407N,"2187 Viikin nuorisotalo, 62610 Nuta",property_main_meter_not_individual_building
+2194 Lp Isonneva,102373481B,"2194 Lp Isonneva, 60084 leikkipuisto",property_main_meter_not_individual_building
+2195 Lpk Laajasuo,103389102A,"2195 Lpk Laajasuo, 60041 lastenpäiväkoti",property_main_meter_not_individual_building
+2203 Stadin am op/Teollisuuskatu 23,1032731874,"2203 Stadin am.op/Teollisuuskatu 23, 4938 koulurakennus",property_main_meter_not_individual_building
+"2212 Tullisaari, Stara toimipiste",102297890X,"2212 Tullisaari, Stara toimipiste, 40280 varasto, tukikohta",property_main_meter_not_individual_building
+2227 Kivitorpan kentän väistötilat,1035750698,"2227 Kivitorpan kentän väistötilat, 64796 Viipale-029",property_main_meter_not_individual_building
+2241 Nuorten liikennekoulutusalue,100242675N,"2241 Nuorten liikennekoulutusalue, 46646 ajoneuvosuoja",property_main_meter_not_individual_building
+2247 Tukkutori,103244735A,"2247 Tukkutori, 4481 R 1, Teurastamo-Lihatukkuhallirakennus",property_main_meter_not_individual_building
+2247 Tukkutori,103244736B,"2247 Tukkutori, 4482 R 2 Pakastamo vanha osa",property_main_meter_not_individual_building
+2247 Tukkutori,103244737C,"2247 Tukkutori, 4483 R11 Varastorakennus",property_main_meter_not_individual_building
+2247 Tukkutori,103244739E,"2247 Tukkutori, 4485 R 4 Kylmätuotanto-keskus",property_main_meter_not_individual_building
+2247 Tukkutori,103244741H,"2247 Tukkutori, 4487 R 5 Päärakennus",property_main_meter_not_individual_building
+2247 Tukkutori,103244742J,"2247 Tukkutori, 4488 R 8 Tsto, maidontarkastuskeskus",property_main_meter_not_individual_building
+2247 Tukkutori,103244744L,"2247 Tukkutori, 4490 R 3 HDCO-Tislaamo",property_main_meter_not_individual_building
+2247 Tukkutori,103244745M,"2247 Tukkutori, 4491 R16 Entinen Toritoimisto",property_main_meter_not_individual_building
+2247 Tukkutori,103244746N,"2247 Tukkutori, 4492 R 6 Portinvartijan rakennus",property_main_meter_not_individual_building
+2247 Tukkutori,103244747P,"2247 Tukkutori, 4493 R26 Varasto",property_main_meter_not_individual_building
+2247 Tukkutori,103244748R,"2247 Tukkutori, 4495 R 2 Pakastamo uusi osa",property_main_meter_not_individual_building
+2247 Tukkutori,103244751U,"2247 Tukkutori, 4499 R19 Panimon kellari, juhlatila/varasto",property_main_meter_not_individual_building
+2247 Tukkutori,103244752V,"2247 Tukkutori, 4500 R21 Jääkellari",property_main_meter_not_individual_building
+2252 K 6 makasiini (disabled),103132644F,"2252 K 6 makasiini,  1635 K 6",property_main_meter_not_individual_building
+2256 Vuosaari eteläinen väestönsuoja,102328592A,"2256 Vuosaari eteläinen väestönsuoja, 33996 väestönsuoja",property_main_meter_not_individual_building
+2257 Vuosaaren pohjoinen väestönsuoja,100125396F,"2257 Vuosaaren pohjoinen väestönsuoja, 50443 väestönsuoja",property_main_meter_not_individual_building
+2259 Tuomarinkylän ns. piirikeskus,103060206S,"2259 Tuomarinkylän ns. piirikeskus, 15807 Rak A",property_main_meter_not_individual_building
+2259 Tuomarinkylän ns. piirikeskus,103060207T,"2259 Tuomarinkylän ns. piirikeskus, 15808 Rak B",property_main_meter_not_individual_building
+2259 Tuomarinkylän ns. piirikeskus,103060208U,"2259 Tuomarinkylän ns. piirikeskus, 15809 Rak C",property_main_meter_not_individual_building
+2291 Staran ja Kuvan Vuosaaren tukikohta,103588278B,"2291 Staran ja Liv:n Vuosaaren tukikohta, 65017 Halli B ja C",property_main_meter_not_individual_building
+2291 Staran ja Kuvan Vuosaaren tukikohta,103588291S,"2291 Staran ja Liv:n Vuosaaren tukikohta, 65018 Halli A",property_main_meter_not_individual_building
+2291 Staran ja Kuvan Vuosaaren tukikohta,1035884231,"2291 Staran ja Liv:n Vuosaaren tukikohta, 65020 Toimistorakennus",property_main_meter_not_individual_building
+2296 Lasihalli Hakaniemen torilla,103635532N,"2296 Lasihalli Hakaniemen torilla,  65787 Lasihalli",property_main_meter_not_individual_building
+2330 Päiväkoti Louhikko,101456966B,"2330 Lpk Louhikko, 68344 lastenpäiväkoti",property_main_meter_not_individual_building
+2349 Hyvösen lastenkoti (Myrskylänkuja 1),103993390F,"2349 Hyvösen lastenkoti (Myrskylänkuja1), Rak A",property_main_meter_not_individual_building
+2349 Hyvösen lastenkoti (Myrskylänkuja 1),103993401U,"2349 Hyvösen lastenkoti (Myrskylänkuja1), Rak B",property_main_meter_not_individual_building
+2354 Daghemmet Elka ja Päiväkoti Riihitonttu,103455641R,2354 Daghemmet Elka ja Päiväkoti Riihitonttu,property_main_meter_not_individual_building
+"3193 Sturenkatu 8, asuin- ja toimitilarakennus (disabled)",1031806236,"3193 Sturenkatu 8, asuin- ja toimitilarakennus, 2586 asuinkerrostalo",property_main_meter_not_individual_building
+3457 Töölön kisahalli,,"4198 Töölön kisahalli/PO, 3457 liikuntarakennus",property_main_meter_not_individual_building
+3504 Helsingin Tennispalatsi Koy,103075016H,"3504 Helsingin Tennispalatsi Koy, 949 Tennispalatsi",property_main_meter_not_individual_building
+"3507 Hanuripolku 3, Päiväkoti Les Galopins",100905172J,"3507 Hanuripolku 3, Päiväkoti Les Galopins, 11985 lastenpäiväkoti",property_main_meter_not_individual_building
+"3574 Siltasaarenkatu 13, Porthaninkatu 2, toimitilarak. (disabloitu)",103151996R,"3574 Siltasaarenkatu 13, Porthaninkatu 2, toimitilarak.,  2160 Toimistorakennus",property_main_meter_not_individual_building
+"4000 Dh Albert, Entinen Marian sairaala-alue",103074980B,"4000 Dh Albert, Entinen Marian sairaala-alue,  919 Rak 11, Päiväkoti",property_main_meter_not_individual_building
+"4000 Dh Albert, Entinen Marian sairaala-alue",103074983E,"4000 Dh Albert, Entinen Marian sairaala-alue, 922 Rak 7, Päiväkoti",property_main_meter_not_individual_building
+"4000 Dh Albert, Entinen Marian sairaala-alue",103074985H,"4000 Dh Albert, Entinen Marian sairaala-alue, 924 Rak13",property_main_meter_not_individual_building
+4003 Keskuspelastusasema,,"4003 Keskuspelastusasema, 2291 Keskuspelastusasema",property_main_meter_not_individual_building
+4004 Hertsikan ala-aste/Ahmatie 1,103236246F,"4004 Hertsikan ala-aste/Ahmatie 1, 26169 koulurakennus",property_main_meter_not_individual_building
+4006 Lpk Longinoja (disabled),101476123A,"4006 Lpk Longinoja,  17222 lastenpäiväkoti",property_main_meter_not_individual_building
+4006 Lpk Longinoja (disabled),101476124B,"4006 Lpk Longinoja,  17223 lastenpäiväkoti",property_main_meter_not_individual_building
+4007 Minervaskolan/Daghemmet Apollo/Helsingin Toimitilat Kiinteistö Oy,103199878A,"4007 Apollonkatu 12, koulurakennus, 2941 koulurakennus",property_main_meter_not_individual_building
+4008 Lpk Apila (disabled),1009243495,"4008 Lpk Apila,  12210 lastenpäiväkoti",property_main_meter_not_individual_building
+4008 Lpk Apila (disabled),1009243506,"4008 Lpk Apila, 12211 lastenpäiväkoti",property_main_meter_not_individual_building
+4008 Lpk Apila (disabled),1009243517,"4008 Lpk Apila,  12212 lastenpäiväkoti",property_main_meter_not_individual_building
+4009 Etu-Töölön lukio,1031997827,"4009 Etu-Töölön lukio, 2846 koulurakennus",property_main_meter_not_individual_building
+4011 Lpk Asteri,101437575U,"4011 Lpk Asteri, 16610 lastenpäiväkoti",property_main_meter_not_individual_building
+4012 Lpk Herukka,101955427R,"4012 Lpk Herukka, 27476 lastenpäiväkoti",property_main_meter_not_individual_building
+"4014 Atomitie 4-6, Stara toimipiste",,"4014 Atomitie 4-6, Stara toimipiste, 29574 1 huoltorakennus",property_main_meter_not_individual_building
+"4014 Atomitie 4-6, Stara toimipiste",,"4014 Atomitie 4-6, Stara toimipiste, 29575 2 paikoitushalli  2",property_main_meter_not_individual_building
+"4014 Atomitie 4-6, Stara toimipiste",,"4014 Atomitie 4-6, Stara toimipiste, 29576 3 paikoitushalli  1",property_main_meter_not_individual_building
+"4014 Atomitie 4-6, Stara toimipiste",,"4014 Atomitie 4-6, Stara toimipiste, 29577 4 varastohalli",property_main_meter_not_individual_building
+"4014 Atomitie 4-6, Stara toimipiste",,"4014 Atomitie 4-6, Stara toimipiste, 29578 9 varastorakennus",property_main_meter_not_individual_building
+4016 Ruotsinkielinen työväenopisto,103199755B,"4016 Ruotsinkielinen työväenopisto, 2820 koulurakennus",property_main_meter_not_individual_building
+4017 Päiväkoti Eira,103094083K,"4017 Lpk Eira, 1285 lastenpäiväkoti",property_main_meter_not_individual_building
+4018 Eläintarhantien väestönsuoja,,"4018 Eläintarhantien väestönsuoja, 2077 väestönsuoja",property_main_meter_not_individual_building
+"4019 Lp Linja, Ilolan puisto",103171022F,"4019 Lp Linja, Ilolan puisto, 51317 leikkipuisto",property_main_meter_not_individual_building
+4020 Päiväkoti Pehtoori,103127040P,"4020 Lpk Pehtoori, 16453 lastenpäiväkoti",property_main_meter_not_individual_building
+4022 Taivallahden peruskoulu,1032092621,"4022 Taivallahden peruskoulu, 3030 alarakennus",property_main_meter_not_individual_building
+4022 Taivallahden peruskoulu,1032092632,"4022 Taivallahden peruskoulu, 3031 ylärakennus",property_main_meter_not_individual_building
+4023 Olympiastadion/PO,103229080A,"4023 Olympiastadion/PO, 3400 stadion",property_main_meter_not_individual_building
+4025 Graniittitien väestönsuoja,101456908F,"4025 Graniittitien väestönsuoja, 16918 väestönsuoja",property_main_meter_not_individual_building
+4026 Lpk Tahvonlahti,1021663291,"4026 Lpk Tahvonlahti,  32357 lastenpäiväkoti",property_main_meter_not_individual_building
+4027 Tahvolanlahden ala-aste ja Lpk Tahvonlahti,102166327Y,"4027 Tahvonlahden ala-aste, 32355 koulurakennus",property_main_meter_not_individual_building
+4029 Pakilan peruskoulu (luokat 3-6 ja ya) / nuorisotalo,1029151352,"4029 Pakilan ala-aste, 13995 koulurakennus",property_main_meter_not_individual_building
+4029 Pakilan peruskoulu (luokat 3-6 ja ya) / nuorisotalo,1029151363,"4029 Pakilan ala-aste,  13996 kouluviipale",property_main_meter_not_individual_building
+"4030 Laamannintie 17, Stara Haltialan tila (disabled)",100154700S,35040 031 Keskivarasto,property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238428V,"4031 Hammarskjöldintie, Kaupungin puutarha, 3039 007/Kasvihuoneet",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238429W,"4031 Hammarskjöldintie, Kaupungin puutarha, 3040 008/Päärakennus ruusutarha",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238430X,"4031 Hammarskjöldintie, Kaupungin puutarha, 3041 009/puuverstas",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238431Y,"4031 Hammarskjöldintie, Kaupungin puutarha, 3042 010/Yläkellari:Kellari ja varasto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384320,"4031 Hammarskjöldintie, Kaupungin puutarha, 3043 011/Autotalli ja varasto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384331,"4031 Hammarskjöldintie, Kaupungin puutarha, 3044 012/Alavertas:sos.tila ja varasto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384342,"4031 Hammarskjöldintie, Kaupungin puutarha, 3045 013/tsto ja varasto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384353,"4031 Hammarskjöldintie, Kaupungin puutarha, 3046 014/Yläverstas:Varasto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384364,"4031 Hammarskjöldintie, Kaupungin puutarha, 3047 015/Kasvihuoneet",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384386,"4031 Hammarskjöldintie, Kaupungin puutarha, 3049 023/Kasvihuone",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384397,"4031 Hammarskjöldintie, Kaupungin puutarha, 3050 024/Sos.tila ja varasto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384408,"4031 Hammarskjöldintie, Kaupungin puutarha, 3051 025/tsto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,1032384419,"4031 Hammarskjöldintie, Kaupungin puutarha, 3052 026/tsto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238442A,"4031 Hammarskjöldintie, Kaupungin puutarha, 3053 027/tsto",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238443B,"4031 Hammarskjöldintie, Kaupungin puutarha, 3054 028/Autotalli",property_main_meter_not_individual_building
+4031 Kaupungin puutarha/PO,103238444C,"4031 Hammarskjöldintie, Kaupungin puutarha, 3055 029/tsto, varasto ja asunto",property_main_meter_not_individual_building
+4033 Lpk Katiska,100085791W,"4033 Lpk Katiska, 34129 lastenpäiväkoti",property_main_meter_not_individual_building
+4034 Kangasalantien väestönsuoja,,"4034 Kangasalantie väestönsuoja, 4657 väestönsuoja",property_main_meter_not_individual_building
+4037 Suomenkielinen työväenopisto,103161287E,"4037 Suomenkielinen työväenopisto, 2284 koulurakennus",property_main_meter_not_individual_building
+4039 Lp Viiri,1001546527,"4039 Lp Viiri, 34983 leikkipuisto",property_main_meter_not_individual_building
+4040 Vuoniityn peruskoulu/Heteniityntien toimipiste,1023001284,"4040 Vuoniityn peruskoulu/Heteniityntien toimipiste, 33678 piharakennus",property_main_meter_not_individual_building
+4040 Vuoniityn peruskoulu/Heteniityntien toimipiste,1023001306,"4040 Vuoniityn peruskoulu/Heteniityntien toimipiste, 33680 asuinrakennus",property_main_meter_not_individual_building
+4042 Hietakummun ala-aste,101476050Y,"4042 Hietakummun ala-aste, 17168 koulurakennus",property_main_meter_not_individual_building
+4043 Konalan ala-aste (disabled),100791693X,"4043 Konalan ala-aste,  10661 koulurakennus",property_main_meter_not_individual_building
+4044 Lpk Siilitie,,"4044 Lpk  Siilitie,  26253 lastenpäiväkoti",property_main_meter_not_individual_building
+4044 Lpk Siilitie,1032363328,"4044 Lpk Siilitie, 26252 lastenpäiväkoti",property_main_meter_not_individual_building
+4045 Hertsikan ala-aste/Hillerikuja 4,103236339F,"4045 Hertsikan ala-aste/Hillerikuja 4, 26259 koulurakennus",property_main_meter_not_individual_building
+4047 Laajasalon peruskoulu/ala-aste,102147658R,"4047 Laajasalon peruskoulu/ala-aste, 32114 Rak A, B ja C",property_main_meter_not_individual_building
+4047 Laajasalon peruskoulu/ala-aste,102147659S,"4047 Laajasalon peruskoulu/ala-aste, 32115 Rak D",property_main_meter_not_individual_building
+4048 Läntinen sosiaalikeskus,103451024T,"4048 Läntinen sosiaalikeskus, 8636 toimistorakennus",property_main_meter_not_individual_building
+4049 Lpk Humikkala,1019668197,"4049 Lpk Humikkala, 37535 lastenpäiväkoti",property_main_meter_not_individual_building
+4050 Jakomäen peruskoulu/Huokotie 3 (disabled),103149694F,"4050 Jakomäen peruskoulu/Huokotie 3,  25156 Ala-aste",property_main_meter_not_individual_building
+4050 Jakomäen peruskoulu/Huokotie 3 (disabled),103149695H,"4050 Jakomäen peruskoulu/Huokotie 3,  25157 Nuta",property_main_meter_not_individual_building
+4050 Jakomäen peruskoulu/Huokotie 3 (disabled),103149696J,"4050 Jakomäen peruskoulu/Huokotie 3,  25158 Sivurakennus",property_main_meter_not_individual_building
+4051 Haagan terveysasema,1034453636,"4051 Haagan terveysasema, 8363 terveyskeskus",property_main_meter_not_individual_building
+4053 Toukolan konepaja/PO,103282691P,"4053 Hämeentie 115, Stara Toukolan toimipiste, 5005 2 Toukolan (paja-pelti)",property_main_meter_not_individual_building
+4053 Toukolan konepaja/PO,103282693S,"4053 Hämeentie 115, Stara Toukolan toimipiste, 5007 5 Toukolan konepaja/kaarihalli",property_main_meter_not_individual_building
+4053 Toukolan konepaja/PO,103282694T,"4053 Hämeentie 115, Stara Toukolan toimipiste, 5008 9 Toukolan konepaja",property_main_meter_not_individual_building
+4053 Toukolan konepaja/PO,103282695U,"4053 Hämeentie 115, Stara Toukolan toimipiste, 5009 14 Toukolan konekorjaamo",property_main_meter_not_individual_building
+4057 Vallilan ala-aste,103273138J,"4057 Vallilan ala-aste,  4887 koulurakennus",property_main_meter_not_individual_building
+4059 Stadin am.op/Ilkantie 3,103445345L,"4059 Stadin am.op/Ilkantie 3, 8346 koulurakennus",property_main_meter_not_individual_building
+4061 Lp Intia,100191283V,"4061 Lp Intia, 35803 leikkipuisto",property_main_meter_not_individual_building
+4063 Lp Savela (disabled),,"4063 Lp Savela, 16461 leikkipuisto",property_main_meter_not_individual_building
+4063 Lp Savela (disabled),1014569029,"4063 Lp Savela,  16460 talousrakennus",property_main_meter_not_individual_building
+4065 Gymnasiet Lärkan/Hoplaxskolan,1034342368,"4065 Gymnasiet Lärkan/Hoplaxskolan, 48119 koulun laajennusosa",property_main_meter_not_individual_building
+4068 Toukolan väestönsuoja,,"4068 Toukola väestönsuoja, 4998 väestönsuoja",property_main_meter_not_individual_building
+4070 Jakomäki väestönsuoja,,4070 Jakomäki väestönsuoja,property_main_meter_not_individual_building
+4071 Lpk Naava (disabled),1031402605,"4071 Lpk Naava,  25055 lastenpäiväkoti",property_main_meter_not_individual_building
+4073 Meilahden ala-aste,103247804A,"4073 Meilahden ala-aste, 3661 koulurakennus",property_main_meter_not_individual_building
+4074 Lpk Tunturi,,"4074 Lpk Tunturi,  31357 lastenpäiväkoti",property_main_meter_not_individual_building
+4074 Lpk Tunturi,1017874792,"4074 Lpk Tunturi,  31356 lastenpäiväkoti",property_main_meter_not_individual_building
+4074 Lpk Tunturi,1017874814,"4074 Lpk Tunturi,  31358 lastenpäiväkoti",property_main_meter_not_individual_building
+"4076 Jarrutie 8, Stara toimipiste",1023176456,"4076 Jarrutie 8, Stara toimipiste,  23323 4 Tukikohta",property_main_meter_not_individual_building
+"4076 Jarrutie 8, Stara toimipiste",1023176467,"4076 Jarrutie 8, Stara toimipiste, 23324 11 Tukikohta",property_main_meter_not_individual_building
+4077 Lpk Tuuli,103453461D,"4077 Lpk Tuuli, 8766 lastenpäiväkoti",property_main_meter_not_individual_building
+4077 Lpk Tuuli,103453462E,"4077 Lpk Tuuli, 8767 lastenpäiväkoti",property_main_meter_not_individual_building
+4077 Lpk Tuuli,103453463F,"4077 Lpk Tuuli, 8768 lastenpäiväkoti",property_main_meter_not_individual_building
+4078 Lpk Veräjämäki,103370730N,"4078 Lpk Veräjämäki, 6513 lastenpäiväkoti",property_main_meter_not_individual_building
+4080 Päiväkoti Puuskakulma,102252400H,"4080 Lpk ja Lp Puuskakulma, 33172 lastenpäiväkoti",property_main_meter_not_individual_building
+4081 Lpk Impivaara,102377449B,"4081 Lpk Impivaara, 20551 lastenpäiväkoti",property_main_meter_not_individual_building
+4081 Lpk Impivaara,102377450C,"4081 Lpk Impivaara, 20552 lastenpäiväkoti",property_main_meter_not_individual_building
+4083 Päiväkoti Jäkälä,102127810F,"4083 Lpk Jäkälä, 21027 lastenpäiväkoti",property_main_meter_not_individual_building
+4083 Päiväkoti Jäkälä,102127812J,"4083 Lpk Jäkälä, 21029 lastenpäiväkoti",property_main_meter_not_individual_building
+4084 Jäkäläpolun pienyksikkö,102146538L,"4084 Jäkäläpolun pienyksikkö, 21212 pienyksikkö",property_main_meter_not_individual_building
+4085 Kannelmäen peruskoulu/Kaarelan raitti 1 (disabled),100154642W,"4085 Kannelmäen peruskoulu/Kaarelan raitti 1,  34971 koulurakennus",property_main_meter_not_individual_building
+4086 Lpk Jousi,1016914489,"4086 Lpk Jousi, 30133 lastenpäiväkoti",property_main_meter_not_individual_building
+"4087 Kaasutintie 2, huoltorakennukset",102317717H,"4087 Kaasutintie 2, Stara toimipiste, 23353 tukikohta",property_main_meter_not_individual_building
+4089 Ressun lukio,103056017M,"4089 Ressun lukio, 590 koulurakennus",property_main_meter_not_individual_building
+4095 Päiväkoti Suurmetsä,1031497199,"4095 Lpk Suurmetsä, 25183 lastenpäiväkoti",property_main_meter_not_individual_building
+4097 Lpk Kannel,100905166B,"4097 Lpk Kannel, 11979 lastenpäiväkoti",property_main_meter_not_individual_building
+4098 Kannelmäen peruskoulu/Lpk Kannelmäki/Kanneltie 1,1008953014,"4098 Kannelmäen peruskoulu/Lpk Kannelmäki/Kanneltie 1, 11791 koulurakennus",property_main_meter_not_individual_building
+4098 Kannelmäen peruskoulu/Lpk Kannelmäki/Kanneltie 1,1008953025,"4098 Kannelmäen peruskoulu/Lpk Kannelmäki/Kanneltie 1, 11792 lastenpäiväkoti",property_main_meter_not_individual_building
+4099 Solakallion koulu (disabled),100983047M,"4099 Solakallion koulu,  12977 koulurakennus",property_main_meter_not_individual_building
+4100 Lp Herttoniemi,1018880742,"4100 Lp Herttoniemi, 25819 leikkipuisto",property_main_meter_not_individual_building
+"4101 Lpk Tammen, ryhmä Omenatarha",1033837046,"4101 Lpk Tammen, ryhmä Omenatarha, 6762 lastenpäiväkoti",property_main_meter_not_individual_building
+4103 Metsolan ala-aste (disabloitu),1008670316,"4103 Metsolan ala-aste,  61199 Rak. 2 C ""kartano"" paviljonki",property_main_meter_not_individual_building
+4103 Metsolan ala-aste (disabloitu),103060164D,"4103 Metsolan ala-aste,  15780 Rak. 2 A koulurakennus",property_main_meter_not_individual_building
+4103 Metsolan ala-aste (disabloitu),103060165E,"4103 Metsolan ala-aste,  15781 Rak. 2 B ""mökki"" sivurakennus",property_main_meter_not_individual_building
+4104 Karviaistien koulu,,"4104 Karviaistien koulu, 999758 Rak 3 sivurak.",property_main_meter_not_individual_building
+4104 Karviaistien koulu,1014663812,"4104 Karviaistien koulu, 17145 Rak 1 vanha osa",property_main_meter_not_individual_building
+4104 Karviaistien koulu,1014663823,"4104 Karviaistien koulu, 17146 Rak 2 Uusi osa",property_main_meter_not_individual_building
+4105 Karviaismäen toimintakeskus,101466342T,"4105 Karviaismäen toimintakeskus, 17112 toimintakeskus",property_main_meter_not_individual_building
+4106 Lpk Tähtitorni,103113191Y,"4106 Lpk Tähtitorni, 1585 lastenpäiväkoti",property_main_meter_not_individual_building
+4108 Kanavapuiston väestönsuoja,,"4108 Kanavapuisto väestönsuoja, 1692 väestönsuoja",property_main_meter_not_individual_building
+4109 Katri Valan puiston väestönsuoja,,"4109 Katri Valan puisto väestönsuoja/PO, 1869 väestönsuoja",property_main_meter_not_individual_building
+4110 Kannelmäen terveyskeskus,100905167C,"4110 Kannelmäen terveyskeskus, 11980 terveyskeskus",property_main_meter_not_individual_building
+4111 Keinutien ala-asteen koulu,1017011176,"4111 Keinutien ala-asteen koulu, 30260 koulurakennus",property_main_meter_not_individual_building
+4112 Pukinmäenkaaren peruskoulu / Pukinmäen kirjasto,,"4112 Pukinmäenkaaren peruskoulu/Kenttäkuja 12/Kirjasto,  999757 koulurakennus",property_main_meter_not_individual_building
+4112 Pukinmäenkaaren peruskoulu / Pukinmäen kirjasto,1014376176,"4112 Pukinmäenkaaren peruskoulu/Kenttäkuja 12/Kirjasto, 16646 laajennusosa",property_main_meter_not_individual_building
+4113 Pukinmäenkaaren peruskoulu/Päiväkoti Viskurin eskarit/Päiväkoti Asterin eskarit,102176416D,"4113 Pukinmäenkaaren peruskoulu/Kenttäpolku 3, 18127 koulurakennus",property_main_meter_not_individual_building
+4114 Veräjäkoti,103377179P,"4114 Veräjäkoti, 6636 asuntola 002",property_main_meter_not_individual_building
+4114 Veräjäkoti,103377180R,"4114 Veräjäkoti, 6637 asuntola 003",property_main_meter_not_individual_building
+4115 Herttoniemen sairaala,103236244D,"4115 Herttoniemen sairaala, B: Kirjasto ja Kettutien NT,  26167 Rak B: Kirjasto ja Kettutien NT",property_main_meter_not_individual_building
+4115 Herttoniemen sairaala,103236245E,"4115 Herttoniemen sairaala, B: Kirjasto ja Kettutien NT, 26168 Rak D",property_main_meter_not_individual_building
+4116 Lpk Keula,1022715752,"4116 Lpk Keula, 33328 lastenpäiväkoti",property_main_meter_not_individual_building
+4117 Lp Kiikku,102668881C,"4117 Lp Kiikku, 58483 leikkipuisto",property_main_meter_not_individual_building
+4120 Maatullin ala-aste/Ryhmä Minttu (disabled),102241459K,"4120 Maatullin ala-aste/Ryhmä Minttu,  22465 Sivurakennus",property_main_meter_not_individual_building
+4120 Maatullin ala-aste/Ryhmä Minttu (disabled),102241460L,"4120 Maatullin ala-aste/Ryhmä Minttu,  22466 Pääkoulurakennus",property_main_meter_not_individual_building
+4122 Päiväkoti Aapiskukko,1014489038,"4122 Lpk Aapiskukko, 18146 Rak 001",property_main_meter_not_individual_building
+4123 Lpk Oulunkylä,103390111V,"4123 Lpk Oulunkylä, 7010 lastenpäiväkoti",property_main_meter_not_individual_building
+4125 Vartiokylän ala-aste/Lpk Vartiokylä,102021669K,"4125 Vartiokylän ala-aste/Lpk Vartiokylä,  28296 koulurakennus",property_main_meter_not_individual_building
+4125 Vartiokylän ala-aste/Lpk Vartiokylä,102021670L,"4125 Vartiokylän ala-aste/Lpk Vartiokylä,  28297 lastenpäiväkoti",property_main_meter_not_individual_building
+4126 Staffansby lågstadieskola/Daghemmet Staffan,,"4126 Staffansby lågstadie/Lpk Staffan, 19556 esikoulu,pientalo",property_main_meter_not_individual_building
+4126 Staffansby lågstadieskola/Daghemmet Staffan,1022913919,"4126 Staffansby lågstadie/Lpk Staffan, 19554 koulurakennus",property_main_meter_not_individual_building
+4127 Puotilan ala-aste (disabled),101992906R,"4127 Puotilan ala-aste,  28006 koulurakennus",property_main_meter_not_individual_building
+4127 Puotilan ala-aste (disabled),101992907S,"4127 Puotilan ala-aste,  28007 kouluviipale purku",property_main_meter_not_individual_building
+4127 Puotilan ala-aste (disabled),103644916C,"4127 Puotilan ala-aste,  66066 viipale rak 002",property_main_meter_not_individual_building
+4127 Puotilan ala-aste (disabled),103644985L,"4127 Puotilan ala-aste,  66067 viipale rak 003",property_main_meter_not_individual_building
+4129 Lpk Kolkka,101662446R,"4129 Lpk Kolkka, 29773 lastenpäiväkoti",property_main_meter_not_individual_building
+4129 Lpk Kolkka,101662447S,"4129 Lpk Kolkka, 29774 lastenpäiväkoti",property_main_meter_not_individual_building
+4129 Lpk Kolkka,101662448T,"4129 Lpk Kolkka, 29775 lastenpäiväkoti",property_main_meter_not_individual_building
+4130 Lp Vähätupa,1008109183,"4130 Lp Vähätupa, 10325 leikkipuisto",property_main_meter_not_individual_building
+4132 Erottajan pelastusasema,1030462630,"4132 Erottajan pelastusasema, 466 pelastusasema",property_main_meter_not_individual_building
+4134 Lpk Vaahteramäki,1001546505,"4134 Lpk Vaahteramäki, 34981 lastenpäiväkoti",property_main_meter_not_individual_building
+4135 Perhekoti Marttila,103671770M,"4135 Perhekoti Marttila, 38901 asuintalo",property_main_meter_not_individual_building
+4136 Lpk Loimi,101975942H,"4136 Lpk Loimi, 37704 lastenpäiväkoti",property_main_meter_not_individual_building
+4141 Vuoniityn peruskoulu,1023741619,"4141 Vuoniityn peruskoulu, 41807 koulurakennus",property_main_meter_not_individual_building
+4142 Laajasalon peruskoulu/yläaste,102147665Y,"4142 Laajasalon peruskoulu/yläaste, 32121 koulurakennus",property_main_meter_not_individual_building
+4142 Laajasalon peruskoulu/yläaste,1021476660,"4142 Laajasalon peruskoulu/yläaste, 32122 siipirakennus",property_main_meter_not_individual_building
+4144 Lpk Kukkaniitty (disabled),1020216222,"4144 Lpk Kukkaniitty,  28260 lastenpäiväkoti",property_main_meter_not_individual_building
+4145 Botby grundskola,101964815K,"4145 Botby grundskola, 27578 yläasteen koulu",property_main_meter_not_individual_building
+4145 Botby grundskola,101964816L,"4145 Botby grundskola, 27579 ala-asteen koulu",property_main_meter_not_individual_building
+4145 Botby grundskola,101964817M,"4145 Botby grundskola,  47132 viipale",property_main_meter_not_individual_building
+4146 Stadin am.op/Kullervonkatu 11,103342081H,"4146 Stadin am.op/Kullervonkatu 11, 6001 koulurakennus",property_main_meter_not_individual_building
+4147 Käpylän pelastusasema,,"4147 Käpylän pelastusasema, 6025 pelastusasema",property_main_meter_not_individual_building
+4150 Päiväkoti Tapanila,102367886V,"4150 Lpk Tapanila, 20501 lastenpäiväkoti",property_main_meter_not_individual_building
+4153 Lp Maunula,101985458F,"4153 Lp Maunula, 38059 leikkipuisto",property_main_meter_not_individual_building
+4154 Meilahden yläaste,1032477685,"4154 Meilahden yläaste, 3627 koulurakennus",property_main_meter_not_individual_building
+4155 Valpurinpuiston väestönsuoja,,"4155 Valpurinpuiston väestönsuoja, 3468 väestönsuoja",property_main_meter_not_individual_building
+4156 Lpk Nestori,103396309T,"4156 Lpk Nestori, 7147 lastenpäiväkoti",property_main_meter_not_individual_building
+4156 Lpk Nestori,103396310U,"4156 Lpk Nestori, 7148 lastenpäiväkoti",property_main_meter_not_individual_building
+4157 Oulunkylän kirjasto,103396237F,"4157 Oulunkylän kirjasto, 7080 kirjasto",property_main_meter_not_individual_building
+4158 Lpk Kytöniitty,103050226U,"4158 Lpk Kytöniitty, 15673 lastenpäiväkoti",property_main_meter_not_individual_building
+4159 Kulosaaren korttelitalo,103415952E,"4159 Kulosaaren korttelitalo, 59665 korttelitalo",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,1033497629,"4160 Koskelan monipuolinen palvelukeskus,  35458 Sauna",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349764B,"4160 Koskelan monipuolinen palvelukeskus, 35467 Rak H",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349766D,"4160 Koskelan monipuolinen palvelukeskus, 35485 Rak N",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349767E,"4160 Koskelan monipuolinen palvelukeskus, 35486 Rak A",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349768F,"4160 Koskelan monipuolinen palvelukeskus, 35487 Rak C",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349769H,"4160 Koskelan monipuolinen palvelukeskus, 35488 Rak B",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349770J,"4160 Koskelan monipuolinen palvelukeskus, 35489 Rak E",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349771K,"4160 Koskelan monipuolinen palvelukeskus, 35490 Rak G",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349774N,"4160 Koskelan monipuolinen palvelukeskus, 35493 Rak F",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349775P,"4160 Koskelan monipuolinen palvelukeskus, 35494 Rak K",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349777S,"4160 Koskelan monipuolinen palvelukeskus,  35496 Rak L",property_main_meter_not_individual_building
+4160 Koskelan monipuolinen palvelukeskus,103349778T,"4160 Koskelan monipuolinen palvelukeskus, 35497 Väestönsuoja Rak D",property_main_meter_not_individual_building
+4162 Lpk Yliskylä,102156827H,"4162 Lpk Yliskylä,  32172 lastenpäiväkoti",property_main_meter_not_individual_building
+4162 Lpk Yliskylä,103582390D,"4162 Lpk Yliskylä, 64905 Lpk 2/Uudisrakennus",property_main_meter_not_individual_building
+4163 Laajalahdenaukion väestönsuoja,,"4163 Laajalahdenaukio väestönsuoja, 8989 väestönsuoja",property_main_meter_not_individual_building
+4164 Munkkiniemen palvelutalo,1034606411,"4164 Munkkiniemen palvelutalo, 9306 palvelutalo",property_main_meter_not_individual_building
+4165 Munkkiniemen ala-aste,103460636V,"4165 Munkkiniemen ala-aste, 9302 koulurakennus",property_main_meter_not_individual_building
+4166 Lpk Tonttula ja Dh Tomtebo,1034382668,"4166 Lpk Tonttula ja Dh Tomtebo, 8038 lastenpäiväkoti",property_main_meter_not_individual_building
+4167 Lp Lahnalahti,100268037T,"4167 Lp Lahnalahti, 36964 leikkipuisto",property_main_meter_not_individual_building
+4168 Ruoholahden lastentalo Lpk ja Lp,1032950391,"4168 Ruoholahden lastentalo Lpk ja Lp, 4317 lastenpäiväkoti",property_main_meter_not_individual_building
+4169 Katajanokan liikuntahalli,103122874A,"4169 Katajanokan liikuntahalli/PO, 1646 liikuntahalli",property_main_meter_not_individual_building
+4170 Katajanokan ala-aste,1031228739,"4170 Katajanokan ala-aste, 1645 koulurakennus",property_main_meter_not_individual_building
+4172 Ressun peruskoulu,1030749723,"4172 Ressun peruskoulu, 910 koulurakennus",property_main_meter_not_individual_building
+4173 Malmin väistötila,101476047V,"4173 Stadin am.op/Latokartanontie 16, 17165 koulurakennus",property_main_meter_not_individual_building
+4173 Malmin väistötila,101476048W,"4173 Stadin am.op/Latokartanontie 16, 17166 keittiöosa",property_main_meter_not_individual_building
+4173 Malmin väistötila,101476049X,"4173 Stadin am.op/Latokartanontie 16, 17167 liikuntaosa",property_main_meter_not_individual_building
+4175 Lpk Niitty,103451057V,"4175 Lpk Niitty, 8668 lastenpäiväkoti",property_main_meter_not_individual_building
+4176 Lp Laurinniitty,,"4176 Lp Laurinniitty, 7909 leikkipuisto",property_main_meter_not_individual_building
+4176 Lp Laurinniitty,103455552V,"4176 Lp Laurinniitty, 7910 leikkipuisto",property_main_meter_not_individual_building
+4177 Lpk Hertta,1032858077,"4177 Lpk Hertta, 4161 lastenpäiväkoti",property_main_meter_not_individual_building
+4177 Lpk Hertta,103285810A,"4177 Lpk Hertta, 4164 lastenpäiväkoti",property_main_meter_not_individual_building
+4178 Lukioiden väistötilat/Lehtikuusentie 4,103285880K,"4178 Lukioiden väistötilat/Lehtikuusentie 4, 4225 koulurakennus 1",property_main_meter_not_individual_building
+4178 Lukioiden väistötilat/Lehtikuusentie 4,103285881L,"4178 Lukioiden väistötilat/Lehtikuusentie 4, 4226 koulurakennus 2",property_main_meter_not_individual_building
+"4179 Leikkikuja 4, Tyhjä päiväkotirakennus",1016915386,"4179 Lpk Lammikko, 30211 lastenpäiväkoti",property_main_meter_not_individual_building
+4180 Kotihoito Haaga 3 ja 4,103450978A,"4180 Kotihoito Haaga 3 ja 4, 8591 kotihoito",property_main_meter_not_individual_building
+4183 Sibelius-lukio,1030271371,"4183 Sibelius-lukio, 169 koulurakennus",property_main_meter_not_individual_building
+4185 Degerö lågstadie,101878224A,"4185 Degerö lågstadie, 26540 koulurakennus",property_main_meter_not_individual_building
+4185 Degerö lågstadie,101878227D,"4185 Degerö lågstadie, 43198 koulun laajennusosa",property_main_meter_not_individual_building
+4186 Päiväkoti Pentinkulma / Leikkipuisto Linnunrata,1021934574,"4186 Lpk Pentinkulma, Lp Linnunrata, 21809 lastenpäiväkoti",property_main_meter_not_individual_building
+4186 Päiväkoti Pentinkulma / Leikkipuisto Linnunrata,1021934585,"4186 Lpk Pentinkulma, Lp Linnunrata,  21810 lastenpäiväkoti",property_main_meter_not_individual_building
+4186 Päiväkoti Pentinkulma / Leikkipuisto Linnunrata,1021934596,"4186 Lpk Pentinkulma, Lp Linnunrata, 21811 lastenpäiväkoti",property_main_meter_not_individual_building
+4186 Päiväkoti Pentinkulma / Leikkipuisto Linnunrata,1021934607,"4186 Lpk Pentinkulma, Lp Linnunrata, 21812 lastenpäiväkoti",property_main_meter_not_individual_building
+4187 Keskusvarasto Stara/PO,1033772212,"4187 Liukumäentie 4, Stara toimipiste, 6695 005 tsto",property_main_meter_not_individual_building
+4187 Keskusvarasto Stara/PO,1033772223,"4187 Liukumäentie 4, Stara toimipiste, 6696 011 varasto",property_main_meter_not_individual_building
+4187 Keskusvarasto Stara/PO,1033772245,"4187 Liukumäentie 4, Stara toimipiste, 6697 013 Katos",property_main_meter_not_individual_building
+4187 Keskusvarasto Stara/PO,1033772256,"4187 Liukumäentie 4, Stara toimipiste, 6698 014 Katos",property_main_meter_not_individual_building
+4187 Keskusvarasto Stara/PO,1033772267,"4187 Liukumäentie 4, Stara toimipiste, 6699 015 suolavarasto",property_main_meter_not_individual_building
+4187 Keskusvarasto Stara/PO,1033772278,"4187 Liukumäentie 4, Stara toimipiste, 48084 016 Katos",property_main_meter_not_individual_building
+4188 Liusketien väestönsuoja,101957340E,37184 väestönsuoja,property_main_meter_not_individual_building
+4189 Hoplaxskolan/Lokkalantie 9,103458494S,"4189 Hoplaxskolan/Lokkalantie 9, 9174 koulurakennus",property_main_meter_not_individual_building
+4189 Hoplaxskolan/Lokkalantie 9,103458495T,"4189 Hoplaxskolan/Lokkalantie 9,  46228 viipalekoulu",property_main_meter_not_individual_building
+4191 Lpk Haltia ja Kota,,"4191 Lpk Haltia ja Kota, 64017 lastenpäiväkoti",property_main_meter_not_individual_building
+4191 Lpk Haltia ja Kota,,"4191 Lpk Haltia ja Kota, 999570 lastenpäiväkoti",property_main_meter_not_individual_building
+4191 Lpk Haltia ja Kota,1010124216,"4191 Lpk Haltia ja Kota, 13292 lastenpäiväkoti",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285884P,"4192 Laakson sairaala, 4229 Rak 8, Kappeli",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285885R,"4192 Laakson sairaala, 4230 Rak 2, Läntinen paviljonki",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285886S,"4192 Laakson sairaala, 4231 Rak 6, Ravintokeskus",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285887T,"4192 Laakson sairaala, 4232 Rak 1, Hallinto ja tstorakennus",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285888U,"4192 Laakson sairaala, 4233 Rak 3, Itäinen paviljonki",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285889V,"4192 Laakson sairaala, 4234 Rak 12, Konsultaatiopoli",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285891X,"4192 Laakson sairaala, 4236 Rak 7, Yhdyskäytävä",property_main_meter_not_individual_building
+4192 Laakson sairaala,103285892Y,"4192 Laakson sairaala,  4237 Lasten päiväkoti",property_main_meter_not_individual_building
+4192 Laakson sairaala,1032858930,"4192 Laakson sairaala,  4238 Rak 9, Lämpökeskus+tekn.",property_main_meter_not_individual_building
+4192 Laakson sairaala,1032858941,"4192 Laakson sairaala,  4239 Rak 4, Terveysasema, Itäinen ja Läntinen",property_main_meter_not_individual_building
+4193 Päiväkoti Pihlajamäki/Leikkipuisto Maasälpä,101456950U,"4193 Lpk Pihlajamäki/Lp Maasälpä, 16959 lastenpäiväkoti",property_main_meter_not_individual_building
+4193 Päiväkoti Pihlajamäki/Leikkipuisto Maasälpä,101957341F,"4193 Lpk Pihlajamäki/Lp Maasälpä, 37186 lastenpäiväkoti",property_main_meter_not_individual_building
+4194 Päiväkoti Pikkuprinssi,1022507764,"4194 Lpk Pikkuprinssi, 22569 lastenpäiväkoti",property_main_meter_not_individual_building
+4195 Kunnantien väestönsuoja,,"4195 Kunnantie väestönsuoja, 37199 väestönsuoja",property_main_meter_not_individual_building
+4197 Päiväkoti Marmori,1021861735,"4197 Lpk Marmori, 18288 lastenpäiväkoti",property_main_meter_not_individual_building
+4197 Päiväkoti Marmori,1021861746,"4197 Lpk Marmori, 18289 lastenpäiväkoti",property_main_meter_not_individual_building
+4200 Maunulan ala-aste,103424878C,"4200 Maunulan ala-aste, 37865 koulurakennus",property_main_meter_not_individual_building
+4201 Rppk Kimalainen (disabled),103159312R,"4201 Rppk Kimalainen, 25283 lastenpäiväkoti",property_main_meter_not_individual_building
+4201 Rppk Kimalainen (disabled),103159313S,"4201 Rppk Kimalainen, 25284 varastorakennus",property_main_meter_not_individual_building
+4203 Merilahden peruskoulu,,"4203 Merilahden peruskoulu, 999740 laajennusosa",property_main_meter_not_individual_building
+4203 Merilahden peruskoulu,100085744C,"4203 Merilahden peruskoulu, 34082 koulurakennus",property_main_meter_not_individual_building
+"4205 Arabian pk, Lpk, Lp, NT",,"4205 Arabian pk, Lpk, Lp, NT, 999565 Arabia 2/Laajennusosa",property_main_meter_not_individual_building
+"4205 Arabian pk, Lpk, Lp, NT",103282622F,"4205 Arabian pk, Lpk, Lp, NT, 5042 Vanha osa/Koulurakennus",property_main_meter_not_individual_building
+4207 Toivolan koulu,100983025X,"4207 Toivolan koulu, 12959 koulurakennus",property_main_meter_not_individual_building
+4207 Toivolan koulu,1009830292,"4207 Toivolan koulu, 12966 korsu",property_main_meter_not_individual_building
+4208 Toivolanmäen perheryhmäkoti,100983021T,"4208 Toivolanmäen perheryhmäkoti, 12955 Toivola Kumpu",property_main_meter_not_individual_building
+4208 Toivolanmäen perheryhmäkoti,100983022U,"4208 Toivolanmäen perheryhmäkoti, 12956 Mäntylä",property_main_meter_not_individual_building
+4208 Toivolanmäen perheryhmäkoti,100983023V,"4208 Toivolanmäen perheryhmäkoti, 12957 Toivola 3",property_main_meter_not_individual_building
+4208 Toivolanmäen perheryhmäkoti,100983026Y,"4208 Toivolanmäen perheryhmäkoti, 12960 Toivola 15",property_main_meter_not_individual_building
+"4211 Naulakallion vastaanottokoti, Muinaistutkijantie 4, Intro1, Intro2 ja Tempo",101739189A,"4211 Naulakallion vastaanottokoti Muint4, 37543 Saarnila",property_main_meter_not_individual_building
+4213 Lauttasaaren ala-aste,100743351H,"4213 Lauttasaaren ala-aste, 10130 koulurakennus 001",property_main_meter_not_individual_building
+4213 Lauttasaaren ala-aste,100743352J,"4213 Lauttasaaren ala-aste, 10131 koulurakennus 002",property_main_meter_not_individual_building
+4213 Lauttasaaren ala-aste,101700812B,"4213 Lauttasaaren ala-aste,  60849 koulutilaelementti",property_main_meter_not_individual_building
+4217 Mäkelänrinteen lukio,103273173N,"4217 Mäkelänrinteen lukio, 4923 koulurakennus",property_main_meter_not_individual_building
+4218 Käpylän peruskoulu/Hykkylä,103334276R,"4218 Käpylän peruskoulu/Hykkylä, 5797 Hykkylä",property_main_meter_not_individual_building
+4219 Etelä-Kontula väestönsuoja,102138516U,"4219 Etelä-Kontula väestönsuoja, 30054 väestönsuoja",property_main_meter_not_individual_building
+"4220 Lpk Kontula, Perhetalo Naapuri",101691395K,"4220 Lpk Kontula, Perhetalo Naapuri, 30086 lastenpäiväkoti",property_main_meter_not_individual_building
+"4221 Korttelitalo Nalli, Lpk Nalli, Nallin sivukoulu",1017012117,"4221 Korttelitalo Nalli, Lpk Nalli, Nallin sivukoulu, 30318 korttelitalo",property_main_meter_not_individual_building
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",101796850B,"4222 Naulakallion vastaanottokoti Naut11, 31495 Villa Kastell",property_main_meter_not_individual_building
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",101796851C,"4222 Naulakallion vastaanottokoti Naut11, 31496 Koivula",property_main_meter_not_individual_building
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",101796852D,"4222 Naulakallion vastaanottokoti Naut11, 31497 Kuusela",property_main_meter_not_individual_building
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",101796853E,"4222 Naulakallion vastaanottokoti Naut11, 31498 Leppälä",property_main_meter_not_individual_building
+"4222 Naulakallion vastaanottokoti,  Naulakalliontie 11",101796854F,"4222 Naulakallion vastaanottokoti Naut11, 31499 Honkala",property_main_meter_not_individual_building
+4223 Naulakallion koulu,101796849A,"4223 Naulakallion koulu, 31500 koulurakennus",property_main_meter_not_individual_building
+4225 Nervanderinkadun väestönsuoja,,"4225 Nervanderinkatu väestönsuoja, 999738 väestönsuoja",property_main_meter_not_individual_building
+4226 Niemenmäen väestönsuoja,,"4226 Niemenmäki väestönsuoja, 9462 väestönsuoja",property_main_meter_not_individual_building
+4227 Stadin ammattiopisto/Nilsiänkatu 6,1032732184,"4227 Stadin ammattiopisto/Nilsiänkatu 6, 4960 koulurakennus",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276343X,"4229 Auroran sairaala ja koulu, 4048 Rak 22",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276344Y,"4229 Auroran sairaala ja koulu, 4049 Rak 02",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763450,"4229 Auroran sairaala ja koulu, 4050 Rak 19",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763461,"4229 Auroran sairaala ja koulu, 4051 Rak 18",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763472,"4229 Auroran sairaala ja koulu, 4052 Rak 17",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763483,"4229 Auroran sairaala ja koulu, 4053 Rak 09",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763494,"4229 Auroran sairaala ja koulu, 4054 Rak 10",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763505,"4229 Auroran sairaala ja koulu, 4055 Rak 12",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763516,"4229 Auroran sairaala ja koulu, 4056 Rak 20",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763527,"4229 Auroran sairaala ja koulu, 4057 Rak 01",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763538,"4229 Auroran sairaala ja koulu, 4058 Rak 15",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,1032763549,"4229 Auroran sairaala ja koulu, 4059 Rak 14",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276355A,"4229 Auroran sairaala ja koulu, 4060 Rak 05",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276356B,"4229 Auroran sairaala ja koulu, 4061 Rak 06",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276357C,"4229 Auroran sairaala ja koulu, 4062 Rak 08",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276358D,"4229 Auroran sairaala ja koulu, 4063 Rak 07",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276359E,"4229 Auroran sairaala ja koulu, 4064 Rak 04",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276360F,"4229 Auroran sairaala ja koulu, 4065 Rak 03",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276361H,"4229 Auroran sairaala ja koulu, 4066 Rak 02A",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103276363K,"4229 Auroran sairaala ja koulu, 4067 Rak 16",property_main_meter_not_individual_building
+4229 Auroran sairaala ja koulu,103285846F,"4229 Auroran sairaala ja koulu, 47005 Rak 21A",property_main_meter_not_individual_building
+4230 Oulunkylän perhetukikeskus,103383746J,"4230 Oulunkylän perhetukikeskus, 55863 perhetukikeskus",property_main_meter_not_individual_building
+4231 Malmin peruskoulu (Pohjola/Kirkonkyläntie 17),101504274D,17580 koulurakennus,property_main_meter_not_individual_building
+4231 Malmin peruskoulu (Pohjola/Kirkonkyläntie 17),101504275E,17581 liikuntasali,property_main_meter_not_individual_building
+4232 Lpk Ylä-Malmi,1015043562,"4232 Lpk Ylä-Malmi, 17663 lastenpäiväkoti",property_main_meter_not_individual_building
+4232 Lpk Ylä-Malmi,1015043584,"4232 Lpk Ylä-Malmi, 17665 lastenpäiväkoti",property_main_meter_not_individual_building
+4234 Dh Lasse-Maja,1034483950,"4234 Dh Lasse-Maja, 8456 lastenpäiväkoti",property_main_meter_not_individual_building
+4234 Dh Lasse-Maja,1034483961,"4234 Dh Lasse-Maja, 8457 varastorakennus",property_main_meter_not_individual_building
+4236 Itäkeskuksen peruskoulu,101955459S,"4236 Itäkeskuksen peruskoulu, 27505 Rak B",property_main_meter_not_individual_building
+4236 Itäkeskuksen peruskoulu,101955460T,"4236 Itäkeskuksen peruskoulu, 27506 Rak C",property_main_meter_not_individual_building
+4236 Itäkeskuksen peruskoulu,101955461U,"4236 Itäkeskuksen peruskoulu, 27507 Rak A",property_main_meter_not_individual_building
+4236 Itäkeskuksen peruskoulu,101955462V,"4236 Itäkeskuksen peruskoulu, 27508 Rak D",property_main_meter_not_individual_building
+4237 Lpk Puotinharju,101955458R,"4237 Lpk Puotinharju, 27504 lastenpäiväkoti",property_main_meter_not_individual_building
+4239 Lpk Himmeli (disabled),1021465887,"4239 Lpk Himmeli,  21258 lastenpäiväkoti",property_main_meter_not_individual_building
+4240 Kustaankartano,103402382P,"4240 Kustaankartano, 7214 K-talo (päärak.)",property_main_meter_not_individual_building
+4240 Kustaankartano,103402383R,"4240 Kustaankartano, 7215 A-talo",property_main_meter_not_individual_building
+4240 Kustaankartano,103402384S,"4240 Kustaankartano, 7216 B-talo",property_main_meter_not_individual_building
+4240 Kustaankartano,103402385T,"4240 Kustaankartano, 7217 C-talo",property_main_meter_not_individual_building
+4240 Kustaankartano,103402388W,"4240 Kustaankartano, 7220 F-talo",property_main_meter_not_individual_building
+4240 Kustaankartano,103402389X,"4240 Kustaankartano, 7221 G-talo",property_main_meter_not_individual_building
+4240 Kustaankartano,103402390Y,"4240 Kustaankartano, 7222 H-talo",property_main_meter_not_individual_building
+4240 Kustaankartano,1034023910,"4240 Kustaankartano, 7223 väestönsuoja",property_main_meter_not_individual_building
+4242 Teinilän lastenkoti/Oppipojantie 19,103429759U,"4242 Teinilän lastenkoti/Oppipojantie 19, 7762 asuntola",property_main_meter_not_individual_building
+4242 Teinilän lastenkoti/Oppipojantie 19,103429760V,"4242 Teinilän lastenkoti/Oppipojantie 19, 7763 koulurakennus",property_main_meter_not_individual_building
+4244 Oulunkylän ala-aste/´Veräjälaakso´,103434192U,"4244 Oulunkylän ala-aste/´Veräjälaakso´, 7886 koulurakennus",property_main_meter_not_individual_building
+4245 Mellunmäen organisaatiosuoja,102255975U,"4245 Mellunmäki väestönsuoja/PO, 30059 väestönsuoja",property_main_meter_not_individual_building
+4247 Lpk Pajalahti,100724170S,"4247 Lpk Pajalahti, 51262 lastenpäiväkoti",property_main_meter_not_individual_building
+4249 Pakilan yläaste,,"4249 Pakilan yläaste,  14003 koulurakennus Uusiosa",property_main_meter_not_individual_building
+4249 Pakilan yläaste,102516833L,"4249 Pakilan yläaste,  14002 koulurakennus Vanhaosa",property_main_meter_not_individual_building
+4249 Pakilan yläaste,102516834M,"4249 Pakilan yläaste,  57853 kouluviipale",property_main_meter_not_individual_building
+4250 Lpk Miilu,103050252N,"4250 Lpk Miilu, 15695 lastenpäiväkoti",property_main_meter_not_individual_building
+"4251 Lpk Pakila, Palosuontie väestönsuoja",1019854762,"4251 Lpk Pakila, Palosuontie väestönsuoja, 38103 lastenpäiväkoti",property_main_meter_not_individual_building
+"4251 Lpk Pakila, Palosuontie väestönsuoja",102915082B,"4251 Lpk Pakila, Palosuontie väestönsuoja, 38177 lastenpäiväkoti",property_main_meter_not_individual_building
+4252 Lpk Minttu (disabled),102241465S,"4252 Lpk Minttu,  22470 lastenpäiväkoti",property_main_meter_not_individual_building
+4253 Päiväkoti Nuotti (Ryhmä Pukinmäki/Palsamipolku  10),103146482V,"4253 Lpk Pukinmäki, 16578 lastenpäiväkoti",property_main_meter_not_individual_building
+4254 Lpk Ruskeasuo,1008670272,"4254 Lpk Ruskeasuo, 58820 lastenpäiväkoti",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,,"4255 Siltamäen palvelukoti, 999736 Vesitorni",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,101960418R,"4255 Siltamäen palvelukoti, 22398 Rak A",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,101960419S,"4255 Siltamäen palvelukoti, 22399 Rak C",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,101960420T,"4255 Siltamäen palvelukoti, 22400 Navetta",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,103221066T,"4255 Siltamäen palvelukoti, 22401 Rak E",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,103221067U,"4255 Siltamäen palvelukoti, 22402 Rak F",property_main_meter_not_individual_building
+4255 Siltamäen palvelukoti,103221068V,"4255 Siltamäen palvelukoti, 22403 Rak B",property_main_meter_not_individual_building
+4256 Hgin kuvataide- ja Kallion lukio,1031613073,"4256 Hgin kuvataide- ja Kallion lukio, 2304 koulurakennus",property_main_meter_not_individual_building
+4256 Hgin kuvataide- ja Kallion lukio,1031613084,"4256 Hgin kuvataide- ja Kallion lukio, 2305 varastorakennus",property_main_meter_not_individual_building
+4258 Lpk Perttu/rppk Arttu/varak Tiikeri,102279721U,"4258 Lpk Perttu/rppk Arttu/varak Tiikeri, 22959 lastenpäiväkoti",property_main_meter_not_individual_building
+4258 Lpk Perttu/rppk Arttu/varak Tiikeri,102279722V,"4258 Lpk Perttu/rppk Arttu/varak Tiikeri, 22960 lastenpäiväkoti",property_main_meter_not_individual_building
+4260 Pihlajiston ala-aste ja päiväkoti,102195707P,"4260 Pihlajiston ala-aste, 18396 koulurakennus",property_main_meter_not_individual_building
+4261 Teinilän lastenkoti/Pikalähetintie,103396183R,"4261 Teinilän lastenkoti/Pikalähetintie, 7033 työkoti",property_main_meter_not_individual_building
+4262 Päiväkoti Kumina,102260641B,"4262 Lpk Kumina, 22660 lastenpäiväkoti",property_main_meter_not_individual_building
+4262 Päiväkoti Kumina,102260642C,"4262 Lpk Kumina, 22661 lastenpäiväkoti",property_main_meter_not_individual_building
+4264 Lpk Pikkusuo ja pavilj. pk Suosaari,1030601510,"4264 Lpk Pikkusuo ja pavilj. pk Suosaari, 15774 lastenpäiväkoti",property_main_meter_not_individual_building
+4264 Lpk Pikkusuo ja pavilj. pk Suosaari,1030601532,"4264 Lpk Pikkusuo ja pavilj. pk Suosaari, 51899 paviljonki",property_main_meter_not_individual_building
+"4265 Puistopolun peruskoulu, Lpk Mustakivi",102364531M,"4265 Puistopolun peruskoulu, Lpk Mustakivi, 41674 koulurakennus",property_main_meter_not_individual_building
+4266 Lp Taivallahti,1032092698,"4266 Lp Taivallahti, 2725 leikkipuisto",property_main_meter_not_individual_building
+4267 Kottby lågstadie,,"4267 Kottby lågstadie,  999734 koulurakennus laajennusosa",property_main_meter_not_individual_building
+4267 Kottby lågstadie,103342108C,"4267 Kottby lågstadie,  6026 koulurakennus",property_main_meter_not_individual_building
+4268 Kallion lukio,103170906R,"4268 Kallion lukio, 2322 koulurakennus",property_main_meter_not_individual_building
+4269 Lpk Portti,101701183A,"4269 Lpk Portti, 55397 lastenpäiväkoti",property_main_meter_not_individual_building
+4270 Lp Tapuli (disabled),1022884082,"4270 Lp Tapuli,  40079 leikkipuisto",property_main_meter_not_individual_building
+4271 Aleksis Kiven peruskoulu,103171050C,"4271 Aleksis Kiven peruskoulu, 2457 koulu",property_main_meter_not_individual_building
+4272 Lpk Pajamäki,101642849K,"4272 Lpk Pajamäki, 29523 lastenpäiväkoti",property_main_meter_not_individual_building
+4273 Stadin am.op/Prinsessantie 2,101868532N,"4273 Stadin am.op/Prinsessantie 2, 26410 koulurakennus",property_main_meter_not_individual_building
+4273 Stadin am.op/Prinsessantie 2,1035081353,"4273 Stadin am.op/Prinsessantie 2,  63341 Tilaelementti 1",property_main_meter_not_individual_building
+4274 Roihuvuoren nuorisotalo ja Leikkipuisto Roihuvuori,1018685154,"4274 Roihuvuoren NT ja Lp Roihuvuori, 26396 Nuta",property_main_meter_not_individual_building
+4275 Lpk Lokki,100743197J,"4275 Lpk Lokki, 9981 lastenpäiväkoti",property_main_meter_not_individual_building
+4276 Lpk Kaivopuisto,103132720X,"4276 Lpk Kaivopuisto, 1798 lastenpäiväkoti",property_main_meter_not_individual_building
+4277 Puistolanraitin ala-asteen koulu / Päiväkoti Vihtorin eskarit,103063363L,"4277 Puistolanraitin ala-asteen koulu, 24120 koulurakennus Uusiosa",property_main_meter_not_individual_building
+4280 Puistopolun peruskoulu Alapuisto,1022876343,"4280 Puistopolun peruskoulu Alapuisto, 33736 koulurakennus",property_main_meter_not_individual_building
+4281 Punanotkon väestönsuoja,1031228651,"4281 Punanotkon väestönsuoja, 1302 väestönsuoja",property_main_meter_not_individual_building
+4282 Snellmanin ala-aste/Lpk Rööperi,103085027E,"4282 Snellmanin ala-aste/Lpk Rööperi, 1110 koulurakennus",property_main_meter_not_individual_building
+4283 Lp Rusthollari,102336001A,"4283 Lp Rusthollari,  41198 leikkipuisto",property_main_meter_not_individual_building
+4285 Kaisaniemen ala-aste,103036745Y,"4285 Kaisaniemen ala-aste, 311 koulurakennus",property_main_meter_not_individual_building
+4286 Lp Mellunmäki (disabled),1021385210,"4286 Lp Mellunmäki,  30062 leikkipuisto",property_main_meter_not_individual_building
+4290 Tiilimäen väestönsuoja,,"4290 Tiilimäki väestönsuoja/PO, 8997 väestönsuoja",property_main_meter_not_individual_building
+4291 Pihlajamäen ala-aste,101456974L,"4291 Pihlajamäen ala-aste, 16983 koulurakennus",property_main_meter_not_individual_building
+4294 Grundskolan Norsen Cygnaeus-enheten,1030850141,"4294 Grundskolan Norsen Cygnaeus-enheten, 1091 koulurakennus",property_main_meter_not_individual_building
+4296 Munkkivuoren ala-aste,103460691M,"4296 Munkkivuoren ala-aste, 9356 sivurakennus",property_main_meter_not_individual_building
+4296 Munkkivuoren ala-aste,103460692N,"4296 Munkkivuoren ala-aste, 9357 koulurakennus",property_main_meter_not_individual_building
+4296 Munkkivuoren ala-aste,103460693P,"4296 Munkkivuoren ala-aste, 9358 koulurakennus",property_main_meter_not_individual_building
+4297 Vallilan terveysasema,1032731564,"4297 Vallilan terveysasema, 4905 terveyskeskus",property_main_meter_not_individual_building
+4298 Pasilan kirjasto,1032670793,"4298 Pasilan kirjasto, 4001 kirjasto",property_main_meter_not_individual_building
+4299 Lpk Nalle,102166288P,"4299 Lpk Nalle, 32320 lastenpäiväkoti",property_main_meter_not_individual_building
+4301 Malmin vastaanotto,101476040M,"4301 Malmin vastaanotto, 17160 Rak B",property_main_meter_not_individual_building
+4301 Malmin vastaanotto,101476041N,"4301 Malmin vastaanotto, 17161 Pirilä, Kulmala",property_main_meter_not_individual_building
+4301 Malmin vastaanotto,101476042P,"4301 Malmin vastaanotto, 17162 Riihelä",property_main_meter_not_individual_building
+4301 Malmin vastaanotto,101476043R,"4301 Malmin vastaanotto, 17163 Riihelä hallinto",property_main_meter_not_individual_building
+4301 Malmin vastaanotto,101476044S,"4301 Malmin vastaanotto, 17164 talousrakennus 005",property_main_meter_not_individual_building
+4303 Kontulan ala-asteen koulu,101681672X,"4303 Kontulan ala-asteen koulu, 30065 koulurakennus 1",property_main_meter_not_individual_building
+4303 Kontulan ala-asteen koulu,101681673Y,"4303 Kontulan ala-asteen koulu, 30066 koulurakennus 2",property_main_meter_not_individual_building
+4303 Kontulan ala-asteen koulu,1016816751,"4303 Kontulan ala-asteen koulu,  30067 kouluviipale 004",property_main_meter_not_individual_building
+4303 Kontulan ala-asteen koulu,1016816762,"4303 Kontulan ala-asteen koulu,  61517 kouluviipale 003",property_main_meter_not_individual_building
+4304 Lpk Havukka,102944146W,"4304 Lpk Havukka,  14295 lastenpäiväkoti",property_main_meter_not_individual_building
+"4305 Porolahden pk (ala-aste), kirjasto, hammash.",101858895T,"4305 Porolahden pk (ala-aste) ,kirjasto, hammash., 26311 koulurakennus",property_main_meter_not_individual_building
+"4305 Porolahden pk (ala-aste), kirjasto, hammash.",101858896U,"4305 Porolahden pk (ala-aste) ,kirjasto, hammash., 26312 kirjasto",property_main_meter_not_individual_building
+4307 Lp Rudolf,102297933A,"4307 Lp Rudolf, 40331 lastenpäiväkoti",property_main_meter_not_individual_building
+4308 Mellunmäen ala-aste,1017967183,"4308 Mellunmäen ala-aste, 31398 laajennusosa",property_main_meter_not_individual_building
+4308 Mellunmäen ala-aste,1017967194,"4308 Mellunmäen ala-aste, 31399 koulurakennus",property_main_meter_not_individual_building
+4308 Mellunmäen ala-aste,1017967205,"4308 Mellunmäen ala-aste, 31400 neuvola",property_main_meter_not_individual_building
+4309 Kannelmäen peruskoulu/Runonlaulajantie 40,100885438Y,"4309 Kannelmäen peruskoulu/Runonlaulajantie 40, 34972 koulurakennus",property_main_meter_not_individual_building
+4309 Kannelmäen peruskoulu/Runonlaulajantie 40,1035344200,"64052 Paviljonki 002, 64052 Adapteo",property_main_meter_not_individual_building
+4310 Lpk Puotila,101992902L,"4310 Lpk Puotila, 28004 lastenpäiväkoti",property_main_meter_not_individual_building
+4311 Vartiokylän yläaste,1019929217,"4311 Vartiokylän yläaste, 28016 koulurakennus 001",property_main_meter_not_individual_building
+4311 Vartiokylän yläaste,1019929228,"4311 Vartiokylän yläaste, 28017 koulurakennus 002",property_main_meter_not_individual_building
+4312 Lpk Saana,101796743W,"4312 Lpk Saana, 31418 lastenpäiväkoti",property_main_meter_not_individual_building
+"4314 Päiväkoti Kotikallio, Ryhmäperhepäiväkoti Kummeli ja Vallilan ala-aste(Hermanni)",1032447936,"4314 Lpk Kotikallio, Rppk ja Vallian a-a, 4551 lastenpäiväkoti",property_main_meter_not_individual_building
+4315 Lpk Sakara,101691492P,"4315 Lpk Sakara, 30169 lastenpäiväkoti",property_main_meter_not_individual_building
+4315 Lpk Sakara,101691493R,"4315 Lpk Sakara, 30170 varastorakennus",property_main_meter_not_individual_building
+4316 Vesalan ala-aste (disabled),101691494S,"4316 Vesalan ala-aste,  30171 koulurakennus",property_main_meter_not_individual_building
+4316 Vesalan ala-aste (disabled),101691495T,"4316 Vesalan ala-aste,  30172 neuvolarakennus",property_main_meter_not_individual_building
+4316 Vesalan ala-aste (disabled),1024900942,"4316 Vesalan ala-aste,  60850 Tilaelementti 1",property_main_meter_not_individual_building
+4317 Vesalan peruskoulu,101691498W,"4317 Vesalan peruskoulu, 30175 koulurakennus",property_main_meter_not_individual_building
+4317 Vesalan peruskoulu,1024900953,"4317 Vesalan peruskoulu,  60851 Tilaelementti 1",property_main_meter_not_individual_building
+4317 Vesalan peruskoulu,1024900964,"4317 Vesalan peruskoulu,  60852 Tilaelementti 2",property_main_meter_not_individual_building
+4318 Leikkipuisto Salpausselkä,100202972X,"4318 Lp Salpausselkä, 38519 leikkipuisto",property_main_meter_not_individual_building
+"4319 Lpk ja Lp Santahamina, ala-aste",100203002W,"4319 Lpk ja Lp Santahamina, ala-aste, 38540 koulurak A",property_main_meter_not_individual_building
+"4319 Lpk ja Lp Santahamina, ala-aste",100212946N,"4319 Lpk ja Lp Santahamina, ala-aste, 38664 lastenpäiväkoti",property_main_meter_not_individual_building
+4320 Crusellin peruskoulu,103295026L,"4320 Ruoholahden ala-aste, 4304 koulurakennus",property_main_meter_not_individual_building
+4321 Lpk Sarvasto (disabled),1021854029,"4321 Lpk Sarvasto,  32548 lastenpäiväkoti",property_main_meter_not_individual_building
+4324 Lpk Kaartintorppa,1034555560,"4324 Lpk Kaartintorppa, 37806 lastenpäiväkoti",property_main_meter_not_individual_building
+4324 Lpk Kaartintorppa,1034555571,"4324 Lpk Kaartintorppa, 37813 lastenpäiväkoti",property_main_meter_not_individual_building
+4325 Lpk Savela,101447169A,"4325 Lpk Savela, 16845 lastenpäiväkoti",property_main_meter_not_individual_building
+4326 Pasilan peruskoulu/Savonkatu 2,103190186N,"4326 Pasilan peruskoulu/Savonkatu 2, 2710 koulurakennus",property_main_meter_not_individual_building
+4328 HYKS Psykiatriakeskus,103020671E,"4328 HYKS Psykiatriakeskus, 3184 Rak32",property_main_meter_not_individual_building
+4328 HYKS Psykiatriakeskus,103020674J,"4328 HYKS Psykiatriakeskus, 3187 Rak 1",property_main_meter_not_individual_building
+4328 HYKS Psykiatriakeskus,103020680R,"4328 HYKS Psykiatriakeskus, 3193 Rak 5",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020672F,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3185 Rak 25-27",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020673H,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3186 Rak 9, Lpk Kivelä",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020675K,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3188 Rak 12",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020676L,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3189 Rak 14",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020677M,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3190 Rak 3",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020678N,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3191 Rak 8, Lpk Vaahtera",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020679P,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3192 Rak 10",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020682T,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3195 Rak 6",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020683U,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera, 3196 Rak 2",property_main_meter_not_individual_building
+"4329 Kivelän seniorikeskus, Päiväkoti Kivelä, Päiväkoti Vaahtera",103020684V,"4329 Kivelän vanhustenkeskus, Lpk Kivelä, Lpk Vaahtera,  3197 Rak 4",property_main_meter_not_individual_building
+4332 Lpk Satama,101868599U,"4332 Lpk Satama, 26475 lastenpäiväkoti",property_main_meter_not_individual_building
+4333 Kruununhaan yläasteen koulu,1030272035,"4333 Kruununhaan yläasteen koulu, 234 koulurakennus",property_main_meter_not_individual_building
+4335 Sofialehdon osastot,102154235W,"4335 Sofialehdon osastot, 5425 Rak A",property_main_meter_not_individual_building
+4335 Sofialehdon osastot,103309568P,"4335 Sofialehdon osastot, 5426 Rak B",property_main_meter_not_individual_building
+4336 Lpk Vanhainen,100895286M,"4336 Lpk Vanhainen,  11779 lastenpäiväkoti",property_main_meter_not_individual_building
+4336 Lpk Vanhainen,100895287N,"4336 Lpk Vanhainen,  11780 lastenpäiväkoti",property_main_meter_not_individual_building
+4337 Hoplaxskolan (Solnantie 18-20),1034556246,"4337 Hoplaxskolan/Solnantie 18-20, 8960 koulurakennus",property_main_meter_not_individual_building
+"4338 Jakomäen Sydän Kankarepuiston peruskoulu, Uimahalli, päiväkoti, lp & nuorisotalo",103149692D,"4338 Jakomäen Sydän, Kankarepuiston pk/lpk/lp ja nt",property_main_meter_not_individual_building
+4339 Hoplaxskolan/Sorolantie 2,,"4339 Hoplaxskolan/Sorolantie 2, 12511 päivkotirakennus",property_main_meter_not_individual_building
+4339 Hoplaxskolan/Sorolantie 2,100943376X,"4339 Hoplaxskolan/Sorolantie 2, 12508 sivurakennus",property_main_meter_not_individual_building
+4339 Hoplaxskolan/Sorolantie 2,1009433780,"4339 Hoplaxskolan/Sorolantie 2, 12510 päärakennus",property_main_meter_not_individual_building
+4342 Zacharias Topeliusskolan,103229085F,"4342 Zacharias Topeliusskolan, 3406 koulurakennus",property_main_meter_not_individual_building
+4345 Strömberginpuiston väestönsuoja,,"4345 Strömberginpuisto väestönsuoja/PO, 38864 väestönsuoja",property_main_meter_not_individual_building
+4347 Lp Strömberg,100222808T,"4347 Lp Strömberg, 38875 leikkipuisto",property_main_meter_not_individual_building
+4347 Lp Strömberg,1002228184,"4347 Lp Strömberg, 42228 leikkipuisto",property_main_meter_not_individual_building
+4351 Brändö ls / gymnasium,,"4351 Brändö ls / gymnasium, 999730 koulun laajennusosa",property_main_meter_not_individual_building
+4351 Brändö ls / gymnasium,103206960S,"4351 Brändö ls / gymnasium, 25768 koulurakennus",property_main_meter_not_individual_building
+4354 Suursuon virastotalo (suvi),1034341737,"4354 Suursuon virastotalo (suvi), 7870 virastotalo",property_main_meter_not_individual_building
+4355 Suursuon sairaala ja Maunulan terveysasema,1034341715,"4355 Suursuon sairaala ja Maunulan terveysasema, 7868 Suursuon sairaala",property_main_meter_not_individual_building
+4355 Suursuon sairaala ja Maunulan terveysasema,1034341726,"4355 Suursuon sairaala ja Maunulan terveysasema, 7869 Maunulan terveysasema",property_main_meter_not_individual_building
+4356 Suutarilan terveyskeskus,102183948C,"4356 Suutarilan terveyskeskus, 21718 terveyskeskus",property_main_meter_not_individual_building
+4357 Lpk Suvi (disabled),1015043318,"4357 Lpk Suvi,  17633 lastenpäiväkoti",property_main_meter_not_individual_building
+4359 Lpk Floora ja paviljonki (Vaahterakylä),103282603V,"4359 Lpk Floora ja paviljonki (Vaahterakylä), 5061 Lpk Floora",property_main_meter_not_individual_building
+4360 Lpk Särki (disabled),1007531708,"4360 Lpk Särki,  10140 lastenpäiväkoti",property_main_meter_not_individual_building
+4361 Päiväkoti Sinivuori,1031463664,"4361 Lpk Sinivuori, 16471 lastenpäiväkoti",property_main_meter_not_individual_building
+4362 Lauttasaaren terveyskeskus,1007241194,"4362 Lauttasaaren terveyskeskus, 9728 terveyskeskus",property_main_meter_not_individual_building
+"4364 Päiväkoti Takatasku, Monitoimitalo Takatasku",101504346R,"4364 Monitoimitalo Takatasku, 17647 monitoimitalo",property_main_meter_not_individual_building
+4365 Strömbergin ala-aste,1016525085,"4365 Strömbergin ala-aste, 29622 koulurakennus",property_main_meter_not_individual_building
+4365 Strömbergin ala-aste,1016525096,"4365 Strömbergin ala-aste, 29623 lastenpäiväkoti",property_main_meter_not_individual_building
+4366 Drumsö lågstadieskola,100743320H,"4366 Drumsö lågstadieskola, 10100 koulurakennus 1",property_main_meter_not_individual_building
+"4367 Talttakuja 4, Stara toimipiste",,"4367 Talttakuja 4, Stara toimipiste, 37057 ajoneuvosuoja",property_main_meter_not_individual_building
+"4367 Talttakuja 4, Stara toimipiste",,"4367 Talttakuja 4, Stara toimipiste, 37058 varastorakennus",property_main_meter_not_individual_building
+"4367 Talttakuja 4, Stara toimipiste",,"4367 Talttakuja 4, Stara toimipiste, 51544 parakki",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 999562 Rak 9, Happikeskus",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",1015042997,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 17605 Rak 4",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",1015043008,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 17606 Rak 11",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",101504302A,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 17608 Rak 5, Nuorisotalo",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",101504304C,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 56402 Rak 3",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",101504305D,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 56401 Rak 1",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",101504308H,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 17612 Rak 18",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",101504309J,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 17613 Rak 19, Terveysasema",property_main_meter_not_individual_building
+"4370 Malmin päivystyssairaala, Malmin nuorisotalo",101504311L,"4370 Malmin päivystyssairaala, Malmin nuorisotalo, 52088 Rak 6, Tekninen tila",property_main_meter_not_individual_building
+4371 Pasilan pk/Alppilan lukio/Tammisaarenkatu 2,103190151J,"4371 Pasilan pk/Alppilan lukio/Tammisaarenkatu 2, 2677 koulu",property_main_meter_not_individual_building
+4372 Tehtaankadun ala-aste,103103859X,"4372 Tehtaankadun ala-aste, 1420 koulurakennus",property_main_meter_not_individual_building
+4373 Oulunkylän ala-aste (Teinintie) ja Päiväkoti Kulkuri,,"4373 Oulunkylän ala-aste,  999728 laajennusosa",property_main_meter_not_individual_building
+4373 Oulunkylän ala-aste (Teinintie) ja Päiväkoti Kulkuri,103383752R,"4373 Oulunkylän ala-aste, 6806 päärakennus",property_main_meter_not_individual_building
+4373 Oulunkylän ala-aste (Teinintie) ja Päiväkoti Kulkuri,103383753S,"4373 Oulunkylän ala-aste,  6807 kouluviipale",property_main_meter_not_individual_building
+4373 Oulunkylän ala-aste (Teinintie) ja Päiväkoti Kulkuri,1035788762,"4373 Oulunkylän ala-aste,  64914 määräaikainen parakki",property_main_meter_not_individual_building
+4374 Lpk Norppa,1033962220,"4374 Lpk Norppa, 7065 lastenpäiväkoti",property_main_meter_not_individual_building
+4377 Lp Tervapääsky (disabled),1021648710,"4377 Lp Tervapääsky,  18417 leikkipuisto",property_main_meter_not_individual_building
+4378 Lpk Tilhi,102338435U,"4378 Lpk Tilhi, 20157 lastenpäiväkoti",property_main_meter_not_individual_building
+"4379 Pikku-Huopalahden ala-aste, Lpk Purje",103266948V,"4379 Pikku-Huopalahden ala-aste, Lpk Purje, 3881 koulurakennus",property_main_meter_not_individual_building
+4380 Pohjois-Haagan ala-aste,103448380H,"4380 Pohjois-Haagan ala-aste, 8441 koulurakennus",property_main_meter_not_individual_building
+4381 Tölö gymnasium,103219286C,"4381 Tölö gymnasium, 3181 koulurakennus",property_main_meter_not_individual_building
+4381 Tölö gymnasium,103219287D,"4381 Tölö gymnasium, 49914 kulttuuritalo",property_main_meter_not_individual_building
+4382 Töölön kirjasto,103219335Y,"4382 Töölön kirjasto, 3239 kirjasto",property_main_meter_not_individual_building
+4383 Helsingin kuvataidelukio,103151924D,"4383 Helsingin kuvataidelukio, 2090 koulurakennus",property_main_meter_not_individual_building
+4385 Lp Trumpetti (disabled),100144803H,"4385 Lp Trumpetti,  34631 leikkipuisto",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992811N,"4390 Tulppakuja 3 / Holkkitie 5,  27930 Rak 009 monitoimitalo",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992812P,"4390 Tulppakuja 3 / Holkkitie 5, 27931 Rak 011, toimisto",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992813R,"4390 Tulppakuja 3 / Holkkitie 5,  27932 Rak 012 kulkuneuvosuoja",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992814S,"4390 Tulppakuja 3 / Holkkitie 5,  27933 Rak 013 ajoneuvosuoja",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992815T,"4390 Tulppakuja 3 / Holkkitie 5,  27934 Rak 014 Avokatos",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992816U,"4390 Tulppakuja 3 / Holkkitie 5,  27935 Rak 015 Avokatos",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992817V,"4390 Tulppakuja 3 / Holkkitie 5,  27936 Rak 016 varasto",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992818W,"4390 Tulppakuja 3 / Holkkitie 5,  27937 Rak 017 ajoneuvosuoja",property_main_meter_not_individual_building
+"4390 Elmu ry, Tulppakuja 4",101992819X,"4390 Tulppakuja 3 / Holkkitie 5,  43078 Rak 018 ajoneuvosuoja",property_main_meter_not_individual_building
+"4391 Pihkapuiston a-a,Lpk ja Lp Kaunokki",,"4391 Pihkapuiston a-a,Lpk ja Lp Kaunokki, 999721 varastorakennus",property_main_meter_not_individual_building
+"4391 Pihkapuiston a-a,Lpk ja Lp Kaunokki",,"4391 Pihkapuiston a-a,Lpk ja Lp Kaunokki, 999722 laajennusosa",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,102307607C,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40622 012 kuivuri",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,102307621U,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40636 tr 999",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,1023076315,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40646 042 työkeskus/ajoneuvosuo",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,1023076326,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40647 043 työkeskus/korj.",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,1023076337,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40648 044 tsto/sos.tila",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,1023076348,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40649 045 Lämpökeskuksen hakevarasto",property_main_meter_not_individual_building
+4392 Tuomarinkylän kartano/Stara/PO,102307641F,"4392 Strandmaninkuja 1, Stara Tuomarinkylän kartano, 40656 071 hallintorakennus",property_main_meter_not_individual_building
+4394 Vesala väestönsuoja,102119511S,"4394 Vesala väestönsuoja, 31733 väestönsuoja",property_main_meter_not_individual_building
+4397 Tähtitorninvuoren väestönsuojat 1-2,,"4397 Tähtitorni 1 & 2 väestönsuoja/PO, 1303 Tähtitorni 1",property_main_meter_not_individual_building
+4397 Tähtitorninvuoren väestönsuojat 1-2,,"4397 Tähtitorni 1 & 2 väestönsuoja/PO, 1306 Tähtitorni 2",property_main_meter_not_individual_building
+4398 Lpk Kaskisavu,102298542Y,"4398 Lpk Kaskisavu, 23149 lastenpäiväkoti",property_main_meter_not_individual_building
+4399 Suutarinkylän peruskoulu (Töyrynummentie) / Päiväkoti Kaskisavun eskariryhmä,1022985817,"4399 Suutarinkylän peruskoulu/Töyrynummentie 8, 23186 koulurakennus",property_main_meter_not_individual_building
+4400 Töölön ala-aste,1032193149,"4400 Töölön ala-aste, 3218 opetus 2",property_main_meter_not_individual_building
+4400 Töölön ala-aste,103219316B,"4400 Töölön ala-aste, 3220 talousrakennus",property_main_meter_not_individual_building
+"4402 Lpk Piltti, Dh Pilten",102138635N,"4402 Lpk Piltti, Dh Pilten, 32005 lastenpäiväkoti",property_main_meter_not_individual_building
+4403 Hyvösen lastenkoti (Unikkopolku 4),101437661L,"4403 Hyvösen lastenkoti (Unikkopolku 4), 16690 lastenpäiväkoti",property_main_meter_not_individual_building
+4404 Leikkipuisto Unikko,,"4404 Lp Unikko, 37158 leikkipuisto",property_main_meter_not_individual_building
+4404 Leikkipuisto Unikko,,"4404 Lp Unikko, 999719 varastorakennus",property_main_meter_not_individual_building
+4405 Grundskolan Norsen,103046322W,"4405 Grundskolan Norsen, 523 koulurakennus",property_main_meter_not_individual_building
+4406 Käpylän peruskoulu/Untamo 001/Väinölä 002,103334279U,"4406 Käpylän peruskoulu/Untamo 001/Väinölä 002, 5799 Untamo 001",property_main_meter_not_individual_building
+4406 Käpylän peruskoulu/Untamo 001/Väinölä 002,103334280V,"4406 Käpylän peruskoulu/Untamo 001/Väinölä 002, 5800 Väinölä 002",property_main_meter_not_individual_building
+4407 Lpk Strömsinlahti,1018685464,"4407 Lpk Strömsinlahti, 26425 lastenpäiväkoti",property_main_meter_not_individual_building
+4411 Lp Iso-Antti,101632936T,"4411 Lp Iso-Antti, 49613 leikkipuisto",property_main_meter_not_individual_building
+4422 Tapanilan ala-aste,102367909L,"4422 Tapanilan ala-aste/Veljestenp. 2, 20521 Rak A",property_main_meter_not_individual_building
+4422 Tapanilan ala-aste,102367910M,"4422 Tapanilan ala-aste/Veljestenp. 2, 20522 Rak B",property_main_meter_not_individual_building
+4425 Lpk Karavaani/Vuosaaren pk,1022716416,"4425 Lpk Karavaani/Vuosaaren pk, 33388 koulurakennus",property_main_meter_not_individual_building
+4425 Lpk Karavaani/Vuosaaren pk,1022716438,"4425 Lpk Karavaani/Vuosaaren pk, 48756 kouluviipale",property_main_meter_not_individual_building
+4427 Lpk Pelimanni/Vetelintie 4 (disabloitu),100905178R,"4427 Lpk Pelimanni/Vetelintie 4, 11991 lastenpäiväkoti",property_main_meter_not_individual_building
+4428 Päiväkoti Vihtori,103159314T,"4428 Lpk Vihtori, 25285 lastenpäiväkoti",property_main_meter_not_individual_building
+4430 Lpk Viikinki,102079290A,"4430 Lpk Viikinki, 28929 lastenpäiväkoti",property_main_meter_not_individual_building
+"4431 Pitäjänmäen peruskoulu ja nuorisotalo, kirjasto",101662480U,"4431 Pitäjänmäen peruskoulu ja nuorisotalo, kirjasto, 29803 ala-aste",property_main_meter_not_individual_building
+"4431 Pitäjänmäen peruskoulu ja nuorisotalo, kirjasto",101662481V,"4431 Pitäjänmäen peruskoulu ja nuorisotalo, kirjasto, 29804 yläaste,Nuta, kirj.",property_main_meter_not_individual_building
+4433 Lpk Viskuri,102176481H,"4433 Lpk Viskuri, 18191 lastenpäiväkoti",property_main_meter_not_individual_building
+4433 Lpk Viskuri,102176482J,"4433 Lpk Viskuri, 18192 lastenpäiväkoti",property_main_meter_not_individual_building
+4434 Lpk Roihuvuori,101868476V,"4434 Lpk Roihuvuori, 26360 lastenpäiväkoti",property_main_meter_not_individual_building
+4435 Roihuvuoren ala-aste.,101868473S,"4435 Roihuvuoren ala-aste., 26357 koulurakennus",property_main_meter_not_individual_building
+4438 Vuosaaren lukio,1023286750,"4438 Vuosaaren lukio, 34036 koulurakennus",property_main_meter_not_individual_building
+4439 Tyynelän toimintakeskus,103199861S,"4439 Tyynelän toimintakeskus, 2924 toimintakeskus",property_main_meter_not_individual_building
+"4441 Wäinö Aaltosen tie 7, pientalo (disabled)",100182939P,"4441 Wäinö Aaltosen tie 7, pientalo,  35575 päärakennus",property_main_meter_not_individual_building
+4443 Paloheinän ala-aste ja Lp Soihtu,102992504U,"4443 Paloheinän ala-aste ja Lp Soihtu, 14899 koulurakennus ja Lp Soihtu",property_main_meter_not_individual_building
+4443 Paloheinän ala-aste ja Lp Soihtu,102992505V,"4443 Paloheinän ala-aste ja Lp Soihtu, 14900 laajennusosa",property_main_meter_not_individual_building
+4444 Lpk Valkea,1030118286,"4444 Lpk Valkea, 15174 lastenpäiväkoti",property_main_meter_not_individual_building
+4445 Lpk Kotitorppa (disabloitu),1030791008,"4445 Lpk Kotitorppa,  15972 lastenpäiväkoti",property_main_meter_not_individual_building
+4446 Torpparinmäen peruskoulu,103079149U,"4446 Torpparinmäen peruskoulu, 16018 koulurakennus",property_main_meter_not_individual_building
+4447 Myllypuron peruskoulu/Yläkivenrinne 4,101983670T,"4447 Myllypuron peruskoulu/Yläkivenrinne 4, 27851 koulurakennus 001",property_main_meter_not_individual_building
+4447 Myllypuron peruskoulu/Yläkivenrinne 4,101983671U,"4447 Myllypuron peruskoulu/Yläkivenrinne 4,  27852 koulurakennus 002",property_main_meter_not_individual_building
+"4448 Myllypuron peruskoulu, Lpk, Lp ja NT, Yläkivenr. 6",101632940X,"4448 Myllypuron peruskoulu, Lpk, Lp ja NT, Yläkivenr. 6, 26906 leikkipuisto",property_main_meter_not_individual_building
+"4448 Myllypuron peruskoulu, Lpk, Lp ja NT, Yläkivenr. 6",101983673W,"4448 Myllypuron peruskoulu, Lpk, Lp ja NT, Yläkivenr. 6, 27854 koulurakennus",property_main_meter_not_individual_building
+4449 Myllypuro väestönsuoja,101632939W,"4449 Myllypuro väestönsuoja, 26905 väestönsuoja",property_main_meter_not_individual_building
+4450 Yrjönkadun uimahalli,103056009C,"4450 Yrjönkadun uimahalli, 582 uimahalli",property_main_meter_not_individual_building
+4451 Lpk Karhi,100772617K,"4451 Lpk Karhi, 10405 lastenpäiväkoti",property_main_meter_not_individual_building
+4452 Leikkipuisto Kimmo,100191309P,"4452 Lp Kimmo, 35845 leikkipuisto",property_main_meter_not_individual_building
+4453 Haagan pelastusasema,,"4453 Haagan pelastusasema/PO, 42046 alitalo",property_main_meter_not_individual_building
+4453 Haagan pelastusasema,,"4453 Haagan pelastusasema/PO, 42047 pelastusasema",property_main_meter_not_individual_building
+"4455 Itä-Pakilan ala-aste, viipale",1026042993,"4455 Itä-Pakilan ala-aste, viipale,  12963 019 viipalekoulu",property_main_meter_not_individual_building
+4458 Kastelholmantie väestönsuoja,1023359943,"4458 Kastelholmantie väestönsuoja, 41188 väestönsuoja",property_main_meter_not_individual_building
+4459 Klaarantien väestönsuoja,,"4459 Klaarantie väestönsuoja, 36958 väestönsuoja",property_main_meter_not_individual_building
+4465 Laakson väestönsuoja,102384061M,"4465 Laakso väestönsuoja, 42051 väestönsuoja",property_main_meter_not_individual_building
+4466 Lp Munkki,100714115D,"4466 Lp Munkki, 8882 leikkipuisto",property_main_meter_not_individual_building
+4467 Munkkiniemen puisto väestönsuoja,100714114C,"4467 Munkkiniemen puisto väestönsuoja, 8881 väestönsuoja",property_main_meter_not_individual_building
+4468 Lp Tullinpuomi,102384059K,"4468 Lp Tullinpuomi, 42049 varastorakennus",property_main_meter_not_individual_building
+4468 Lp Tullinpuomi,102384063P,"4468 Lp Tullinpuomi, 49016 leikkipuisto",property_main_meter_not_individual_building
+4469 Lpk Myllytonttu ja Lp Mustapuro,102335989X,"4469 Lpk Myllytonttu ja Lp Mustapuro, 41182 lastenpäiväkoti",property_main_meter_not_individual_building
+4470 Lp Mäkitorppa,103285178X,"4470 Lp Mäkitorppa, 62889 Lp Mäkitorppa rak 004",property_main_meter_not_individual_building
+4471 Lp Nuoli,100222825B,"4471 Lp Nuoli, 38951 leikkipuisto",property_main_meter_not_individual_building
+4475 Lpk Lemmikki,1009433558,"4475 Lpk Lemmikki, 12488 lastenpäiväkoti",property_main_meter_not_individual_building
+4476 Lp Seppä (disabled),103093998U,"4476 Lp Seppä,  959 leikkipuisto",property_main_meter_not_individual_building
+4477 Lp Ulvila,100714119J,"4477 Lp Ulvila, 8891 leikkipuisto",property_main_meter_not_individual_building
+4479 Kaupunginteatteri,103161301W,"4479 Kaupunginteatteri, 2298 kaupunginteatteri",property_main_meter_not_individual_building
+4480 Lpk ja Lp Tuorinniemi,100173136F,"4480 Lpk ja Lp Tuorinniemi, 46617 lpk rakennus",property_main_meter_not_individual_building
+4481 Lpk Siima,100095570B,"4481 Lpk Siima, 34261 lastenpäiväkoti",property_main_meter_not_individual_building
+4482 Särkiniemen puisto/PO (disabled),,"4482 Särkiniemen puisto/PO, 999708 var 999",property_main_meter_not_individual_building
+4482 Särkiniemen puisto/PO (disabled),100267948X,"4482 Särkiniemen puisto/PO, 36873 ar 001",property_main_meter_not_individual_building
+4482 Särkiniemen puisto/PO (disabled),100267949Y,"4482 Särkiniemen puisto/PO, 36874 tr 015",property_main_meter_not_individual_building
+4484 Herttoniemen vastaanotto,103207059Y,"4484 Herttoniemen vastaanotto, 25845 perhetukikeskus",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,,"4486 Lapinlahden sairaala, 999705 998 Vaja 2",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,,"4486 Lapinlahden sairaala, 999707 997 Varasto",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320880L,"4486 Lapinlahden sairaala, 40778 240 Venetsia",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320881M,"4486 Lapinlahden sairaala, 40779 241 Terapiatalo",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320882N,"4486 Lapinlahden sairaala, 40780 242 Päärakennus",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320883P,"4486 Lapinlahden sairaala, 40781 243 Maavarasto",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320884R,"4486 Lapinlahden sairaala, 40782 244 Lämpökeskus",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320885S,"4486 Lapinlahden sairaala, 40783 245 Maakellari",property_main_meter_not_individual_building
+4486 Lapinlahden sairaala,103320887U,"4486 Lapinlahden sairaala, 57412 355 Omenapuu",property_main_meter_not_individual_building
+4489 Lpk The Little English Kindergarten Eläintarha,103276364L,"4489 Lpk The Little English Kindergarten Eläintarha, 4068 Kindergarten Eläintarha",property_main_meter_not_individual_building
+4490 Herttoniemenrannan ala-aste,101878182Y,"4490 Herttoniemenrannan ala-aste, 43206 koulurakennus",property_main_meter_not_individual_building
+4491 Palvelutalo Kivitasku,101701152A,"4491 Palvelutalo Kivitasku, 42840 Terveyskeskus",property_main_meter_not_individual_building
+4492 Lpk Ruusu,100714121L,44466 päiväkotirakennus,property_main_meter_not_individual_building
+4495 Lpk Ranta,101878147U,"4495 Lpk Ranta, 43222 lastenpäiväkoti",property_main_meter_not_individual_building
+4497 Agroksenmäki väestönsuoja (disabled),1032447604,"4497 Agroksenmäki väestönsuoja, 44584 väestönsuoja",property_main_meter_not_individual_building
+4499 Lpk Kamomilla,1031170426,"4499 Lpk Kamomilla, 45644 lastenpäiväkoti",property_main_meter_not_individual_building
+4502 Solakallionkuja 3 (disabled),1009830591,"4502 Solakallionkuja 3, 12983 perheryhmäkoti",property_main_meter_not_individual_building
+"4504 Poikkilaakson ala-aste, Lpk Poikkilaakso",1022523552,"4504 Poikkilaakson ala-aste, Lpk Poikkilaakso, 46004 koulurakennus",property_main_meter_not_individual_building
+4507 Aurinkolahden pk/Lpk Auringonpilkku,100115602J,"4507 Aurinkolahden pk/Lpk Auringonpilkku, 45914 koulurakennus",property_main_meter_not_individual_building
+4509 Lpk Porslahti,100105538W,"4509 Lpk Porslahti, 46566 lastenpäiväkoti",property_main_meter_not_individual_building
+"4511 Lpk Kajuutta, Perhetalo Kajuutta",,"4511 Lpk Kajuutta, Perhetalo Kajuutta, 42437 lastenpäiväkoti",property_main_meter_not_individual_building
+4512 Korttelitalo Ruuti,102119416P,"4512 Korttelitalo Ruuti, 45897 korttelitalo",property_main_meter_not_individual_building
+4513 Aurinkolahden peruskoulu,100115598D,"4513 Aurinkolahden peruskoulu, 46259 koulurakennus",property_main_meter_not_individual_building
+4515 Lpk Auringonkukka,1031171290,"4515 Lpk Auringonkukka, 47380 lastenpäiväkoti",property_main_meter_not_individual_building
+4516 Lpk Mestari,101632997S,"4516 Lpk Mestari, 46591 lastenpäiväkoti",property_main_meter_not_individual_building
+4517 Leikkipuisto Kurranummi,1021648732,"4517 Lp Kurranummi, 47354 leikkipuisto",property_main_meter_not_individual_building
+"4518 Runeberginkatu 4cA, Stara Kampin luola",1032092687,"4518 Runeberginkatu 4cA, Stara Kampin luola, 46679 Stara tukikohta",property_main_meter_not_individual_building
+4519 Lpk Merituuli,101878193A,"4519 Lpk Merituuli, 45670 lastenpäiväkoti",property_main_meter_not_individual_building
+4520 Mellunkylän pelastusasema,,"4520 Mellunkylän pelastusasema, 46178 pelastusasema",property_main_meter_not_individual_building
+4520 Mellunkylän pelastusasema,,"4520 Mellunkylän pelastusasema, 46179 sivurakennus",property_main_meter_not_individual_building
+4521 Tammisalon korttelitalo/Lpk Tammisalo/koulu,101907617F,"4521 Tammisalon korttelitalo/Lpk Tammisalo/koulu, 47437 korttelitalo",property_main_meter_not_individual_building
+4522 Onnentie 13 (disabled),103349674E,"4522 Onnentie 13, 6054 perhekoti",property_main_meter_not_individual_building
+4525 Lpk Leipuri,101983636P,"4525 Lpk Leipuri, 47568 lastenpäiväkoti",property_main_meter_not_individual_building
+4526 Lp Viikkari,102354709T,"4526 Lp Viikkari, 47310 leikkipuisto",property_main_meter_not_individual_building
+4527 Merihaan väestönsuoja,1031710081,"4527 Merihaan väestönsuoja, 47293 väestönsuoja",property_main_meter_not_individual_building
+4528 Lp Asukaspuisto Etupelto,1019946511,"4528 Lp Asukaspuisto Etupelto, 47696 leikkipuisto",property_main_meter_not_individual_building
+4530 Haagan peruskoulu/Päiväkoti Haagan eskarit,1034342324,"4530 Haagan peruskoulu, 7923 koulurakennus",property_main_meter_not_individual_building
+4532 Lpk Kivilinna,1017012040,"4532 Lpk Kivilinna, 30311 lastenpäiväkoti",property_main_meter_not_individual_building
+4532 Lpk Kivilinna,1017012051,"4532 Lpk Kivilinna, 30312 lastenpäiväkoti",property_main_meter_not_individual_building
+"4533 Latokartanon peruskoulu, Lpk Leskenlehti",103136894K,"4533 Latokartanon peruskoulu, Lpk Leskenlehti, 47779 korttelitalo",property_main_meter_not_individual_building
+4534 Lp Mustakivi,102364530L,"4534 Lp Mustakivi, 41673 leikkipuisto",property_main_meter_not_individual_building
+"4536 Hakamäenkuja 4, Stara toimipiste",1032669852,"4536 Hakamäenkuja 4, Stara toimipiste, 42089 varastorakennus",property_main_meter_not_individual_building
+"4536 Hakamäenkuja 4, Stara toimipiste",1032669874,"4536 Hakamäenkuja 4, Stara toimipiste, 50573 toimistorakennus",property_main_meter_not_individual_building
+4537 Hiidenkiven peruskoulu,102108629R,"4537 Hiidenkiven peruskoulu, 48257 koulurakennus",property_main_meter_not_individual_building
+4539 Lp Kipinäpuisto,100173147U,"4539 Lp Kipinäpuisto, 35299 leikkipuisto",property_main_meter_not_individual_building
+4541 Finlandia-talo,1032092665,"4541 Finlandia-talo, 3034 Finlandia-talo",property_main_meter_not_individual_building
+4543 Naulakallion väestönsuoja,1019759260,"4543 Naulakallion väestönsuoja, 37679 väestönsuoja",property_main_meter_not_individual_building
+4544 Santahaminan öljyntorjuntavarikko,,"4544 Santahaminan öljyntorjuntavarikko/PO, 49871 varikkorakennus",property_main_meter_not_individual_building
+4561 Kallahden uimaranta/PO (disabloitu),102384052B,"4561 Kallahden uimaranta/PO, 47934 tr 001",property_main_meter_not_individual_building
+4565 Kumpulan maauimala,100191268C,"4565 Kumpulan maauimala/PO, 35765 Kahvio",property_main_meter_not_individual_building
+4566 Kurkimäen liikuntapuisto,1021385232,"4566 Kurkimäen liikuntapuisto/PO, 42857 rak 004",property_main_meter_not_individual_building
+4567 Käpylän liikuntapuisto,1001913191,"4567 Käpylän liikuntapuisto/PO, 45687 Huoltorakennus",property_main_meter_not_individual_building
+4567 Käpylän liikuntapuisto,1001913202,"4567 Käpylän liikuntapuisto/PO, 47562 Laiterakennus",property_main_meter_not_individual_building
+4570 Lassilan liikuntapuisto,103455553W,"4570 Lassilan liikuntapuisto/PO, 7911 liikuntapuisto",property_main_meter_not_individual_building
+4581 Puotilan liikuntapuisto,102336009K,"4581 Puotilan liikuntapuisto/PO, 46844 Huoltorakennus",property_main_meter_not_individual_building
+4585 Tattarisuon varasto,102327202F,"4585 Tattarisuon varasto/PO, 49538 varasto",property_main_meter_not_individual_building
+4589 Pihlajamäen nuoriso- ja tyttöjen puiston keskus,100202971W,"4589 Pihlajamäen nuoriso- ja tyttöjen puiston keskus, 51010 varastorakennus",property_main_meter_not_individual_building
+4591 Herttoniemen pelastusasema,,"4591 Herttoniemen pelastusasema ja Vss/PO, 49361 pelastusasema",property_main_meter_not_individual_building
+4597 Haartmanin sairaala,103238512K,"4597 Haartmanin sairaala, 50761 sairaala",property_main_meter_not_individual_building
+4600 Päiväkoti Poutapilvi,101523664W,"4600 Lpk Poutapilvi, 56058 lastenpäiväkoti",property_main_meter_not_individual_building
+4638 Päiväkoti Alppikylä,103535674E,"4638 Lpk Alppikylä, 63479 Päiväkoti Alppikylä",property_main_meter_not_individual_building
+4639 Lpk Lehtisaari ja ala-aste,1007141086,"4639 Lpk Lehtisaari ja ala-aste, 57583 lastenpäiväkoti",property_main_meter_not_individual_building
+4639 Lpk Lehtisaari ja ala-aste,1007141097,"4639 Lpk Lehtisaari ja ala-aste, 57595 lastenpäiväkoti",property_main_meter_not_individual_building
+4645 Lpk Silkkiuikku (paviljonki),100268039V,"4645 Lpk Silkkiuikku (paviljonki), 51682 paviljonkirakennus 1",property_main_meter_not_individual_building
+4645 Lpk Silkkiuikku (paviljonki),101313280A,"4645 Lpk Silkkiuikku (paviljonki), 59151 paviljonkirakennus 2",property_main_meter_not_individual_building
+"4646 Sakarinmäen pk ja Lpk, Östersundom skola",1018765499,"4646 Sakarinmäen pk ja Lpk, Östersundom skola, 53960 koulurakennus",property_main_meter_not_individual_building
+4650 Jätkäsaaren pk luokat 1-2 ja lpk,,"4650 Jätkäsaaren pk luokat 1-2 ja lpk, 63971 Jätkäsaaren peruskoulu",property_main_meter_not_individual_building
+4651 Kalasataman korttelitalo,1019028900,"4651 Kalasataman korttelitalo, 61059 korttelitalo",property_main_meter_not_individual_building
+4658 Lpk Louhi,101032719Y,"4658 Lpk Louhi, 4510 lastenpäiväkoti",property_main_meter_not_individual_building
+4659 Lpk Fallpakka,101371540N,"4659 Lpk Fallpakka, 61792 lastenpäiväkoti",property_main_meter_not_individual_building
+4660 Lpk Kurkimoisio,1020077065,"4660 Lpk Kurkimoisio, 62108 lastenpäiväkoti",property_main_meter_not_individual_building
+4668 Lpk Satakieli,101313293R,"4668 Lpk Satakieli, 59197 lastenpäiväkoti",property_main_meter_not_individual_building
+4669 Oodi Helsingin keskustakirjasto,103534449X,"4669 Oodi Helsingin keskustakirjasto, 63682 ",property_main_meter_not_individual_building
+4674 Korttelitalo Kanava,103014115Y,"4674 Korttelitalo Kanava, 58287 koulurakennus",property_main_meter_not_individual_building
+"4675 Viikinmäen korttelitalo (Päiväkoti Maarianmaa, Pihlajiston ala-asteen sivukoulu)",101381240K,"4675 Viikinmäen korttelitalo, 60525 korttelitalo",property_main_meter_not_individual_building
+4678 Lpk Omenapuisto,1018765455,"4678 Lpk Omenapuisto, 58848 lastenpäiväkoti",property_main_meter_not_individual_building
+4682 Nuorisotalo Östis ja rivitalo (disabled),100747716A,"4682 Nuorisotalo Östis ja rivitalo,  53624 rivitalo",property_main_meter_not_individual_building
+4682 Nuorisotalo Östis ja rivitalo (disabled),100747717B,"4682 Nuorisotalo Östis ja rivitalo, 53625 Nuta",property_main_meter_not_individual_building
+4687 Stadin am.op/Nilsiänkatu 3,103273230H,"4687 Stadin am.op/Nilsiänkatu 3, 4970 Taucher-talo",property_main_meter_not_individual_building
+4687 Stadin am.op/Nilsiänkatu 3,103273231J,"4687 Stadin am.op/Nilsiänkatu 3, 4971 Corten-talo",property_main_meter_not_individual_building
+4688 Latokartanon liikuntahalli,102354712W,"4688 Latokartanon liikuntahalli PO, 51409 Latokartanon liikuntahalli",property_main_meter_not_individual_building
+4701 Pakilakoti,102915101Y,"4701 Pakilakoti, 13983 Suovatalo",property_main_meter_not_individual_building
+4701 Pakilakoti,102915115D,"4701 Pakilakoti, 13988 Heinätalo",property_main_meter_not_individual_building
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),,"4706 Tuomarinkylän kno/työsuhdeasunnot, 999649 997 pumppaamo",property_main_meter_not_individual_building
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),102307610F,"4706 Tuomarinkylän kno/työsuhdeasunnot, 40625 016 asuinrakennus",property_main_meter_not_individual_building
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),1023076282,"4706 Tuomarinkylän kno/työsuhdeasunnot, 40643 039 A 10 asuinrakennus",property_main_meter_not_individual_building
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),1023076293,"4706 Tuomarinkylän kno/työsuhdeasunnot, 40644 040 B 10 asuinrakennus",property_main_meter_not_individual_building
+4706 Tuomarinkylän kno/työsuhdeasunnot (disabled),1023076304,"4706 Tuomarinkylän kno/työsuhdeasunnot, 40645 041 D 10 asunrakennus",property_main_meter_not_individual_building
+"4708 Asuintalo, Kuninkaantammentie 20 (disabled)",1001448866,"4708 Asuintalo, Kuninkaantammentie 20,  34744 asuinkerrostalo",property_main_meter_not_individual_building
+"4708 Asuintalo, Kuninkaantammentie 20 (disabled)",1001448877,"4708 Asuintalo, Kuninkaantammentie 20,  34745 asuinrivitalo",property_main_meter_not_individual_building
+4710 Jätkäsaaren Staran työtukikohta,,"4710 Välimerenkatu 12, Stara toimipiste, 61342 Stara toimipiste",property_main_meter_not_individual_building
+4719 Hietarannan kahvila/pkh. /PO (disabled),103209274D,"4719 Hietarannan kahvila/pkh. /PO, 51406 kahvila/pukuhonerakennus",property_main_meter_not_individual_building
+4723 Mustikkamaanpolku 10 (disabled),103285911K,"4723 Mustikkamaanpolku 10, 40765 Rak 227",property_main_meter_not_individual_building
+4723 Mustikkamaanpolku 10 (disabled),103285916R,"4723 Mustikkamaanpolku 10, 40771 tr/sauna",property_main_meter_not_individual_building
+4724 Lpk Meritähti,101566832D,"4724 Lpk Meritähti, 59995 lastenpäiväkoti",property_main_meter_not_individual_building
+6450 Lpk Immola,,"6450 Lpk Immola,  999622 lastenpäiväkoti",property_main_meter_not_individual_building
+"6468 Kinaporinkatu 9, monipuolinen palvelukeskus (disabled)",1031805561,"6468 Kinaporinkatu 9, monipuolinen palvelukeskus, 2519 monipuolinen palvelukeskus",property_main_meter_not_individual_building
+"6469 Kylänvanhimmantie 25, Oulunkylä",103396234C,"6469 Kylänvanhimmantie 25, Oulunkylä, 7077 terveyskeskus",property_main_meter_not_individual_building
+"6469 Kylänvanhimmantie 25, Oulunkylä",103396235D,"6469 Kylänvanhimmantie 25, Oulunkylä, 7078 työväenopisto-nuorisotalo",property_main_meter_not_individual_building
+"6471 Meripihkatie 8, Pihlajamäen terveysasema",101456939F,"6471 Meripihkatie 8, Pihlajamäen terveysasema, 16948 terveysasema",property_main_meter_not_individual_building
+"6472 Vuorensyrjä 8, Jakomäen terveysasema",1031402616,"6472 Vuorensyrjä 8, Jakomäen terveysasema, 25056 terveysasema",property_main_meter_not_individual_building
+"6473 Luutnantintie 12-16, Malminkartanon terveyskeskus",100933884R,"6473 Luutnantintie 12-16, Malminkartanon terveyskeskus, 12300 terveysasema",property_main_meter_not_individual_building
+"6474 Malmin virastotalo/Pikkalankatu 5, Helsingin Toimitilat Kiinteistö Oy",102176524W,"6474 Pikkalankatu 5, Malmin virastotalo, 18210 toimisto- ja toimitilarakennus",property_main_meter_not_individual_building
+"6475 Toinen linja 7, toimistorakennus (disabled)",103161159A,"6475 Toinen linja 7, toimistorakennus,  2163 toimistorakennus",property_main_meter_not_individual_building
+"6476 Vilppulantie 14, Stadin ammattiopisto",101485769F,"6476 Vilppulantie 14, Stadin ammattiopisto, 17341 koulurakennus",property_main_meter_not_individual_building
+"6477 Muotoilijankatu 3, Stadin ammattiopisto",103282710A,"6477 Muotoilijankatu 3, Stadin ammattiopisto, 46692 koulurakennus",property_main_meter_not_individual_building
+"6478 Savonkatu 4, Stadin ammattiopisto",103190187P,"6478 Savonkatu 4, Stadin ammattiopisto, 2711 koulurakennus",property_main_meter_not_individual_building
+"6483 Laitatuulenkaari 2, Päiväkoti Jollas",1022142307,"6483 Laitatuulenkaari 2, Päiväkoti Jollas, 32878 lasten päiväkoti",property_main_meter_not_individual_building
+"6489 Stadin ammattiopisto/Myllypuro/Vuokkiniemenkatu 30, 30246 koulurakennus",102889543H,30246 koulurakennus,property_main_meter_not_individual_building
+"6492 Kontukuja 5, Kontulan monipuolinen palvelukeskus",101691524R,"6492 Kontukuja 5, Kontulan monipuolinen palvelukeskus, 50762 monipuolinen palvelukeskus",property_main_meter_not_individual_building
+6743 Päätearkisto/Helsingin Toimitilat Kiinteistö Oy,1017975918,"6743 Kivikonkuja 4, terveydenhuollon päätearkisto, 59737 arkistorakennus",property_main_meter_not_individual_building
+6761 Päiväkoti Franzenia,,"6761 Päiväkoti Franzenia, 2398 lastenpäiväkoti",property_main_meter_not_individual_building

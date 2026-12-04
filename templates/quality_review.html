@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quality review · {{ artifact.title }}</title>
+  <link rel="stylesheet" href="/static/quality_review.css">
+  <script src="/static/quality_review.js" defer></script>
+</head>
+<body>
+  <main data-artifact-id="{{ artifact.id }}" id="quality-review">
+    <header><a href="/">← Dashboard</a><h1>{{ artifact.title }}</h1><p id="review-status" role="status">Loading review…</p><p>Document approval only. Sending and Notion writes are disabled.</p></header>
+    <div class="review-grid">
+      <section aria-label="Exact saved draft"><h2>Saved draft</h2><a href="/artifacts/{{ artifact.id }}/preview" target="_blank" rel="noopener">Open branded layout for inspection</a><pre>{{ artifact.content }}</pre></section>
+      <section aria-label="Review findings"><h2>Findings</h2><p id="review-version"></p><ul id="findings"></ul><details><summary>Check limitations</summary><p id="limitations"></p><p>The reviewer name is a local, self-declared audit identity—not authenticated multi-user authorization. No AI fact-checker is enabled. Source IDs and evidence classifications are in the task's frozen standard; supporting source files must be inspected separately.</p></details>
+        <details><summary>Frozen sources and claim register · {{ standard.version }}</summary>
+          <p>These references are not independent proof or permission to publish. Source bytes are not stored or automatically rechecked; inspect the originals and report changes before approving.</p>
+          <h3>Sources</h3><ul>{% for source in standard.sources %}<li><strong>{{ source.id }}</strong> · {{ source.filename }}<p>{{ source.evidence_type }} · {{ source.review_scope }}</p><code>{{ source.sha256 }}</code></li>{% endfor %}</ul>
+          <h3>Claims and restrictions</h3><ul>{% for claim in standard.claims %}<li><strong>{{ claim.id }}</strong><p>{{ claim.wording }}</p><p>Source: {{ claim.source_id }} · {{ claim.locator }}</p><p>Status: {{ claim.external_status }}</p><p>{{ claim.limitations }}</p></li>{% endfor %}</ul>
+        </details>
+        <form id="review-form">
+          <label>Reviewer name<input id="reviewer" maxlength="120" required></label>
+          <label>Evidence references, review notes or requested corrections<textarea id="review-notes" rows="5" maxlength="4000" required placeholder="Source ID, exact passage/page and findings; specify any changes needed."></textarea></label>
+          <label class="confirmation"><input type="checkbox" id="evidence">I inspected authorized evidence for every material claim, contradictions and confidentiality.</label>
+          <label class="confirmation"><input type="checkbox" id="layout">I inspected this exact draft's rendered layout, readability and limitations.</label>
+          <label class="confirmation"><input type="checkbox" id="unpriced-scope">This is an unpriced, non-binding scope brief—not a commercial offer.</label>
+          <button type="submit">Save human review</button>
+          <button type="button" id="request-changes">Request changes</button>
+          <button type="button" id="approve" disabled>Approve document only</button>
+        </form>
+        <p id="review-error" role="alert" hidden></p><p id="decision-result" role="status"></p><h2>Decision history</h2><ul id="decision-history"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

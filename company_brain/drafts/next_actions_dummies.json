@@ -1,0 +1,18 @@
+{
+  "id": "dummy_next_actions_workflow",
+  "name": "Dummy Next Actions Workflow",
+  "purpose": "Placeholder for Next Actions workflow definition; this represents the target document structure before applying real contracts.",
+  "version": "0.9-alpha",
+  "stages": [
+    { "name": "deals_screened", "rules": ["owner present", "next_action missing", "snapshot_age < 24h"] },
+    { "name": "missing_next_actions_flagged", "rules": ["owner present", "next_action empty or missing"] },
+    { "name": "overdue_actions_handled", "rules": ["next_action due_date <= today OR (next_action.due_date is null and last_contact.timestamp is null)"] },
+    { "name": "follow_up_briefs_prepared", "rules": ["owner present", "next_action is pending and follow_up_brief is generated"] }
+  ],
+  "output": {
+    "path": "reports/next_actions_report.md",
+    "template": "Next Actions Report Template"
+  },
+  "status": "design_draft - awaiting real contracts",
+  "notes": "This file is a placeholder only; it does not enforce business logic. It represents the target document structure and should be replaced with real contracts before use."
+}

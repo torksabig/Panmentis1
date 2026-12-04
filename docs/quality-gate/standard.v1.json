@@ -1,0 +1,50 @@
+{
+  "id": "aether-assessment-proposal-quality-gate",
+  "version": "1.0",
+  "recorded_on": "2026-10-31",
+  "status": "specification_for_review",
+  "runtime_enforced": false,
+  "external_release_approved": false,
+  "offer": "BMS Data & Energy Opportunity Assessment",
+  "sections": ["Customer problem", "Scope and exclusions", "How the assessment works", "Deliverables and differentiation", "Conditions, safety and decision rights", "Required customer inputs", "Phases and acceptance", "Commercial terms", "Team and next step", "Evidence and assumptions", "Review and next action"],
+  "unapproved_price_notice": "Price not approved. Scope, price and terms require human approval before release.",
+  "design": {
+    "reference_source": "brochure-en",
+    "aspect_ratio": "16:9",
+    "font": "Figtree",
+    "colors": {"navy": "#00133A", "white": "#FFFFFF", "slate": "#395B88", "pale_gray": "#EEF2F8", "blue": "#3B82F6", "violet": "#7C3AED", "muted": "#A4ABBA", "navy_secondary": "#021952", "navy_tertiary": "#1C396A", "light_blue": "#ABDBF7"},
+    "visual_review_required": true
+  },
+  "sources": [
+    {"id": "brochure-en", "filename": "Aether_Applied_energy_control_brochure_EN.pptx", "sha256": "4b1571f14fab415a3b1b19c974978ab27c1c15092388d1ffed6dd342b59dce56", "evidence_type": "sales_narrative_and_design_reference", "review_scope": "slide text and XML theme metadata; no rendered visual verification"},
+    {"id": "concept-v1-2", "filename": "Building_Brain_Konseptipaperi_v1_2_paivitetty.pdf", "sha256": "886099776c90489e826e2161506f8a6994954439ff62b6d897fd890be4a6c622", "evidence_type": "development_concept", "review_scope": "concept and evidence-status boundaries; not certification"},
+    {"id": "assessment-scope", "filename": "offer-scope-card-2026-10-27.md", "sha256": "28116919c00482571875a0d89d9b72dc61dbe0e8e032c009759c9d747d5a69af", "evidence_type": "internal_offer_definition", "review_scope": "scope, deliverables, required roles and exclusions"},
+    {"id": "pricing-brief", "filename": "price-delivery-brief-2026-10-27.md", "sha256": "33c9a03527f0a9b393acbf82c0032c22dd842e5850e0fdadf3ba954b114df12b", "evidence_type": "internal_pricing_status", "review_scope": "no approved customer price; illustrative cost is not a quote"},
+    {"id": "r2-secondary-note", "filename": "12_qorina_r2_internal_proof_and_commercial_implications_2026-10-28.md", "sha256": "986202b8c2d2a94f83814981264fae52381d520ac90696227a36578a2a569004", "evidence_type": "secondary_internal_simulation_note", "review_scope": "reported simulation results and limitations; underlying primary proof not reviewed"}
+  ],
+  "claims": [
+    {"id": "assessment-read-only", "wording": "The proposed assessment uses authorized data read-only and excludes installation, permanent connections and control changes.", "source_id": "assessment-scope", "locator": "opening paragraphs; What is not included", "classification": "internal_offer_definition", "external_status": "requires_document_approval", "limitations": "A proposed scope boundary, not proof of deployed product capabilities."},
+    {"id": "assessment-output", "wording": "The assessment produces a data-quality report, opportunity/risk map, limitations and Go / Re-scope / No-Go decision.", "source_id": "assessment-scope", "locator": "What you receive at the end", "classification": "internal_offer_definition", "external_status": "requires_document_approval", "limitations": "Delivery obligations and acceptance must be agreed for the specific engagement."},
+    {"id": "control-capabilities", "wording": "Predictive control, approved setpoint changes, operating limits and restore behavior are described as intended product behavior.", "source_id": "brochure-en", "locator": "slides 3–5; slide 4 designed-to-work qualification", "classification": "intended_capability", "external_status": "blocked_as_validated_capability", "limitations": "Require site-specific authorization, validation and evidence before claiming delivered or safe production control."},
+    {"id": "pilot-status", "wording": "Pilots are underway.", "source_id": "brochure-en", "locator": "slide 9", "classification": "unresolved_current_status", "external_status": "blocked_pending_dated_owner_confirmation", "limitations": "A marketing statement is not sufficient evidence of current pilot activity or measured results."},
+    {"id": "sensor-leasing", "wording": "Missing sensors may be provided through leasing if needed.", "source_id": "brochure-en", "locator": "slide 6", "classification": "conditional_commercial_option", "external_status": "blocked_as_commitment_pending_confirmation", "limitations": "Confirm availability, supplier, cost and site need; not included in the read-only assessment."},
+    {"id": "numeric-pricing", "wording": "No customer-facing assessment price or range is set in the supplied brief.", "source_id": "pricing-brief", "locator": "Where We Are on Price; What the Internal Delivery Scenario Looks Like", "classification": "dated_internal_pricing_status", "external_status": "blocked_for_numeric_quote", "limitations": "Internal illustrative labour costs exclude other delivery costs and are not approved rates, margin, price or delivery duration."},
+    {"id": "r2-savings", "wording": "A secondary internal note reports approximately 20% lower simulated cost for a selected Qorina + MPC s1 run versus RBC.", "source_id": "r2-secondary-note", "locator": "Completed comparison table; Highlighted result; Control reliability limitation; Correct commercial use", "classification": "secondary_simulation_result", "external_status": "blocked_pending_primary_evidence_and_owner_review", "limitations": "One hydronic heat-pump building model, 14-day peak-heating period, constant price, 8/30 runs, no demand charges or customer validation. Reported comfort deviation reduction is about 42.5% versus RBC; cost is about 4.2% higher than MPC; peak is about 9.9% higher than RBC; 53 fallbacks (about 3.9% of steps); no completed Qorina run passed all success conditions. Never generalize to guaranteed building savings or production readiness."}
+  ],
+  "rules": [
+    {"id": "QG-001", "severity": "blocker", "check": "Required proposal identity, scope, deliverables, exclusions, acceptance, next action and reviewer are present; unknowns are not invented."},
+    {"id": "QG-002", "severity": "blocker", "check": "Ordered headings and required commercial notice match the frozen template version."},
+    {"id": "QG-003", "severity": "blocker", "check": "Every material factual claim has an authorized source, locator, evidence type and appropriate limitations; unresolved contradictions block the affected claim."},
+    {"id": "QG-004", "severity": "blocker", "check": "Numeric pricing and commercial commitments have explicit approval and correct arithmetic, units, tax treatment, currency and exclusions."},
+    {"id": "QG-005", "severity": "blocker", "check": "Simulation, roadmap and intended capabilities are never represented as customer results, guarantees or validated production capability."},
+    {"id": "QG-006", "severity": "blocker", "check": "Read-only assessment scope is not expanded into installation, BMS writes, control or ongoing support without a separate approved scope."},
+    {"id": "QG-007", "severity": "blocker", "check": "Rendered output is inspected for clipping, overflow, readability, contrast and visible material limitations; missing render review is incomplete."},
+    {"id": "QG-008", "severity": "blocker", "check": "Incomplete, unavailable, failed or over-budget required review cannot yield ready-for-human-review."},
+    {"id": "QG-009", "severity": "blocker", "check": "No confidential or unauthorized source data appears in the destination payload."},
+    {"id": "QG-010", "severity": "blocker", "check": "Sending and Notion writes require separate unexpired server-validated approvals bound to exact artifact, sources, standard, review report, destination and payload; changes invalidate approval."}
+  ],
+  "review_outcomes": ["blocked", "incomplete", "ready_for_human_review"],
+  "approval_types": ["document", "send", "notion_write"],
+  "sending_enabled": false,
+  "notion_writes_enabled": false
+}

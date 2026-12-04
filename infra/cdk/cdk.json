@@ -1,0 +1,4 @@
+{
+  "app": "npx tsx bin/aether-crm.ts",
+  "context": {"application": "aether-crm"}
+}
