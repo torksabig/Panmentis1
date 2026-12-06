@@ -1,5 +1,30 @@
 # Aether Applied Automation Backend
 
+> **Panmentis backend — English | Suomi**
+>
+> This repository contains the Panmentis/Aether Python automation backend; it is
+> not the Twenty CRM source tree. Today the durable Company Brain preview is a
+> **single-user, localhost-only** service. AWS
+> Bedrock inference is configurable; the AWS CDK stack is an infrastructure draft,
+> not a verified production deployment. Do not expose the current local app to the
+> public internet. This Python backend now has an optional, read-only Twenty API
+> endpoint; a full CRM UI, shared workspaces, and additional company system
+> connectors remain planned work.
+>
+> See [Open-source and team-workspace plan](docs/open-source-workspace-plan.md)
+> for the current status, configuration principles, release gates, and implementation
+> milestones. The repository is public, but currently has no root `LICENSE` file;
+> a public repository is not automatically licensed for reuse.
+
+**Suomeksi:** Tämä on Panmentiksen kehittyvä yritystyötila. Nykyinen Company Brain
+on yhden käyttäjän paikallinen esikatselu. Bedrock-mallin voi määrittää, mutta AWS:n
+CDK-pino on luonnos eikä varmennettu tuotantojulkaisu. Älä julkaise paikallista
+sovellusta internetiin. Python-taustassa on valinnainen, vain lukeva Twenty API
+-yhteys sekä englannin- ja suomenkielinen yrityskenttien tarkistusnäkymä. Koko
+CRM-käyttöliittymä, jaetut työtilat ja lisäliitännät ovat vielä työn alla. Upstream
+Twenty sisältää englannin ja suomen kielikatalogit. Katso
+[avoimen lähdekoodin ja tiimikäytön suunnitelma](docs/open-source-workspace-plan.md).
+
 ## Company Brain — Local Durable Workspace
 
 For the dedicated old-laptop pilot, see `docs/laptop-hosting.md`: private localhost
@@ -13,6 +38,12 @@ durable tasks, not work performed inside an HTTP request. A separate Python work
 selects authorized tools, checkpoints model responses and tool results, and saves
 Markdown deliverables with model provenance. The existing Supabase health endpoint
 and business schema are unchanged.
+
+An optional read-only connector can fetch company records from a self-hosted or
+hosted Twenty workspace and inspect the Companies field layout in English or
+Finnish. Open `/twenty/schema` from the local dashboard. Configure `TWENTY_BASE_URL`
+and `TWENTY_API_KEY` on the server; see
+[the Twenty connector guide](docs/twenty-connector.md).
 
 ### Start the preview
 
@@ -57,8 +88,9 @@ access for the configured model/profile. No AWS resources are provisioned by thi
   limits, wall-clock deadlines, and tool grants. Clients cannot change them.
 - Only `calculate` (bounded arithmetic, never `eval`) and `save_document` (internal
   Markdown deliverables) exist. The model chooses tools through validated JSON
-  actions. Email, browsing, arbitrary code execution, CRM and deployments are not
-  connected. Extend the registry only with deterministic authorization and validation.
+  actions. Email, browsing, arbitrary code execution, CRM writes and deployments are
+  not connected. The optional Twenty company-read endpoint is separate from task
+  tools. Extend the registry only with deterministic authorization and validation.
 - SQLite WAL transactions persist tasks, checkpoints, append-only activity, artifacts
   and a usage ledger. HTTP submissions require an idempotency key. All local tool
   effects commit with their checkpoint, avoiding duplicate artifacts on recovery.

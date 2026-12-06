@@ -9,6 +9,7 @@ from company_brain.config import Settings
 from company_brain.store import Store
 from company_brain.processes import catalog, document_sections, get_process
 from company_brain.crm import CRM
+from company_brain.twenty import TwentyError, TwentyReader
 
 
 load_dotenv()
@@ -60,6 +61,10 @@ def create_app(settings=None):
     @application.get("/company-brain")
     def company_brain_workspace():
         return render_template("company_brain.html")
+
+    @application.get("/twenty/schema")
+    def twenty_schema_page():
+        return render_template("twenty_schema.html")
 
     @application.get("/crm")
     def crm_dashboard():
@@ -161,6 +166,29 @@ def create_app(settings=None):
     @application.get("/api/crm")
     def crm_snapshot():
         return jsonify(crm.state())
+
+    @application.get("/api/twenty/companies")
+    def twenty_companies():
+        try:
+            companies = TwentyReader.from_env().list_companies()
+            return jsonify({"configured": True, "read_only": True, "count": len(companies),
+                            "companies": companies})
+        except TwentyError as error:
+            return jsonify({"configured": bool(os.getenv("TWENTY_API_KEY", "").strip()), "read_only": True,
+                            "companies": None, "error": str(error)}), 503
+
+    @application.get("/api/twenty/company-schema")
+    def twenty_company_schema():
+        locale = request.args.get("locale", "en")
+        if locale not in ("en", "fi-FI"):
+            return jsonify({"error": "Locale must be en or fi-FI."}), 400
+        try:
+            company = TwentyReader.from_env().get_company_schema(locale)
+            return jsonify({"configured": True, "read_only": True, "locale": locale,
+                            "company": company})
+        except TwentyError as error:
+            return jsonify({"configured": bool(os.getenv("TWENTY_API_KEY", "").strip()),
+                            "read_only": True, "company": None, "error": str(error)}), 503
 
     @application.post("/api/crm/refresh")
     def crm_refresh():
