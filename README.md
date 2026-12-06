@@ -19,9 +19,10 @@
 **Suomeksi:** Tämä on Panmentiksen kehittyvä yritystyötila. Nykyinen Company Brain
 on yhden käyttäjän paikallinen esikatselu. Bedrock-mallin voi määrittää, mutta AWS:n
 CDK-pino on luonnos eikä varmennettu tuotantojulkaisu. Älä julkaise paikallista
-sovellusta internetiin. Python-taustassa on nyt valinnainen, vain lukeva Twenty API
--päätepiste; koko CRM-käyttöliittymä, jaetut työtilat ja lisäliitännät ovat vielä
-työn alla. Upstream Twenty sisältää englannin ja suomen kielikatalogit. Katso
+sovellusta internetiin. Python-taustassa on valinnainen, vain lukeva Twenty API
+-yhteys sekä englannin- ja suomenkielinen yrityskenttien tarkistusnäkymä. Koko
+CRM-käyttöliittymä, jaetut työtilat ja lisäliitännät ovat vielä työn alla. Upstream
+Twenty sisältää englannin ja suomen kielikatalogit. Katso
 [avoimen lähdekoodin ja tiimikäytön suunnitelma](docs/open-source-workspace-plan.md).
 
 ## Company Brain — Local Durable Workspace
@@ -39,8 +40,9 @@ Markdown deliverables with model provenance. The existing Supabase health endpoi
 and business schema are unchanged.
 
 An optional read-only connector can fetch company records from a self-hosted or
-hosted Twenty workspace and inspect the Companies field layout. Configure
-`TWENTY_BASE_URL` and `TWENTY_API_KEY` on the server; see
+hosted Twenty workspace and inspect the Companies field layout in English or
+Finnish. Open `/twenty/schema` from the local dashboard. Configure `TWENTY_BASE_URL`
+and `TWENTY_API_KEY` on the server; see
 [the Twenty connector guide](docs/twenty-connector.md).
 
 ### Start the preview

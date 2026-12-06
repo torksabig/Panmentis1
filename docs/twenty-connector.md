@@ -38,16 +38,18 @@ people or custom company values, and it has no create, update, or delete route.
 
 ## Inspect the Companies layout
 
-Open:
+Open the Panmentis field viewer:
 
 ```text
-http://127.0.0.1:5000/api/twenty/company-schema
+http://127.0.0.1:5000/twenty/schema
 ```
 
-This reads the workspace's metadata API and returns the Companies object plus
-its field names, labels, types, active/system flags, and select options. The key
-must be allowed to read metadata as well as company records. This is useful for
-preparing a future import mapping; it does not create fields or records.
+Choose English or Suomi in the page header. The viewer reads the workspace's
+metadata API and shows the Companies object with field names, localized labels,
+types, system/custom status, and select options. The key must be allowed to read
+metadata as well as company records. This helps prepare an import mapping; it does
+not create fields or records. The read-only JSON endpoint is also available at
+`/api/twenty/company-schema?locale=en` or `?locale=fi-FI`.
 
 Each read has a 90-second overall limit, a 15-second per-request timeout, and an
 8 MiB response limit per page. API and network errors are returned without

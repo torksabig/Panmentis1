@@ -44,8 +44,8 @@ secrets in browser-visible settings.
 - An optional Twenty REST connector now reads company IDs, names, domains, and
   timestamps, plus the Companies field schema, using a server-side API key. It is
   read-only, capped at 5,000 company records, and does not fetch people or company
-  record custom values. It is an API foundation, not a finished CRM UI or a deployed
-  online service.
+  record custom values. A small schema viewer is localized in English and Finnish.
+  This is not a finished CRM UI or a deployed online service.
 - The repository is public, but there is currently no root `LICENSE` file. Do not
   describe the code as licensed for open-source reuse until a license and included
   assets have been reviewed and the license is published.
@@ -144,7 +144,8 @@ ei ole kopioitu tähän Python-sovellukseen.
 - Valinnainen Twenty REST -liitin lukee yrityksen tunnisteen, nimen, verkkotunnuksen,
   aikaleimat ja Companies-kenttärakenteen palvelimen API-avaimella. Se on vain lukeva,
   rajattu 5 000 yritystietueeseen eikä lue henkilöitä tai yritystietueiden omien
-  kenttien arvoja. Se ei ole valmis CRM-käyttöliittymä tai verkkoon julkaistu palvelu.
+  kenttien arvoja. Kenttänäkymän käyttöliittymä on suomeksi ja englanniksi. Tämä ei
+  ole valmis CRM-käyttöliittymä tai verkkoon julkaistu palvelu.
 - Julkinen GitHub-repositorio ei sisällä juuritason `LICENSE`-tiedostoa.
   Koodia ei pidä kuvata uudelleenkäytettäväksi avoimen lähdekoodin lisenssillä,
   ennen kuin lisenssi ja mukana olevat aineistot on tarkistettu ja lisenssi lisätty.

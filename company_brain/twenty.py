@@ -59,7 +59,7 @@ class TwentyReader:
             raise TwentyError("TWENTY_API_KEY contains invalid characters.")
         return cls(base_url, api_key)
 
-    def _get_page(self, path, query, cursor, deadline):
+    def _get_page(self, path, query, cursor, deadline, accept_language=None):
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise TwentyError(f"Twenty read exceeded its {MAX_READ_SECONDS}-second limit.")
@@ -67,11 +67,10 @@ class TwentyReader:
         if cursor:
             query["starting_after"] = cursor
         url = self.base_url + path + "?" + urllib.parse.urlencode(query)
-        request = urllib.request.Request(
-            url,
-            headers={"Authorization": "Bearer " + self.api_key, "Accept": "application/json"},
-            method="GET",
-        )
+        headers = {"Authorization": "Bearer " + self.api_key, "Accept": "application/json"}
+        if accept_language:
+            headers["Accept-Language"] = accept_language
+        request = urllib.request.Request(url, headers=headers, method="GET")
         try:
             with self.opener.open(request, timeout=min(15, remaining)) as response:
                 raw = response.read(MAX_RESPONSE_BYTES + 1)
@@ -127,14 +126,16 @@ class TwentyReader:
             seen_cursors.add(end_cursor)
             cursor = end_cursor
 
-    def get_company_schema(self):
+    def get_company_schema(self, locale="en"):
+        if locale not in ("en", "fi-FI"):
+            raise TwentyError("Twenty schema locale must be en or fi-FI.")
         objects = []
         cursor = None
         seen_cursors = set()
         deadline = time.monotonic() + MAX_READ_SECONDS
         while True:
             page, has_next_page, end_cursor = self._get_page(
-                "/rest/metadata/objects", {}, cursor, deadline)
+                "/rest/metadata/objects", {}, cursor, deadline, locale)
             objects.extend(page)
             if len(objects) > 1000:
                 raise TwentyError("Twenty workspace metadata exceeds the 1,000-object read limit.")

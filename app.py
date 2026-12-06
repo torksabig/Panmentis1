@@ -62,6 +62,10 @@ def create_app(settings=None):
     def company_brain_workspace():
         return render_template("company_brain.html")
 
+    @application.get("/twenty/schema")
+    def twenty_schema_page():
+        return render_template("twenty_schema.html")
+
     @application.get("/crm")
     def crm_dashboard():
         return render_template("crm.html")
@@ -175,9 +179,13 @@ def create_app(settings=None):
 
     @application.get("/api/twenty/company-schema")
     def twenty_company_schema():
+        locale = request.args.get("locale", "en")
+        if locale not in ("en", "fi-FI"):
+            return jsonify({"error": "Locale must be en or fi-FI."}), 400
         try:
-            company = TwentyReader.from_env().get_company_schema()
-            return jsonify({"configured": True, "read_only": True, "company": company})
+            company = TwentyReader.from_env().get_company_schema(locale)
+            return jsonify({"configured": True, "read_only": True, "locale": locale,
+                            "company": company})
         except TwentyError as error:
             return jsonify({"configured": bool(os.getenv("TWENTY_API_KEY", "").strip()),
                             "read_only": True, "company": None, "error": str(error)}), 503
