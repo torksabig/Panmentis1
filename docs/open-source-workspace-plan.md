@@ -10,6 +10,9 @@ and is not part of this Git checkout. No Twenty source
 or runtime integration is currently included here. If Twenty code is ever brought
 into this repository, retain its upstream AGPLv3 and Twenty Application Exception,
 and review files marked `@license Enterprise` separately before redistribution.
+The upstream archive already includes English and Finnish (`fi-FI`) app locale
+catalogs and Docker Compose/Helm self-hosting assets. Those capabilities belong to
+upstream Twenty; they are not currently integrated into this Python app.
 
 ## English
 
@@ -45,6 +48,9 @@ secrets in browser-visible settings.
   credential formats; this is not a full secrets, personal-data, or provenance audit.
 - The separate Twenty source archive has its own upstream license terms; those terms
   do not automatically license this Python repository or any future integration.
+- The Twenty archive already contains English and Finnish locale catalogs plus
+  Docker Compose/Helm self-hosting files; translation completeness and deployment
+  still need to be verified for the intended Panmentis setup.
 
 ### Release milestones
 
@@ -104,6 +110,9 @@ ei Twenty CRM:n lähdekoodia. Erillinen `twenty-main`-kansio sisältää upstrea
 Twentyn lähdearkiston, jota ei ole tässä Git-checkoutissa.
 Twenty-koodin tuominen edellyttäisi AGPLv3- ja Twenty Application Exception -ehtojen
 säilyttämistä sekä `@license Enterprise`-tiedostojen erillistä tarkistusta.
+Upstream-Twenty sisältää jo englannin ja suomen (`fi-FI`) kielikatalogit sekä
+Docker Compose- ja Helm-itsehostausaineistot. Ne eivät tällä hetkellä kuulu tähän
+Python-sovellukseen.
 
 ### Nykytila
 
@@ -132,6 +141,9 @@ säilyttämistä sekä `@license Enterprise`-tiedostojen erillistä tarkistusta.
   henkilötietojen tai tiedostojen alkuperän tarkastus.
 - Erillisen Twenty-lähdearkiston lisenssiehdot eivät automaattisesti kata tätä
   Python-repositoriota tai tulevaa integraatiota.
+- Twenty-lähdearkistossa ovat jo englannin ja suomen kielikatalogit sekä Docker
+  Compose- ja Helm-itsehostausaineistot; niiden kattavuus ja julkaisu on vielä
+  tarkistettava Panmentiksen käyttötapaa varten.
 
 ### Julkaisun työvaiheet
 
