@@ -5,4 +5,8 @@ __pycache__/
 .DS_Store
 data/company-brain.sqlite3*
 backups/
+/data/
+/output/
+/building-brain-data/
+/sites/
 

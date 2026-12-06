@@ -51,15 +51,23 @@ metadata as well as company records. This helps prepare an import mapping; it do
 not create fields or records. The read-only JSON endpoint is also available at
 `/api/twenty/company-schema?locale=en` or `?locale=fi-FI`.
 
+To grant Company Brain tasks the bounded Twenty name/domain search tool, set
+`BRAIN_ALLOWED_TOOLS=calculate,save_document,search_twenty_companies` in the worker
+environment. In the AWS stack this tool is added automatically when the optional
+Twenty API-key secret is configured, unless `BRAIN_ALLOWED_TOOLS` is explicitly
+overridden. The model can ask for a search, but the server performs a read-only
+Twenty API request and returns at most five allowlisted company records. It cannot
+write to Twenty.
+
 Each read has a 90-second overall limit, a 15-second per-request timeout, and an
 8 MiB response limit per page. API and network errors are returned without
 including the API key or raw response body.
 
-This is an API foundation for later CRM views and imports, not a finished CRM
-screen. The Panmentis app remains localhost-only; the current AWS stack is not
-ready for employee access. See [the workspace plan](open-source-workspace-plan.md)
-and [issue #3](https://github.com/torksabig/Panmentis1/issues/3) before hosting it
-online.
+This connector is read-only and does not provide imports or a full CRM screen.
+Local Panmentis mode is loopback-only. The AWS stack defines online access, but has
+not been deployed or verified for employee use. See [the workspace plan](open-source-workspace-plan.md)
+and [issue #3](https://github.com/torksabig/Panmentis1/issues/3) for its remaining
+deployment checks.
 
 Twenty exposes workspace-specific REST and metadata APIs. See its
 [API documentation](https://docs.twenty.com/developers/extend/api) for fields,

@@ -1,9 +1,0 @@
-{
-  "url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/Property/List?Customer=Helsinki",
-  "resolved_url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/Property/List?Customer=Helsinki",
-  "file": "data/helsinki-v0.1/raw/properties.json",
-  "bytes": 254203,
-  "sha256": "0d373eed917c57b3552696cc91ec047c1eeda8429a469575d1666f6fa108a05f",
-  "complete_asset": true,
-  "retrieved_at": "2026-10-31T22:46:51.300157+00:00"
-}

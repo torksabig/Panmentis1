@@ -1,9 +1,0 @@
-{
-  "url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&fmisid=100971&starttime=2024-12-28T22%3A00%3A00%2B00%3A00&endtime=2025-01-04T21%3A00%3A00%2B00%3A00&timestep=60&parameters=t2m",
-  "resolved_url": "https://opendata.fmi.fi/wfs?service=WFS&version=2.0.0&request=getFeature&storedquery_id=fmi%3A%3Aobservations%3A%3Aweather%3A%3Atimevaluepair&fmisid=100971&starttime=2024-12-28T22%3A00%3A00%2B00%3A00&endtime=2025-01-04T21%3A00%3A00%2B00%3A00&timestep=60&parameters=t2m",
-  "file": "data/helsinki-v0.1/raw/fmi_104.xml",
-  "bytes": 59868,
-  "sha256": "9d8b9ffb9ca2aeb1cfad5c68d41ac2c7981f18adebf1807b5c251f495046ad83",
-  "complete_asset": true,
-  "retrieved_at": "2026-10-31T22:49:27.327465+00:00"
-}

@@ -3,8 +3,17 @@
 __pycache__
 *.pyc
 data/*.sqlite3
+data/
+backups/
+.env
+*.pem
+*.key
 tmp
 output
+building-brain-data
+sites
+tests
+app.py.backup
 municipal-building-energy-research
 infra/cdk/node_modules
 infra/cdk/cdk.out

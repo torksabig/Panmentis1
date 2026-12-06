@@ -2,27 +2,29 @@
 
 > **Panmentis backend — English | Suomi**
 >
-> This repository contains the Panmentis/Aether Python automation backend; it is
-> not the Twenty CRM source tree. Today the durable Company Brain preview is a
-> **single-user, localhost-only** service. AWS
-> Bedrock inference is configurable; the AWS CDK stack is an infrastructure draft,
-> not a verified production deployment. Do not expose the current local app to the
-> public internet. This Python backend now has an optional, read-only Twenty API
-> endpoint; a full CRM UI, shared workspaces, and additional company system
-> connectors remain planned work.
+> This repository contains the Panmentis/Aether Python app; it is not the Twenty CRM
+> source tree. Local mode remains a **single-user, localhost-only** preview. The AWS
+> stack now implements a Cognito-authenticated, PostgreSQL-backed single-company
+> deployment foundation, but it has not yet been deployed or verified in a company
+> account. Do not treat it as production-ready until login, shared persistence,
+> backup-restore, and rollback steps have been exercised.
 >
 > See [Open-source and team-workspace plan](docs/open-source-workspace-plan.md)
 > for the current status, configuration principles, release gates, and implementation
-> milestones. The repository is public, but currently has no root `LICENSE` file;
-> a public repository is not automatically licensed for reuse.
+> milestones.
 
-**Suomeksi:** Tämä on Panmentiksen kehittyvä yritystyötila. Nykyinen Company Brain
-on yhden käyttäjän paikallinen esikatselu. Bedrock-mallin voi määrittää, mutta AWS:n
-CDK-pino on luonnos eikä varmennettu tuotantojulkaisu. Älä julkaise paikallista
-sovellusta internetiin. Python-taustassa on valinnainen, vain lukeva Twenty API
--yhteys sekä englannin- ja suomenkielinen yrityskenttien tarkistusnäkymä. Koko
-CRM-käyttöliittymä, jaetut työtilat ja lisäliitännät ovat vielä työn alla. Upstream
-Twenty sisältää englannin ja suomen kielikatalogit. Katso
+Panmentis source code and documentation are licensed under Apache-2.0; see
+[`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Research/contact datasets, generated
+reports, and imported materials are excluded from that grant. Review those files
+before redistributing the repository. No Twenty source code is included here.
+
+**Suomeksi:** Tämä repositorio sisältää Panmentis-sovelluksen, ei Twenty CRM:n
+lähdekoodia. Paikallinen tila on yhä yhden käyttäjän SQLite-esikatselu. AWS:n CDK
+määrittelee Cognito-tunnistautumisen, jaetun PostgreSQL-tallennuksen ja erillisen
+työntekijän yhden yrityksen julkaisua varten, mutta sitä ei ole vielä julkaistu tai
+varmennettu yrityksen AWS-tilillä. Älä pidä sitä tuotantovalmiina ennen kirjautumisen,
+yhteisten tietojen, palautuksen ja peruutuksen kokeilua. Twenty-liitin on vain lukeva.
+Katso
 [avoimen lähdekoodin ja tiimikäytön suunnitelma](docs/open-source-workspace-plan.md).
 
 ## Company Brain — Local Durable Workspace
@@ -41,8 +43,9 @@ and business schema are unchanged.
 
 An optional read-only connector can fetch company records from a self-hosted or
 hosted Twenty workspace and inspect the Companies field layout in English or
-Finnish. Open `/twenty/schema` from the local dashboard. Configure `TWENTY_BASE_URL`
-and `TWENTY_API_KEY` on the server; see
+Finnish. When configured, the Company Brain worker can also use its bounded,
+read-only `search_twenty_companies` tool. Open `/twenty/schema` from the dashboard.
+Configure `TWENTY_BASE_URL` and `TWENTY_API_KEY` on the server; see
 [the Twenty connector guide](docs/twenty-connector.md).
 
 ### Start the preview
@@ -64,7 +67,7 @@ For a single queued task, run `python -m company_brain.worker --once`.
 Default **demo mode is deterministic**, makes no AWS calls, and creates an explicitly
 labeled demonstration artifact. It does not perform AI research or generate real answers.
 
-### Enable real Bedrock inference
+### Enable Bedrock inference
 
 Set `BRAIN_MODEL_MODE=bedrock`, `AWS_REGION`, and an accessible, Converse-compatible
 `BEDROCK_MODEL_ID` in `.env`. Configure **both** token prices for that exact model in
@@ -82,18 +85,28 @@ inference with verified prices; special pricing, thinking modes, caching and pro
 tools are not enabled. Grant only the required Bedrock invocation/token-counting
 access for the configured model/profile. No AWS resources are provisioned by this app.
 
+### Enable the company Kimi MCP route
+
+The worker can use the configured Kimi MCP endpoint with
+`BRAIN_MODEL_MODE=kimi_mcp`, `KIMI_MCP_ENDPOINT`, and a server-only
+`KIMI_K3_MCP_TOKEN`. Set `BRAIN_MCP_CALL_USD` to a conservative per-call budget
+reservation. The endpoint does not return token usage to this client, so cost is
+tracked at that configured fixed reservation rather than as provider-reconciled
+tokens. The worker keeps its existing task, daily, tool, and deadline limits.
+Never put the MCP token in browser settings or a task prompt.
+
 ### Authority and execution guarantees
 
 - Server configuration controls task/daily budgets, model/input/output/tool-call
   limits, wall-clock deadlines, and tool grants. Clients cannot change them.
-- Only `calculate` (bounded arithmetic, never `eval`) and `save_document` (internal
-  Markdown deliverables) exist. The model chooses tools through validated JSON
-  actions. Email, browsing, arbitrary code execution, CRM writes and deployments are
-  not connected. The optional Twenty company-read endpoint is separate from task
-  tools. Extend the registry only with deterministic authorization and validation.
-- SQLite WAL transactions persist tasks, checkpoints, append-only activity, artifacts
-  and a usage ledger. HTTP submissions require an idempotency key. All local tool
-  effects commit with their checkpoint, avoiding duplicate artifacts on recovery.
+- Tools are explicitly granted per task. They include `calculate` (bounded arithmetic),
+  `save_document` (internal Markdown deliverables), and optionally
+  `search_twenty_companies` (name/domain lookup only when a Twenty key is configured).
+  Email, CRM writes, arbitrary code execution, and deployment actions are not enabled.
+- SQLite WAL persists local development data. Setting `BRAIN_DATABASE_URL` or the
+  `BRAIN_DATABASE_HOST` family selects PostgreSQL for shared deployments. HTTP
+  submissions require an idempotency key; PostgreSQL worker claims use row locks so
+  multiple workers do not claim the same task.
 - Worker leases heartbeat and carry fencing tokens. After a crash, a worker reclaims
   the expired lease (normally within 30 seconds). Deadlines include time spent down.
   Transient provider failures retry with bounded backoff, at most three claim attempts.
@@ -110,20 +123,14 @@ access for the configured model/profile. No AWS resources are provisioned by thi
 
 ### Scope and production boundary
 
-This is a **localhost-only, single-user foundation**, not the production multi-employee
-platform. The local host/remote-address checks, same-origin write header, CSP and
-plain-text artifact rendering protect the preview, but are not employee authentication.
-Do not expose it via a tunnel, reverse proxy or public deployment. Private task data
-is stored unencrypted in the local SQLite file; normal OS access controls apply.
-The database file is ignored by Git. Back up the live database using SQLite's backup
-API, not by copying only the main file while WAL writers are active.
-
-Production still requires Supabase Auth, tenant/resource authorization and RLS,
-PostgreSQL/queue and shared object storage adapters, isolated worker deployment,
-approval-gated external tools, organization-wide quotas, immutable audit storage,
-monitoring and tested backups. This local worker uses durable checkpoints directly;
-it does not yet depend on LangGraph or ECS. Existing research data is neither read
-nor imported into tasks automatically.
+`AUTH_MODE=local` keeps the laptop preview loopback-only. The AWS CDK profile now
+defines Cognito-hosted MFA sign-in, ALB authentication, PostgreSQL, separate web and
+worker services, private database access, managed secrets, and automated RDS backups.
+It is a single-company deployment foundation; it is not a multi-tenant SaaS. See
+[`infra/cdk/README.md`](infra/cdk/README.md) for setup and current limitations. Do
+not call a deployment production-ready until the CDK stack has been synthesized and
+deployed in the owning company account, employee sign-in and shared task persistence
+have been checked, and restore/upgrade procedures have been exercised.
 
 Run the isolated tests (no AWS or Supabase network calls):
 

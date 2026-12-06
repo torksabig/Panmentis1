@@ -1,9 +1,0 @@
-{
-  "url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/EnergyData/Monthly/ListByProperty?Record=LocationName&SearchString=15&ReportingGroup=Electricity&StartTime=2023-01-01&EndTime=2025-12-31&Normalization=false",
-  "resolved_url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/EnergyData/Monthly/ListByProperty?Record=LocationName&SearchString=15&ReportingGroup=Electricity&StartTime=2023-01-01&EndTime=2025-12-31&Normalization=false",
-  "file": "data/helsinki-v0.1/raw/energy_01_Electricity.json",
-  "bytes": 155513,
-  "sha256": "1ace954c5bdddfa06def5a9f2e867856ca3cf36f7a01fdb2d78e433c4eda606c",
-  "complete_asset": true,
-  "retrieved_at": "2026-10-31T22:47:36.332814+00:00"
-}

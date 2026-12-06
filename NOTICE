@@ -1,0 +1,13 @@
+Panmentis
+Copyright 2026 Panmentis contributors
+
+The Panmentis application source, documentation, and infrastructure code in this
+repository are made available under Apache License 2.0, except for files or
+subdirectories carrying a separate license or notice.
+
+Research datasets, personal/contact information, generated reports, customer or
+employee records, and other imported materials are not covered by this notice or
+licensed for redistribution by the Apache license. Review and remove those materials
+before redistribution or deployment. This repository does not include Twenty CRM
+source code. Twenty is a separate upstream project; its licensing and attribution
+apply to the Twenty product and any Twenty source that may be separately obtained.
