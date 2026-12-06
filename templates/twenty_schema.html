@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Twenty Companies schema · Panmentis</title>
+  <link rel="stylesheet" href="/static/twenty_schema.css">
+  <script src="/static/twenty_schema.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a id="back-link" href="/">← Back to workspace</a>
+      <label for="language" id="language-label">Language</label>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option>
+        <option value="fi-FI">Suomi</option>
+      </select>
+    </header>
+    <section aria-labelledby="page-title">
+      <h1 id="page-title">Twenty Companies fields</h1>
+      <p id="intro">Inspect the field layout from your connected Twenty workspace. This page only reads metadata.</p>
+      <div class="toolbar">
+        <p id="status" role="status" aria-live="polite">Loading fields…</p>
+        <button id="refresh" type="button">Refresh</button>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr>
+            <th id="name-heading" scope="col">Field name</th>
+            <th id="label-heading" scope="col">Label</th>
+            <th id="type-heading" scope="col">Type</th>
+            <th id="kind-heading" scope="col">Kind</th>
+            <th id="options-heading" scope="col">Options</th>
+          </tr></thead>
+          <tbody id="fields"></tbody>
+        </table>
+      </div>
+      <p id="privacy-note" class="note">API keys stay on the Panmentis server. This page does not create or edit Twenty data.</p>
+    </section>
+  </main>
+</body>
+</html>

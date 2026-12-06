@@ -140,6 +140,10 @@ class CRM:
         self.reader = reader or NotionReader(self.token)
         self.lock = threading.Lock()
         with store.transaction() as connection:
+            if store.settings.database_url:
+                from company_brain.store import SCHEMA_LOCK_ID
+
+                connection.execute("SELECT pg_advisory_xact_lock(?)", (SCHEMA_LOCK_ID,))
             connection.execute("CREATE TABLE IF NOT EXISTS crm_cache (id INTEGER PRIMARY KEY CHECK(id=1), snapshot TEXT, refreshed_at REAL, attempted_at REAL, error TEXT)")
             connection.execute("INSERT OR IGNORE INTO crm_cache(id) VALUES(1)")
 

@@ -1,9 +1,0 @@
-{
-  "url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/EnergyData/Monthly/ListByProperty?Record=LocationName&SearchString=Ne&ReportingGroup=Heat&StartTime=2023-01-01&EndTime=2025-12-31&Normalization=false",
-  "resolved_url": "https://helsinki-openapi.nuuka.cloud/api/v1.0/EnergyData/Monthly/ListByProperty?Record=LocationName&SearchString=Ne&ReportingGroup=Heat&StartTime=2023-01-01&EndTime=2025-12-31&Normalization=false",
-  "file": "data/helsinki-v0.1/raw/energy_37_Heat.json",
-  "bytes": 178878,
-  "sha256": "37a3db553d8a0de891542fdf5fe074c2da7c66364903f22c109d84bdd9d30742",
-  "complete_asset": true,
-  "retrieved_at": "2026-10-31T22:48:22.434469+00:00"
-}

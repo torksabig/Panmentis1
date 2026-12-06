@@ -2,11 +2,18 @@
 
 import json
 import os
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 
 DEFAULT_ENDPOINT = "https://ya6433qldlgu3zvhjqhh2cblyq0jdvpg.lambda-url.eu-west-1.on.aws/mcp"
+MAX_RESPONSE_BYTES = 2 * 1024 * 1024
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+        return None
 
 
 def _token():
@@ -20,17 +27,28 @@ def _token():
 
 
 def call_tool(name, arguments, timeout=900):
+    endpoint = os.getenv("KIMI_MCP_ENDPOINT", DEFAULT_ENDPOINT).strip()
+    try:
+        parsed = urllib.parse.urlsplit(endpoint)
+        _ = parsed.port
+    except ValueError:
+        raise RuntimeError("Kimi MCP endpoint is not a valid URL") from None
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or parsed.fragment:
+        raise RuntimeError("Kimi MCP endpoint must be HTTPS without embedded credentials")
     payload = json.dumps({
         "jsonrpc": "2.0", "id": 1, "method": "tools/call",
         "params": {"name": name, "arguments": arguments},
     }, separators=(",", ":")).encode("utf-8")
     request = urllib.request.Request(
-        os.getenv("KIMI_MCP_ENDPOINT", DEFAULT_ENDPOINT), data=payload,
+        endpoint, data=payload,
         headers={"Authorization": "Bearer " + _token(),
                  "Content-Type": "application/json", "Accept": "application/json, text/event-stream"},
     )
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    with urllib.request.build_opener(NoRedirect()).open(request, timeout=timeout) as response:
+        raw = response.read(MAX_RESPONSE_BYTES + 1)
+    if len(raw) > MAX_RESPONSE_BYTES:
+        raise RuntimeError("Kimi MCP response exceeded the size limit")
+    result = json.loads(raw.decode("utf-8"))
     if "error" in result:
         raise RuntimeError(str(result["error"])[:500])
     if result.get("result", {}).get("isError"):

@@ -62,6 +62,16 @@ class Worker:
             else:
                 if action["tool"] == "calculate":
                     result = calculate(action["arguments"]["expression"])
+                elif action["tool"] == "search_twenty_companies":
+                    from company_brain.twenty import TwentyReader
+
+                    query = action["arguments"]["query"].strip().casefold()
+                    if len(query) < 2:
+                        raise ValueError("Company search needs at least two characters")
+                    matches = [company for company in TwentyReader.from_env().list_companies()
+                               if query in (company.get("name") or "").casefold()
+                               or query in (company.get("domainName") or "").casefold()]
+                    result = {"count": len(matches), "companies": matches[:5], "read_only": True}
                 else:
                     arguments = action["arguments"]
                     contract = policy.get("process")
@@ -97,6 +107,8 @@ class Worker:
                 policy = json.loads(task["policy"])
                 if policy["mode"] != self.settings.mode or policy["model_id"] != self.settings.model_id:
                     raise ValueError("Task model configuration differs from this worker; restore matching configuration")
+                if policy["mode"] == "kimi_mcp" and policy.get("mcp_call_price") != self.settings.mcp_call_price:
+                    raise ValueError("Task Kimi MCP cost reservation differs from this worker; restore matching configuration")
                 if "pending_response" in checkpoint:
                     if self.apply_response(task_id, owner):
                         break

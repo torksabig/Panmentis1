@@ -105,5 +105,47 @@ class BedrockModel:
         return text, self.cost(input_tokens, output_tokens), input_tokens, output_tokens
 
 
+class KimiMCPModel:
+    """Use the configured company Kimi MCP route under the app's fixed call budget."""
+
+    name = "kimi-mcp/auto"
+
+    def __init__(self, settings):
+        from company_brain.kimi_client import _token
+
+        _token()
+        self.settings = settings
+
+    def prepare(self, messages, permitted, remaining_seconds):
+        from company_brain.store import LimitReached
+
+        prompt = json.dumps({"messages": messages, "tools": permitted}, ensure_ascii=False)
+        system = system_prompt(permitted)
+        approximate_tokens = (len(prompt.encode("utf-8")) + len(system.encode("utf-8"))) // 2
+        if approximate_tokens > self.settings.max_input_tokens:
+            raise LimitReached("Kimi MCP input-token estimate exceeds the configured limit")
+        if remaining_seconds <= 0:
+            raise LimitReached("Task deadline reached")
+        return self.settings.mcp_call_price, {
+            "prompt": prompt,
+            "system_prompt": system,
+            "model": "auto",
+            "task_type": "lightweight_automation",
+            "max_tokens": self.settings.max_output_tokens,
+            "timeout": max(1, min(900, int(remaining_seconds))),
+        }
+
+    def invoke(self, messages, prepared):
+        from company_brain.kimi_client import call_tool
+
+        arguments = {key: value for key, value in prepared.items() if key != "timeout"}
+        response = call_tool("model_chat", arguments, timeout=prepared["timeout"])
+        return response, self.settings.mcp_call_price, None, None
+
+
 def create_model(settings):
-    return DemoModel() if settings.mode == "demo" else BedrockModel(settings)
+    if settings.mode == "demo":
+        return DemoModel()
+    if settings.mode == "kimi_mcp":
+        return KimiMCPModel(settings)
+    return BedrockModel(settings)

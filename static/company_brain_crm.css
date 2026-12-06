@@ -1,5 +1,8 @@
 .crm-dashboard{margin:32px 0;border:1px solid var(--line);border-radius:8px;padding:20px;background:#ffffff}
 .crm-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.crm-actions{display:flex;align-items:center;gap:8px}
+.crm-actions a{border:1px solid var(--line);background:transparent;border-radius:5px;padding:8px 10px;font-size:12px;color:var(--ink);text-decoration:none}
+.crm-actions a:hover{background:var(--accent-soft)}
 .crm-heading h2{font:18px Arial,Helvetica,sans-serif;margin:0}
 #crm-refresh,.crm-filters button{border:1px solid var(--line);background:transparent;border-radius:5px;padding:8px 10px;font-size:12px;color:var(--ink)}
 #crm-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}

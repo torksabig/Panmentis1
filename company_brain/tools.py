@@ -12,6 +12,10 @@ TOOLS = {
         "description": "Save a Markdown document as a task deliverable, not to external systems.",
         "arguments": {"title": "string, up to 120 characters", "content": "string, up to 20000 characters"},
     },
+    "search_twenty_companies": {
+        "description": "Read up to five matching companies from the connected Twenty workspace. Search name or domain only; never modify CRM data.",
+        "arguments": {"query": "string, 2 to 160 characters"},
+    },
 }
 
 
@@ -42,7 +46,7 @@ def validate_action(action, permitted):
     schema = TOOLS[action["tool"]]["arguments"]
     if not isinstance(arguments, dict) or set(arguments) != set(schema):
         raise ValueError("Tool arguments do not match the server schema")
-    limits = {"expression": 200, "title": 120, "content": 20000}
+    limits = {"expression": 200, "title": 120, "content": 20000, "query": 160}
     if any(not isinstance(value, str) or not value.strip() or len(value) > limits[key] for key, value in arguments.items()):
         raise ValueError("Tool arguments exceed allowed types or sizes")
 
