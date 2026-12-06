@@ -4,6 +4,13 @@
 from what still needs implementation. The root README remains the operational
 guide for the current local preview.
 
+**Repository boundary:** this Git repository contains the Python automation
+backend. The separate `twenty-main` folder is a source archive of upstream Twenty
+and is not part of this Git checkout. No Twenty source
+or runtime integration is currently included here. If Twenty code is ever brought
+into this repository, retain its upstream AGPLv3 and Twenty Application Exception,
+and review files marked `@license Enterprise` separately before redistribution.
+
 ## English
 
 Panmentis is intended to run in a workspace controlled by each company. The
@@ -21,19 +28,28 @@ secrets in browser-visible settings.
   standard AWS credential chain. The app does not provision AWS resources.
 - `infra/cdk` contains an AWS deployment draft using ECS Fargate, RDS PostgreSQL,
   Cognito, and S3. It has not been verified as a secure, working team deployment.
+- The current CDK draft starts two app tasks, while the app uses local SQLite and
+  does not read the injected `CRM_DATABASE_SECRET`. The app's request guard rejects
+  non-local clients, and the Cognito verifier is not connected to the request path.
+  The draft therefore cannot currently serve the online workspace it sketches.
+- The CDK stack now refuses to synthesize without `ACM_CERTIFICATE_ARN` and always
+  configures the public load balancer for HTTPS with HTTP redirected to HTTPS.
 - `deploy/laptop` supports a private laptop pilot. It is not public cloud hosting.
 - `.env.example` documents several integrations and limits. It does not mean every
   listed integration is enabled, multi-tenant, or suitable for production.
 - The repository is public, but there is currently no root `LICENSE` file. Do not
   describe the code as licensed for open-source reuse until a license and included
   assets have been reviewed and the license is published.
+- The separate Twenty source archive has its own upstream license terms; those terms
+  do not automatically license this Python repository or any future integration.
 
 ### Release milestones
 
 1. **Open-source release gate:** select a license; review the provenance and license
    of code, data, generated documents, and third-party assets; check the public tree
    for credentials and private customer or employee data; document contribution and
-   security-reporting processes.
+   security-reporting processes. Keep any imported Twenty source and Enterprise
+   files within their respective upstream terms.
 2. **Organization configuration:** define a supported configuration contract for
    company-owned AWS accounts, Bedrock, database, object storage, identity provider,
    email/calendar/CRM connections, and secrets. Keep providers optional and document
@@ -67,9 +83,10 @@ secrets in browser-visible settings.
 
 ### Tracked work
 
-The first implementation issue is **Prepare Panmentis for an open, configurable
-team workspace**. Work should proceed in reviewable pull requests, starting with the
-license and public-data review, then the deployment and tenant-security gates above.
+Implementation is tracked by [issue #1: open, configurable team workspace](https://github.com/torksabig/Panmentis1/issues/1)
+and [issue #3: authenticated, persistent AWS workspace](https://github.com/torksabig/Panmentis1/issues/3).
+Work should proceed in reviewable pull requests, starting with the license and
+public-data review, then the deployment and tenant-security gates above.
 
 ## Suomeksi
 
@@ -78,6 +95,12 @@ työympäristössä. Yrityksen tulee hallita hosting-tiliä, verkkotunnusta,
 käyttöoikeuksia, dataa, varmuuskopioita ja palvelutunnuksia. Asetukset tehdään
 dokumentoiduilla ympäristömuuttujilla tai ylläpitonäkymässä, ei muokkaamalla
 lähdekoodia tai näyttämällä salaisuuksia selaimessa.
+
+**Repositorion rajaus:** tämä Git-repositorio sisältää Python-automaatiotaustan,
+ei Twenty CRM:n lähdekoodia. Erillinen `twenty-main`-kansio sisältää upstream
+Twentyn lähdearkiston, jota ei ole tässä Git-checkoutissa.
+Twenty-koodin tuominen edellyttäisi AGPLv3- ja Twenty Application Exception -ehtojen
+säilyttämistä sekä `@license Enterprise`-tiedostojen erillistä tarkistusta.
 
 ### Nykytila
 
@@ -88,11 +111,20 @@ lähdekoodia tai näyttämällä salaisuuksia selaimessa.
   tunnistetietoketjun kautta. Sovellus ei luo AWS-resursseja.
 - `infra/cdk` sisältää AWS-julkaisuluonnoksen (ECS Fargate, RDS PostgreSQL,
   Cognito ja S3). Toimivaa ja turvallista tiimijulkaisua ei ole varmennettu.
+- Nykyinen CDK-luonnos käynnistää kaksi sovellusinstanssia, vaikka sovellus käyttää
+  paikallista SQLite-tietokantaa eikä lue sille annettua `CRM_DATABASE_SECRET`-
+  salaisuutta. Sovelluksen pyyntötarkistus estää etäkäytön eikä Cognito-tarkistin
+  ole kytketty pyyntöihin. Luonnos ei siten tällä hetkellä palvele siinä hahmoteltua
+  verkkotyötilaa.
+- CDK-pino ei nyt synny ilman `ACM_CERTIFICATE_ARN`-asetusta. Julkinen
+  kuormantasaaja käyttää HTTPS-yhteyttä ja ohjaa HTTP-liikenteen HTTPS:ään.
 - `deploy/laptop` mahdollistaa yksityisen kannettavan tietokoneen pilotin, ei
   julkista pilvipalvelua.
 - Julkinen GitHub-repositorio ei sisällä juuritason `LICENSE`-tiedostoa.
   Koodia ei pidä kuvata uudelleenkäytettäväksi avoimen lähdekoodin lisenssillä,
   ennen kuin lisenssi ja mukana olevat aineistot on tarkistettu ja lisenssi lisätty.
+- Erillisen Twenty-lähdearkiston lisenssiehdot eivät automaattisesti kata tätä
+  Python-repositoriota tai tulevaa integraatiota.
 
 ### Julkaisun työvaiheet
 

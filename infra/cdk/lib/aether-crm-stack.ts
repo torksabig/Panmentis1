@@ -38,13 +38,16 @@ export class AetherCrmStack extends cdk.Stack {
     const container = task.addContainer('Web', { image: ecs.ContainerImage.fromEcrRepository(repository, 'latest'), logging: ecs.LogDrivers.awsLogs({ streamPrefix: 'aether-crm' }), environment: { CRM_AUTH_MODE: 'cognito', BRAIN_MODEL_MODE: 'demo' }, secrets: { CRM_DATABASE_SECRET: ecs.Secret.fromSecretsManager(dbSecret) } });
     container.addPortMappings({ containerPort: 5000 });
     const certificateArn = process.env.ACM_CERTIFICATE_ARN;
+    if (!certificateArn) {
+      throw new Error('ACM_CERTIFICATE_ARN is required; do not deploy the public workspace over plain HTTP.');
+    }
     const alb = new ecsPatterns.ApplicationLoadBalancedFargateService(this, 'CrmWeb', {
       cluster, taskDefinition: task, desiredCount: 2, publicLoadBalancer: true, assignPublicIp: false,
-      listenerPort: certificateArn ? 443 : 80,
-      redirectHTTP: Boolean(certificateArn),
+      listenerPort: 443,
+      redirectHTTP: true,
       circuitBreaker: { rollback: true },
       minHealthyPercent: 100,
-      ...(certificateArn ? { certificate: acm.Certificate.fromCertificateArn(this, 'CrmCertificate', certificateArn) } : {}),
+      certificate: acm.Certificate.fromCertificateArn(this, 'CrmCertificate', certificateArn),
     });
     alb.targetGroup.configureHealthCheck({ path: '/health/local', healthyHttpCodes: '200' });
     database.connections.allowFrom(alb.service, ec2.Port.tcp(5432), 'CRM service to RDS');

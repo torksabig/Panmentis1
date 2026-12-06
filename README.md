@@ -1,9 +1,10 @@
 # Aether Applied Automation Backend
 
-> **Panmentis / Panmentis — English | Suomi**
+> **Panmentis backend — English | Suomi**
 >
-> This repository is the evolving Panmentis company-workspace project. Today the
-> durable Company Brain preview is a **single-user, localhost-only** service. AWS
+> This repository contains the Panmentis/Aether Python automation backend; it is
+> not the Twenty CRM source tree. Today the durable Company Brain preview is a
+> **single-user, localhost-only** service. AWS
 > Bedrock inference is configurable; the AWS CDK stack is an infrastructure draft,
 > not a verified production deployment. Do not expose the current local app to the
 > public internet. Finnish and English UI support, shared workspaces, and company
