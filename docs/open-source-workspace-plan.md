@@ -1,0 +1,126 @@
+# Panmentis: open-source and team-workspace plan
+
+**Status:** planning baseline, 6 December 2026. This page separates what exists
+from what still needs implementation. The root README remains the operational
+guide for the current local preview.
+
+## English
+
+Panmentis is intended to run in a workspace controlled by each company. The
+company should own its hosting account, domain, user access, data, backups, and
+provider credentials. Configuration should be made through documented environment
+settings or an administrator interface, not by editing source code or placing
+secrets in browser-visible settings.
+
+### Current verified capabilities
+
+- The Company Brain app and worker use a local SQLite database and are documented
+  as a single-user, localhost-only preview.
+- Demo inference is the default. AWS Bedrock inference can be enabled by configuring
+  the model, region, verified per-token prices, and AWS credentials through the
+  standard AWS credential chain. The app does not provision AWS resources.
+- `infra/cdk` contains an AWS deployment draft using ECS Fargate, RDS PostgreSQL,
+  Cognito, and S3. It has not been verified as a secure, working team deployment.
+- `deploy/laptop` supports a private laptop pilot. It is not public cloud hosting.
+- `.env.example` documents several integrations and limits. It does not mean every
+  listed integration is enabled, multi-tenant, or suitable for production.
+- The repository is public, but there is currently no root `LICENSE` file. Do not
+  describe the code as licensed for open-source reuse until a license and included
+  assets have been reviewed and the license is published.
+
+### Release milestones
+
+1. **Open-source release gate:** select a license; review the provenance and license
+   of code, data, generated documents, and third-party assets; check the public tree
+   for credentials and private customer or employee data; document contribution and
+   security-reporting processes.
+2. **Organization configuration:** define a supported configuration contract for
+   company-owned AWS accounts, Bedrock, database, object storage, identity provider,
+   email/calendar/CRM connections, and secrets. Keep providers optional and document
+   required permissions, costs, data flow, and unsupported capabilities.
+3. **Shared workspace security:** implement employee authentication, tenant
+   isolation, role-based access, safe session handling, and an audit trail. Verify
+   that one organization cannot read another organization's records.
+4. **Online deployment:** make the CDK stack deployable and reproducible; use HTTPS,
+   private database networking, managed secrets, durable shared storage, monitored
+   backups, restore procedures, upgrades, and rollback. Validate the web and worker
+   processes as a single deployment before calling it production-ready.
+5. **Finnish and English:** provide language selection and complete translations for
+   navigation, forms, errors, dates, and accessibility text. Define a default locale
+   and fallback behavior; do not translate user-entered CRM data automatically.
+6. **Team onboarding:** document administrator setup, invitations, company
+   configuration, data import/export, backup/restore, and offboarding.
+
+### Configuration principles
+
+- Store credentials in the selected cloud's secret manager or the host's protected
+  credential chain. Never commit secrets, paste them into prompts, or expose them to
+  the browser.
+- Keep `demo` mode safe and explicit. Live inference must require an administrator to
+  select the exact provider/model and cost limits.
+- Provider adapters must have narrow permissions, explicit enablement, timeouts,
+  audit events, and documented data sent to third parties.
+- Do not enable external writes or outbound email until tenant permissions and
+  approval controls are implemented and documented.
+- Treat local laptop hosting, a single-tenant cloud deployment, and a multi-tenant
+  service as different security and operations profiles.
+
+### Tracked work
+
+The first implementation issue is **Prepare Panmentis for an open, configurable
+team workspace**. Work should proceed in reviewable pull requests, starting with the
+license and public-data review, then the deployment and tenant-security gates above.
+
+## Suomeksi
+
+Panmentis on tarkoitus ottaa käyttöön kunkin yrityksen omassa hallitussa
+työympäristössä. Yrityksen tulee hallita hosting-tiliä, verkkotunnusta,
+käyttöoikeuksia, dataa, varmuuskopioita ja palvelutunnuksia. Asetukset tehdään
+dokumentoiduilla ympäristömuuttujilla tai ylläpitonäkymässä, ei muokkaamalla
+lähdekoodia tai näyttämällä salaisuuksia selaimessa.
+
+### Nykytila
+
+- Company Brain ja taustatyöntekijä käyttävät paikallista SQLite-tietokantaa.
+  Nykyinen versio on dokumentoitu yhden käyttäjän paikalliseksi esikatseluksi.
+- Demo-tila on oletus. AWS Bedrockin voi ottaa käyttöön määrittämällä mallin,
+  alueen, varmennetut token-hinnat ja AWS-tunnukset AWS:n tavallisen
+  tunnistetietoketjun kautta. Sovellus ei luo AWS-resursseja.
+- `infra/cdk` sisältää AWS-julkaisuluonnoksen (ECS Fargate, RDS PostgreSQL,
+  Cognito ja S3). Toimivaa ja turvallista tiimijulkaisua ei ole varmennettu.
+- `deploy/laptop` mahdollistaa yksityisen kannettavan tietokoneen pilotin, ei
+  julkista pilvipalvelua.
+- Julkinen GitHub-repositorio ei sisällä juuritason `LICENSE`-tiedostoa.
+  Koodia ei pidä kuvata uudelleenkäytettäväksi avoimen lähdekoodin lisenssillä,
+  ennen kuin lisenssi ja mukana olevat aineistot on tarkistettu ja lisenssi lisätty.
+
+### Julkaisun työvaiheet
+
+1. **Avoimen lähdekoodin julkaisuehdot:** valitse lisenssi; tarkista koodin,
+   datan, luotujen dokumenttien ja kolmannen osapuolen aineistojen alkuperä ja
+   lisenssit; tarkista julkisesta repositoriosta tunnukset ja yksityiset asiakas-
+   tai työntekijätiedot; dokumentoi osallistumis- ja tietoturvailmoitukset.
+2. **Yrityskohtaiset asetukset:** määritä tuetut asetukset yrityksen AWS-tilille,
+   Bedrockille, tietokannalle, tiedostotallennukselle, tunnistautumiselle ja
+   sähköposti-, kalenteri- ja CRM-yhteyksille. Dokumentoi käyttöoikeudet,
+   kustannukset, tietovirrat ja rajaukset.
+3. **Jaetun työtilan suojaus:** toteuta työntekijöiden tunnistautuminen,
+   organisaatioiden datan eristys, roolit, istuntojen suojaus ja auditointiloki.
+   Varmista, ettei organisaatio pääse toisen tietoihin.
+4. **Verkkojulkaisu:** viimeistele ja varmista CDK-julkaisu, HTTPS, yksityinen
+   tietokantaverkko, salaisuuksien hallinta, jaettu tallennus, valvotut
+   varmuuskopiot sekä palautus-, päivitys- ja peruutusohjeet. Testaa web- ja
+   worker-prosessit yhdessä ennen tuotantovalmiudesta kertomista.
+5. **Suomi ja englanti:** lisää kielen valinta ja täydet käyttöliittymäkäännökset
+   valikoihin, lomakkeisiin, virheisiin, päivämääriin ja saavutettavuusteksteihin.
+   Määritä oletuskieli ja varakäytös; älä käännä CRM:n käyttäjäsisältöä automaattisesti.
+6. **Tiimin käyttöönotto:** dokumentoi ylläpitäjän asetukset, kutsut,
+   yritysasetukset, tuonti ja vienti, varmuuskopiointi, palautus ja käyttäjän
+   poistaminen.
+
+## How to contribute
+
+Before implementation begins, confirm the repository license and public-data review.
+Then split milestones into focused pull requests. Keep deployment claims tied to
+evidence from a real environment; do not publish secrets, private CRM exports, or
+customer material in examples.

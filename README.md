@@ -1,5 +1,26 @@
 # Aether Applied Automation Backend
 
+> **Panmentis / Panmentis — English | Suomi**
+>
+> This repository is the evolving Panmentis company-workspace project. Today the
+> durable Company Brain preview is a **single-user, localhost-only** service. AWS
+> Bedrock inference is configurable; the AWS CDK stack is an infrastructure draft,
+> not a verified production deployment. Do not expose the current local app to the
+> public internet. Finnish and English UI support, shared workspaces, and company
+> system connectors are planned work, not completed features.
+>
+> See [Open-source and team-workspace plan](docs/open-source-workspace-plan.md)
+> for the current status, configuration principles, release gates, and implementation
+> milestones. The repository is public, but currently has no root `LICENSE` file;
+> a public repository is not automatically licensed for reuse.
+
+**Suomeksi:** Tämä on Panmentiksen kehittyvä yritystyötila. Nykyinen Company Brain
+on yhden käyttäjän paikallinen esikatselu. Bedrock-mallin voi määrittää, mutta AWS:n
+CDK-pino on luonnos eikä varmennettu tuotantojulkaisu. Älä julkaise paikallista
+sovellusta internetiin. Suomen- ja englanninkielinen käyttöliittymä, jaetut
+työtilat ja yritysjärjestelmien liitännät ovat vielä työn alla. Katso
+[avoimen lähdekoodin ja tiimikäytön suunnitelma](docs/open-source-workspace-plan.md).
+
 ## Company Brain — Local Durable Workspace
 
 For the dedicated old-laptop pilot, see `docs/laptop-hosting.md`: private localhost
