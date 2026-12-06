@@ -39,8 +39,9 @@ Markdown deliverables with model provenance. The existing Supabase health endpoi
 and business schema are unchanged.
 
 An optional read-only connector can fetch company records from a self-hosted or
-hosted Twenty workspace. Configure `TWENTY_BASE_URL` and `TWENTY_API_KEY` on the
-server; see [the Twenty connector guide](docs/twenty-connector.md).
+hosted Twenty workspace and inspect the Companies field layout. Configure
+`TWENTY_BASE_URL` and `TWENTY_API_KEY` on the server; see
+[the Twenty connector guide](docs/twenty-connector.md).
 
 ### Start the preview
 

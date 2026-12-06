@@ -173,6 +173,15 @@ def create_app(settings=None):
             return jsonify({"configured": bool(os.getenv("TWENTY_API_KEY", "").strip()), "read_only": True,
                             "companies": None, "error": str(error)}), 503
 
+    @application.get("/api/twenty/company-schema")
+    def twenty_company_schema():
+        try:
+            company = TwentyReader.from_env().get_company_schema()
+            return jsonify({"configured": True, "read_only": True, "company": company})
+        except TwentyError as error:
+            return jsonify({"configured": bool(os.getenv("TWENTY_API_KEY", "").strip()),
+                            "read_only": True, "company": None, "error": str(error)}), 503
+
     @application.post("/api/crm/refresh")
     def crm_refresh():
         state, status = crm.refresh()

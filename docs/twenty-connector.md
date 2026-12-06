@@ -34,7 +34,24 @@ http://127.0.0.1:5000/api/twenty/companies
 The endpoint performs paginated `GET /rest/companies` requests and returns only
 `id`, `name`, `domainName`, `createdAt`, and `updatedAt`. It reads up to 5,000
 companies, 200 per page, with an 8 MiB response limit per page. It does not fetch
-people, custom fields, or metadata, and it has no create, update, or delete route.
+people or custom company values, and it has no create, update, or delete route.
+
+## Inspect the Companies layout
+
+Open:
+
+```text
+http://127.0.0.1:5000/api/twenty/company-schema
+```
+
+This reads the workspace's metadata API and returns the Companies object plus
+its field names, labels, types, active/system flags, and select options. The key
+must be allowed to read metadata as well as company records. This is useful for
+preparing a future import mapping; it does not create fields or records.
+
+Each read has a 90-second overall limit, a 15-second per-request timeout, and an
+8 MiB response limit per page. API and network errors are returned without
+including the API key or raw response body.
 
 This is an API foundation for later CRM views and imports, not a finished CRM
 screen. The Panmentis app remains localhost-only; the current AWS stack is not
