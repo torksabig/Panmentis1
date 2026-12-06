@@ -40,6 +40,9 @@ secrets in browser-visible settings.
 - The repository is public, but there is currently no root `LICENSE` file. Do not
   describe the code as licensed for open-source reuse until a license and included
   assets have been reviewed and the license is published.
+- The tracked tree contains application code alongside datasets, generated files,
+  PDFs, and media. A first limited scan found no matches for common high-confidence
+  credential formats; this is not a full secrets, personal-data, or provenance audit.
 - The separate Twenty source archive has its own upstream license terms; those terms
   do not automatically license this Python repository or any future integration.
 
@@ -123,6 +126,10 @@ säilyttämistä sekä `@license Enterprise`-tiedostojen erillistä tarkistusta.
 - Julkinen GitHub-repositorio ei sisällä juuritason `LICENSE`-tiedostoa.
   Koodia ei pidä kuvata uudelleenkäytettäväksi avoimen lähdekoodin lisenssillä,
   ennen kuin lisenssi ja mukana olevat aineistot on tarkistettu ja lisenssi lisätty.
+- Seurattu sisältö sisältää sovelluskoodin lisäksi aineistoja, luotuja tiedostoja,
+  PDF-tiedostoja ja mediaa. Ensimmäinen rajattu tarkistus ei löytänyt yleisiä,
+  korkean varmuuden tunnistemalleja, mutta tämä ei ole kattava salaisuuksien,
+  henkilötietojen tai tiedostojen alkuperän tarkastus.
 - Erillisen Twenty-lähdearkiston lisenssiehdot eivät automaattisesti kata tätä
   Python-repositoriota tai tulevaa integraatiota.
 
