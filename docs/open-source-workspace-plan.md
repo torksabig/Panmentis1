@@ -6,8 +6,9 @@ guide for the current local preview.
 
 **Repository boundary:** this Git repository contains the Python automation
 backend. The separate `twenty-main` folder is a source archive of upstream Twenty
-and is not part of this Git checkout. No Twenty source
-or runtime integration is currently included here. If Twenty code is ever brought
+and is not part of this Git checkout. This repo now includes a small, read-only
+Twenty REST API connector, but no Twenty source code or full CRM integration. If
+Twenty code is ever brought
 into this repository, retain its upstream AGPLv3 and Twenty Application Exception,
 and review files marked `@license Enterprise` separately before redistribution.
 The upstream archive already includes English and Finnish (`fi-FI`) app locale
@@ -40,6 +41,10 @@ secrets in browser-visible settings.
 - `deploy/laptop` supports a private laptop pilot. It is not public cloud hosting.
 - `.env.example` documents several integrations and limits. It does not mean every
   listed integration is enabled, multi-tenant, or suitable for production.
+- An optional Twenty REST connector now reads company IDs, names, domains, and
+  timestamps using a server-side API key. It is read-only, capped at 5,000 records,
+  and does not fetch people, custom fields, or workspace metadata. It is an API
+  foundation, not a finished CRM UI or a deployed online service.
 - The repository is public, but there is currently no root `LICENSE` file. Do not
   describe the code as licensed for open-source reuse until a license and included
   assets have been reviewed and the license is published.
@@ -47,7 +52,8 @@ secrets in browser-visible settings.
   PDFs, and media. A first limited scan found no matches for common high-confidence
   credential formats; this is not a full secrets, personal-data, or provenance audit.
 - The separate Twenty source archive has its own upstream license terms; those terms
-  do not automatically license this Python repository or any future integration.
+  do not automatically license this Python repository. The optional Panmentis-side
+  REST connector does not copy or modify Twenty code.
 - The Twenty archive already contains English and Finnish locale catalogs plus
   Docker Compose/Helm self-hosting files; translation completeness and deployment
   still need to be verified for the intended Panmentis setup.
@@ -108,11 +114,13 @@ lähdekoodia tai näyttämällä salaisuuksia selaimessa.
 **Repositorion rajaus:** tämä Git-repositorio sisältää Python-automaatiotaustan,
 ei Twenty CRM:n lähdekoodia. Erillinen `twenty-main`-kansio sisältää upstream
 Twentyn lähdearkiston, jota ei ole tässä Git-checkoutissa.
+Repositoriossa on nyt pieni, vain lukeva Twenty REST API -liitin, mutta ei Twenty-
+lähdekoodia eikä täyttä CRM-integraatiota.
 Twenty-koodin tuominen edellyttäisi AGPLv3- ja Twenty Application Exception -ehtojen
 säilyttämistä sekä `@license Enterprise`-tiedostojen erillistä tarkistusta.
 Upstream-Twenty sisältää jo englannin ja suomen (`fi-FI`) kielikatalogit sekä
-Docker Compose- ja Helm-itsehostausaineistot. Ne eivät tällä hetkellä kuulu tähän
-Python-sovellukseen.
+Docker Compose- ja Helm-itsehostausaineistot. Kielikatalogeja ja hosting-paketteja
+ei ole kopioitu tähän Python-sovellukseen.
 
 ### Nykytila
 
@@ -132,6 +140,10 @@ Python-sovellukseen.
   kuormantasaaja käyttää HTTPS-yhteyttä ja ohjaa HTTP-liikenteen HTTPS:ään.
 - `deploy/laptop` mahdollistaa yksityisen kannettavan tietokoneen pilotin, ei
   julkista pilvipalvelua.
+- Valinnainen Twenty REST -liitin lukee yrityksen tunnisteen, nimen, verkkotunnuksen
+  ja aikaleimat palvelimen API-avaimella. Se on vain lukeva, rajattu 5 000 yritykseen,
+  eikä lue henkilöitä, omia kenttiä tai työtilan metatietoja. Se ei ole valmis
+  CRM-käyttöliittymä tai verkkoon julkaistu palvelu.
 - Julkinen GitHub-repositorio ei sisällä juuritason `LICENSE`-tiedostoa.
   Koodia ei pidä kuvata uudelleenkäytettäväksi avoimen lähdekoodin lisenssillä,
   ennen kuin lisenssi ja mukana olevat aineistot on tarkistettu ja lisenssi lisätty.
@@ -140,7 +152,7 @@ Python-sovellukseen.
   korkean varmuuden tunnistemalleja, mutta tämä ei ole kattava salaisuuksien,
   henkilötietojen tai tiedostojen alkuperän tarkastus.
 - Erillisen Twenty-lähdearkiston lisenssiehdot eivät automaattisesti kata tätä
-  Python-repositoriota tai tulevaa integraatiota.
+  Python-repositoriota. Valinnainen REST-liitin ei kopioi eikä muokkaa Twenty-koodia.
 - Twenty-lähdearkistossa ovat jo englannin ja suomen kielikatalogit sekä Docker
   Compose- ja Helm-itsehostausaineistot; niiden kattavuus ja julkaisu on vielä
   tarkistettava Panmentiksen käyttötapaa varten.

@@ -9,6 +9,7 @@ from company_brain.config import Settings
 from company_brain.store import Store
 from company_brain.processes import catalog, document_sections, get_process
 from company_brain.crm import CRM
+from company_brain.twenty import TwentyError, TwentyReader
 
 
 load_dotenv()
@@ -161,6 +162,16 @@ def create_app(settings=None):
     @application.get("/api/crm")
     def crm_snapshot():
         return jsonify(crm.state())
+
+    @application.get("/api/twenty/companies")
+    def twenty_companies():
+        try:
+            companies = TwentyReader.from_env().list_companies()
+            return jsonify({"configured": True, "read_only": True, "count": len(companies),
+                            "companies": companies})
+        except TwentyError as error:
+            return jsonify({"configured": bool(os.getenv("TWENTY_API_KEY", "").strip()), "read_only": True,
+                            "companies": None, "error": str(error)}), 503
 
     @application.post("/api/crm/refresh")
     def crm_refresh():
