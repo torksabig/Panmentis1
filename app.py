@@ -4,10 +4,11 @@ import sqlite3
 import hashlib
 import hmac
 import time
-from datetime import date
+from datetime import date, datetime, timedelta
+from urllib.parse import quote, urlencode
 
 from dotenv import load_dotenv
-from flask import Flask, g, jsonify, render_template, request
+from flask import Flask, g, jsonify, render_template, request, send_from_directory, session
 
 from company_brain.config import Settings
 from company_brain.store import Store
@@ -36,12 +37,23 @@ def get_supabase():
 
 def create_app(settings=None):
     application = Flask(__name__)
+    ossi_auth_mode = os.getenv("OSSI_AUTH_MODE", "demo").lower()
+    session_secret = os.getenv("OSSI_SESSION_SECRET", "")
+    if ossi_auth_mode == "password" and len(session_secret) < 32:
+        raise RuntimeError("OSSI_AUTH_MODE=password requires a random OSSI_SESSION_SECRET of at least 32 characters")
+    application.secret_key = session_secret or os.urandom(32)
+    application.config.update(
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        SESSION_COOKIE_SECURE=os.getenv("OSSI_COOKIE_SECURE", "true" if os.getenv("OSSI_ALLOW_REMOTE", "false").lower() == "true" else "false").lower() == "true",
+        PERMANENT_SESSION_LIFETIME=60 * 60 * 8,
+    )
     application.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
     store = Store(settings or Settings.from_env())
     application.extensions["brain_store"] = store
     with store.connection() as c:
         c.executescript("""
-        CREATE TABLE IF NOT EXISTS local_crm_leads(id TEXT PRIMARY KEY,name TEXT NOT NULL,domain TEXT DEFAULT '',area TEXT DEFAULT '',country TEXT DEFAULT '',segment TEXT DEFAULT '',icp_status TEXT DEFAULT '',revenue TEXT DEFAULT '',software_used TEXT DEFAULT '',contact TEXT DEFAULT '',role TEXT DEFAULT '',phone TEXT DEFAULT '',email TEXT DEFAULT '',source TEXT DEFAULT '',source_url TEXT DEFAULT '',external_id TEXT DEFAULT '',stage TEXT DEFAULT 'Varaamaton',priority TEXT DEFAULT 'Normaali',owner TEXT DEFAULT '',task TEXT DEFAULT '',due_date TEXT DEFAULT '',notes TEXT DEFAULT '',pain_points TEXT DEFAULT '',pilot_status TEXT DEFAULT 'Ei pilottia',pilot_start_date TEXT DEFAULT '',pilot_end_date TEXT DEFAULT '',pilot_data_status TEXT DEFAULT 'Ei pyydetty',pilot_notes TEXT DEFAULT '',done INTEGER DEFAULT 0,organization_id TEXT NOT NULL DEFAULT 'panmentis-demo',created_at REAL,updated_at REAL);
+        CREATE TABLE IF NOT EXISTS local_crm_leads(id TEXT PRIMARY KEY,name TEXT NOT NULL,domain TEXT DEFAULT '',area TEXT DEFAULT '',country TEXT DEFAULT '',segment TEXT DEFAULT '',icp_status TEXT DEFAULT '',revenue TEXT DEFAULT '',software_used TEXT DEFAULT '',buying_signal TEXT DEFAULT '',call_prompt TEXT DEFAULT '',contact TEXT DEFAULT '',role TEXT DEFAULT '',phone TEXT DEFAULT '',email TEXT DEFAULT '',source TEXT DEFAULT '',source_url TEXT DEFAULT '',external_id TEXT DEFAULT '',stage TEXT DEFAULT 'Varaamaton',priority TEXT DEFAULT 'Normaali',owner TEXT DEFAULT '',task TEXT DEFAULT '',due_date TEXT DEFAULT '',notes TEXT DEFAULT '',pain_points TEXT DEFAULT '',pilot_status TEXT DEFAULT 'Ei pilottia',pilot_agreement_status TEXT DEFAULT 'Ei ehdotettu',pilot_start_date TEXT DEFAULT '',pilot_end_date TEXT DEFAULT '',pilot_data_status TEXT DEFAULT 'Ei pyydetty',pilot_responsibilities TEXT DEFAULT '',pilot_results TEXT DEFAULT '',pilot_feedback TEXT DEFAULT '',pilot_conversion_decision TEXT DEFAULT 'Avoin',pilot_notes TEXT DEFAULT '',opportunity_value REAL DEFAULT 0,expected_close_date TEXT DEFAULT '',lost_reason TEXT DEFAULT '',done INTEGER DEFAULT 0,organization_id TEXT NOT NULL DEFAULT 'panmentis-demo',created_at REAL,updated_at REAL);
         CREATE TABLE IF NOT EXISTS local_crm_activities(id TEXT PRIMARY KEY,lead_id TEXT NOT NULL,type TEXT,summary TEXT,actor TEXT,created_at REAL);
         CREATE TABLE IF NOT EXISTS local_crm_tasks(id TEXT PRIMARY KEY,lead_id TEXT,title TEXT,due_date TEXT,status TEXT,owner TEXT,provider TEXT DEFAULT 'local',external_id TEXT DEFAULT '',meeting_url TEXT DEFAULT '',rule_key TEXT DEFAULT '');
         CREATE TABLE IF NOT EXISTS local_crm_email_drafts(id TEXT PRIMARY KEY,lead_id TEXT NOT NULL,organization_id TEXT NOT NULL DEFAULT 'panmentis-demo',to_email TEXT NOT NULL,subject TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'draft',created_by TEXT NOT NULL,approved_by TEXT DEFAULT '',sent_by TEXT DEFAULT '',created_at REAL NOT NULL,updated_at REAL NOT NULL);
@@ -49,6 +61,9 @@ def create_app(settings=None):
         CREATE TABLE IF NOT EXISTS local_crm_requests(id TEXT PRIMARY KEY,title TEXT,region TEXT,segment TEXT,role TEXT,quantity INTEGER,priority TEXT,status TEXT,created_at REAL);
         """)
         lead_columns = {row[1] for row in c.execute("PRAGMA table_info(local_crm_leads)")}
+        if "call_prompt" not in lead_columns:
+            c.execute("ALTER TABLE local_crm_leads ADD COLUMN call_prompt TEXT DEFAULT ''")
+            lead_columns.add("call_prompt")
         if "notes" not in lead_columns:
             c.execute("ALTER TABLE local_crm_leads ADD COLUMN notes TEXT DEFAULT ''")
         if "pain_points" not in lead_columns:
@@ -62,10 +77,19 @@ def create_app(settings=None):
             "icp_status": "TEXT DEFAULT ''",
             "revenue": "TEXT DEFAULT ''",
             "software_used": "TEXT DEFAULT ''",
+            "buying_signal": "TEXT DEFAULT ''",
+            "opportunity_value": "REAL DEFAULT 0",
+            "expected_close_date": "TEXT DEFAULT ''",
+            "lost_reason": "TEXT DEFAULT ''",
             "pilot_status": "TEXT DEFAULT 'Ei pilottia'",
+            "pilot_agreement_status": "TEXT DEFAULT 'Ei ehdotettu'",
             "pilot_start_date": "TEXT DEFAULT ''",
             "pilot_end_date": "TEXT DEFAULT ''",
             "pilot_data_status": "TEXT DEFAULT 'Ei pyydetty'",
+            "pilot_responsibilities": "TEXT DEFAULT ''",
+            "pilot_results": "TEXT DEFAULT ''",
+            "pilot_feedback": "TEXT DEFAULT ''",
+            "pilot_conversion_decision": "TEXT DEFAULT 'Avoin'",
             "pilot_notes": "TEXT DEFAULT ''",
         }.items():
             if column not in lead_columns:
@@ -83,6 +107,14 @@ def create_app(settings=None):
     crm = CRM(store)
     application.extensions["brain_crm"] = crm
     ossi_database_url = os.environ.get("OSSI_DATABASE_URL")
+    if not ossi_database_url and os.getenv("OSSI_DB_HOST"):
+        username = quote(os.getenv("OSSI_DB_USER", "ossiapp"), safe="")
+        password = quote(os.getenv("OSSI_DB_PASSWORD", ""), safe="")
+        host = os.environ["OSSI_DB_HOST"]
+        port = os.getenv("OSSI_DB_PORT", "5432")
+        database = quote(os.getenv("OSSI_DB_NAME", "ossi"), safe="")
+        query = urlencode({"sslmode": os.getenv("OSSI_DB_SSLMODE", "require")})
+        ossi_database_url = f"postgresql://{username}:{password}@{host}:{port}/{database}?{query}"
     ossi_repository = (
         PostgresOssiCustomerRepository(ossi_database_url)
         if ossi_database_url
@@ -90,6 +122,29 @@ def create_app(settings=None):
     )
     application.extensions["ossi_customer_repository"] = ossi_repository
     application.extensions["ossi_graph"] = MicrosoftGraphClient.from_env()
+
+    if ossi_auth_mode == "password":
+        organization_id = os.getenv("OSSI_ORGANIZATION_ID", "panmentis")
+        team = ossi_repository.list_team_members(organization_id)
+        if not any(member.get("active") and member.get("role") == "admin" and member.get("password_configured") for member in team):
+            email = os.getenv("OSSI_BOOTSTRAP_ADMIN_EMAIL", "").strip()
+            password = os.getenv("OSSI_BOOTSTRAP_ADMIN_PASSWORD", "")
+            display_name = os.getenv("OSSI_BOOTSTRAP_ADMIN_NAME", "Ossi Administrator").strip()
+            if not email or len(password) < 12:
+                raise RuntimeError("Create an Ossi admin first or configure OSSI_BOOTSTRAP_ADMIN_EMAIL and a 12+ character OSSI_BOOTSTRAP_ADMIN_PASSWORD")
+            existing = next((member for member in team if member.get("email", "").lower() == email.lower()), None)
+            try:
+                if existing:
+                    ossi_repository.update_team_member(existing["user_id"], {"role": "admin", "password": password, "active": True}, organization_id, "bootstrap")
+                else:
+                    ossi_repository.create_team_member({"user_id": email.lower(), "display_name": display_name, "email": email, "role": "admin", "password": password}, organization_id, "bootstrap")
+            except Exception:
+                # Gunicorn workers and ECS tasks can race on first startup. A
+                # different worker may have committed the same bootstrap admin.
+                team = ossi_repository.list_team_members(organization_id)
+                if not any(member.get("active") and member.get("role") == "admin" and member.get("password_configured") for member in team):
+                    raise
+                application.logger.info("Ossi bootstrap admin was provisioned by another worker")
 
     def list_ossi_customers(organization_id: str) -> list[dict]:
         """Return one tenant's records, optionally bootstrapping local demo data."""
@@ -113,26 +168,53 @@ def create_app(settings=None):
         terminal = {stage["label"] for stage in configuration["stages"] if stage.get("terminal")}
         won = {stage["label"] for stage in configuration["stages"] if stage.get("terminal") == "won"}
         lost = {stage["label"] for stage in configuration["stages"] if stage.get("terminal") == "lost"}
+        # Older configurations called a booked meeting "won". Keep those
+        # records open until the team explicitly moves them to recurring customer.
+        terminal.discard("Varaus tehty")
+        won.discard("Varaus tehty")
         return terminal, won, lost
 
     @application.before_request
     def local_access():
         local_request = request.remote_addr in ("127.0.0.1", "::1") and request.host.split(":")[0] in ("localhost", "127.0.0.1")
         is_ossi_api = request.path.startswith("/api/ossi/")
+        is_ossi_frontend = request.path == "/app/ossi/crm" or request.path.startswith("/app/ossi/crm/")
+        is_ossi_health = request.path == "/health/ossi"
         remote_ossi_allowed = os.getenv("OSSI_ALLOW_REMOTE", "false").lower() == "true"
-        if not local_request and not (is_ossi_api and remote_ossi_allowed):
+        if not local_request and not ((is_ossi_api or is_ossi_frontend or is_ossi_health) and remote_ossi_allowed):
             return jsonify({"error": "This single-user preview is localhost-only"}), 403
         if is_ossi_api:
-            identity = resolve_identity(
-                request.headers,
-                request.remote_addr,
-                lambda organization_id, user_id: ossi_repository.get_team_member_role(user_id, organization_id),
-            )
-            if identity is None:
-                return jsonify({"error": "Ossi authentication required"}), 401
-            if not has_permission(identity, required_permission(request.method, request.path)):
-                return jsonify({"error": "Ossi permission denied"}), 403
-            g.ossi_identity = identity
+            auth_public = request.path in {"/api/ossi/v1/auth/login", "/api/ossi/v1/auth/session"}
+            if ossi_auth_mode == "password" and not auth_public:
+                identity_data = session.get("ossi_identity")
+                role = None
+                auth_state = None
+                if isinstance(identity_data, dict):
+                    auth_state = ossi_repository.get_team_member_auth_state(identity_data.get("user_id", ""), identity_data.get("organization_id", ""))
+                    if auth_state and auth_state.get("updated_at") == identity_data.get("member_updated_at"):
+                        role = auth_state["role"]
+                if not role:
+                    session.pop("ossi_identity", None)
+                    return jsonify({"error": "Ossi authentication required"}), 401
+                identity = resolve_identity({
+                    "X-Ossi-User": identity_data["user_id"],
+                    "X-Ossi-Organization": identity_data["organization_id"],
+                    "X-Ossi-Role": role,
+                }, "127.0.0.1")
+            elif ossi_auth_mode == "password":
+                identity = None
+            else:
+                identity = resolve_identity(
+                    request.headers,
+                    request.remote_addr,
+                    lambda organization_id, user_id: ossi_repository.get_team_member_role(user_id, organization_id),
+                )
+            if not auth_public:
+                if identity is None:
+                    return jsonify({"error": "Ossi authentication required"}), 401
+                if not has_permission(identity, required_permission(request.method, request.path)):
+                    return jsonify({"error": "Ossi permission denied"}), 403
+                g.ossi_identity = identity
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("Origin")
             allowed_origins = {
@@ -141,9 +223,40 @@ def create_app(settings=None):
                 "http://localhost:3000",
                 "http://127.0.0.1:5173",
                 "http://localhost:5173",
+                "http://127.0.0.1:5174",
+                "http://localhost:5174",
             }
             if (origin and origin not in allowed_origins) or request.headers.get("X-Company-Brain") != "1":
                 return jsonify({"error": "Same-origin request header required"}), 403
+
+    application.config["OSSI_FRONTEND_DIST"] = os.getenv(
+        "OSSI_FRONTEND_DIST", os.path.join(application.root_path, "ossi", "dist")
+    )
+
+    @application.get("/app/ossi/crm")
+    @application.get("/app/ossi/crm/")
+    def ossi_frontend():
+        frontend_dist = application.config["OSSI_FRONTEND_DIST"]
+        index_path = os.path.join(frontend_dist, "index.html")
+        if not os.path.isfile(index_path):
+            return jsonify({"error": "Ossi frontend build is missing. Build the ossi frontend before serving this route."}), 503
+        return send_from_directory(frontend_dist, "index.html")
+
+    @application.get("/app/ossi/crm/<path:asset_path>")
+    def ossi_frontend_assets(asset_path):
+        frontend_dist = application.config["OSSI_FRONTEND_DIST"]
+        if not os.path.isfile(os.path.join(frontend_dist, "index.html")):
+            return jsonify({"error": "Ossi frontend build is missing."}), 503
+        return send_from_directory(frontend_dist, asset_path)
+
+    @application.get("/health/ossi")
+    def ossi_load_balancer_health():
+        try:
+            ossi_repository.health_check()
+        except Exception:
+            application.logger.exception("Ossi database health check failed")
+            return jsonify({"ok": False, "service": "ossi"}), 503
+        return jsonify({"ok": True, "service": "ossi"})
     @application.after_request
     def security_headers(response):
         origin = request.headers.get("Origin")
@@ -152,6 +265,8 @@ def create_app(settings=None):
             "http://localhost:3000",
             "http://127.0.0.1:5173",
             "http://localhost:5173",
+            "http://127.0.0.1:5174",
+            "http://localhost:5174",
         }
         if origin in local_origins:
             response.headers["Access-Control-Allow-Origin"] = origin
@@ -278,8 +393,69 @@ def create_app(settings=None):
 
     # Ossi-owned versioned contract. The legacy /api/crm paths remain available
     # for the standalone frontend during the migration period.
+    @application.get("/api/ossi/v1/auth/session")
+    def ossi_auth_session():
+        if ossi_auth_mode == "password":
+            identity = session.get("ossi_identity")
+            if not isinstance(identity, dict):
+                return jsonify({"authenticated": False, "user": None})
+            auth_state = ossi_repository.get_team_member_auth_state(identity.get("user_id", ""), identity.get("organization_id", ""))
+            if not auth_state or auth_state.get("updated_at") != identity.get("member_updated_at"):
+                session.clear()
+                return jsonify({"authenticated": False, "user": None})
+            public_identity = {key: identity.get(key, "") for key in ("user_id", "organization_id", "display_name", "email")}
+            return jsonify({"authenticated": True, "user": {**public_identity, "role": auth_state["role"]}})
+        identity = resolve_identity(request.headers, request.remote_addr, lambda organization_id, user_id: ossi_repository.get_team_member_role(user_id, organization_id))
+        if not identity:
+            return jsonify({"authenticated": False, "user": None})
+        return jsonify({"authenticated": True, "user": {"user_id": identity.user_id, "organization_id": identity.organization_id, "role": identity.role}})
+
+    @application.post("/api/ossi/v1/auth/login")
+    def ossi_auth_login():
+        if ossi_auth_mode != "password":
+            return jsonify({"error": "Email and password login is not enabled"}), 404
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Kirjautumistiedot puuttuvat"}), 400
+        email = str(payload.get("email") or "").strip()
+        password = str(payload.get("password") or "")
+        organization_id = os.getenv("OSSI_ORGANIZATION_ID", "panmentis")
+        member = ossi_repository.authenticate_team_member(email, password, organization_id)
+        if not member:
+            return jsonify({"error": "Sähköposti tai salasana on virheellinen"}), 401
+        session.clear()
+        session.permanent = True
+        session["ossi_identity"] = {"user_id": member["user_id"], "organization_id": organization_id, "display_name": member["display_name"], "email": member["email"], "member_updated_at": member["updated_at"]}
+        return jsonify({"authenticated": True, "user": {key: session["ossi_identity"][key] for key in ("user_id", "organization_id", "display_name", "email")} | {"role": member["role"]}})
+
+    @application.post("/api/ossi/v1/auth/logout")
+    def ossi_auth_logout():
+        session.clear()
+        return jsonify({"authenticated": False})
+
+    @application.post("/api/ossi/v1/auth/password")
+    def ossi_auth_change_password():
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Salasanatiedot puuttuvat"}), 400
+        current_password = str(payload.get("current_password") or "")
+        new_password = str(payload.get("new_password") or "")
+        if not current_password or not new_password:
+            return jsonify({"error": "Nykyinen ja uusi salasana vaaditaan"}), 400
+        try:
+            ossi_repository.change_team_member_password(
+                g.ossi_identity.user_id,
+                current_password,
+                new_password,
+                g.ossi_identity.organization_id,
+            )
+            session.clear()
+            return jsonify({"changed": True, "authenticated": False})
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
     @application.get("/api/ossi/v1/health")
-    def ossi_health():
+    def ossi_api_health():
         return jsonify({"ok": True, "service": "ossi-crm", "version": "v1", "storage": "sqlite-adapter"})
 
     @application.get("/api/ossi/v1/config")
@@ -376,15 +552,89 @@ def create_app(settings=None):
             "by_owner": owners,
         })
 
+    @application.get("/api/ossi/v1/reports/summary")
+    def ossi_summary_report():
+        today = date.today()
+        try:
+            end_date = date.fromisoformat(request.args.get("to", today.isoformat()))
+            start_date = date.fromisoformat(request.args.get("from", (today - timedelta(days=29)).isoformat()))
+        except ValueError:
+            return jsonify({"error": "Raportin päivämäärien pitää olla YYYY-MM-DD-muodossa"}), 400
+        if start_date > end_date or (end_date - start_date).days > 366:
+            return jsonify({"error": "Valitse enintään 367 päivän kelvollinen aikaväli"}), 400
+        owner_filter = request.args.get("owner", "").strip()
+        customers = list_ossi_customers(g.ossi_identity.organization_id)
+        terminal, won_stages, lost_stages = configured_ossi_stage_sets(g.ossi_identity.organization_id)
+        active_pilots = {"Hyväksytty", "Data vastaanotettu", "Käynnissä"}
+        counts = {"calls": 0, "connections": 0, "emails": 0, "meetings": 0}
+        owner_counts: dict[str, dict[str, int]] = {}
+        filtered_customers = [customer for customer in customers if not owner_filter or customer.get("owner") == owner_filter]
+        qualified = 0
+        open_pipeline_value = 0.0
+        won = lost = 0
+        for customer in filtered_customers:
+            stage = str(customer.get("stage") or "Varaamaton")
+            qualified += int(customer.get("icp_status") == "Kyllä" or stage in {"Kvalifioitu", "Tapaaminen sovittu", "Tarjous", "Pilotti"})
+            if stage in won_stages:
+                won += 1
+            elif stage in lost_stages:
+                lost += 1
+            elif stage not in terminal:
+                open_pipeline_value += float(customer.get("opportunity_value") or 0)
+            for activity in customer.get("activities", []):
+                stamp = activity.get("created_at")
+                try:
+                    activity_date = datetime.fromtimestamp(float(stamp)).date() if stamp else today
+                except (TypeError, ValueError, OverflowError, OSError):
+                    continue
+                if not start_date <= activity_date <= end_date:
+                    continue
+                kind = str(activity.get("type") or "").strip().casefold()
+                summary = str(activity.get("summary") or "").strip().casefold()
+                owner = str(activity.get("actor") or customer.get("owner") or "Tuntematon")
+                owner_bucket = owner_counts.setdefault(owner, {"calls": 0, "meetings": 0})
+                if kind in {"call", "puhelu", "soitto"}:
+                    counts["calls"] += 1
+                    owner_bucket["calls"] += 1
+                    if any(outcome in summary for outcome in ("vastasi", "tapaaminen sovittu", "varaus tehty")):
+                        counts["connections"] += 1
+                elif kind in {"tapaaminen", "meeting"}:
+                    counts["meetings"] += 1
+                    owner_bucket["meetings"] += 1
+                elif kind in {"email", "sähköposti", "sales email"}:
+                    counts["emails"] += 1
+        pilot_count = sum(customer.get("pilot_status") in active_pilots for customer in filtered_customers)
+        closed = won + lost
+        return jsonify({
+            "period": {"from": start_date.isoformat(), "to": end_date.isoformat()},
+            "totals": {
+                "companies": len(filtered_customers), "qualified": qualified,
+                "calls": counts["calls"], "connections": counts["connections"],
+                "emails": counts["emails"], "meetings": counts["meetings"],
+                "active_pilots": pilot_count, "open_opportunities": sum(stage not in terminal for stage in (customer.get("stage") for customer in filtered_customers)),
+                "pipeline_value": open_pipeline_value, "won": won, "lost": lost,
+                "win_rate": won / closed if closed else 0,
+                "meeting_per_call_rate": counts["meetings"] / counts["calls"] if counts["calls"] else 0,
+            },
+            "by_owner": owner_counts,
+        })
+
     @application.get("/api/ossi/v1/reports/overdue-follow-ups")
     def ossi_overdue_follow_ups_report():
         today = date.today().isoformat()
         terminal, _, _ = configured_ossi_stage_sets(g.ossi_identity.organization_id)
-        overdue = [
-            customer for customer in list_ossi_customers(g.ossi_identity.organization_id)
-            if customer.get("due_date") and customer["due_date"] < today
-            and customer.get("stage") not in terminal
-        ]
+        overdue = []
+        for customer in list_ossi_customers(g.ossi_identity.organization_id):
+            if customer.get("stage") in terminal:
+                continue
+            overdue_tasks = [
+                task for task in customer.get("tasks", [])
+                if task.get("status") == "Avoin"
+                and task.get("due_date")
+                and task["due_date"] < today
+            ]
+            if overdue_tasks:
+                overdue.append({**customer, "overdue_tasks": overdue_tasks})
         return jsonify({
             "report": "overdue-follow-ups",
             "generated_at": today,
@@ -468,6 +718,17 @@ def create_app(settings=None):
         except OssiRepositoryError as error:
             return jsonify({"error": str(error)}), error.status
 
+    @application.post("/api/ossi/v1/customers/<customer_id>/contacts")
+    def ossi_create_contact(customer_id):
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Contact must be a JSON object"}), 400
+        try:
+            contact = ossi_repository.create_contact(customer_id, payload, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"contact": contact}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
     @application.post("/api/ossi/v1/customers/batch")
     def ossi_import_customers():
         payload = request.get_json(silent=True)
@@ -529,6 +790,22 @@ def create_app(settings=None):
         try:
             ossi_repository.add_activity(customer_id, request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)
             return jsonify({"ok": True}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/follow-ups")
+    def ossi_create_follow_up(customer_id):
+        try:
+            task_id = ossi_repository.create_follow_up(customer_id, request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"id": task_id}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/follow-ups/<task_id>/complete")
+    def ossi_complete_follow_up(customer_id, task_id):
+        try:
+            ossi_repository.complete_follow_up(customer_id, task_id, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"ok": True})
         except OssiRepositoryError as error:
             return jsonify({"error": str(error)}), error.status
 

@@ -6,7 +6,7 @@ import tempfile
 import time
 import unittest
 import urllib.error
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 from zoneinfo import ZoneInfo
@@ -15,6 +15,8 @@ from app import create_app
 from company_brain.config import Settings
 from company_brain.crm import CRM, CRMError, FIELDS, SOURCES, NotionReader, classify
 from company_brain.store import Store
+from ossi_repository import OssiCustomerRepository, OssiRepositoryError, PostgresOssiCustomerRepository, SQLiteOssiCustomerRepository
+from ossi_import import normalize_row
 
 
 def property_value(kind, value):
@@ -77,6 +79,37 @@ class CRMTests(unittest.TestCase):
         self.addCleanup(self.sleep.stop)
         self.addCleanup(self.directory.cleanup)
         self.now = datetime(2026, 10, 31, 10, tzinfo=ZoneInfo("Europe/Helsinki"))
+
+    def test_postgres_repository_implements_every_public_ossi_repository_operation(self):
+        required = {
+            name for name, value in OssiCustomerRepository.__dict__.items()
+            if not name.startswith("_") and callable(value)
+        }
+        implemented = {
+            name for name, value in PostgresOssiCustomerRepository.__dict__.items()
+            if not name.startswith("_") and callable(value)
+        }
+        self.assertEqual(required - implemented, set())
+        self.assertTrue(callable(PostgresOssiCustomerRepository.create_follow_up))
+        self.assertTrue(callable(PostgresOssiCustomerRepository.complete_follow_up))
+
+    def test_import_maps_call_reason_separately_from_follow_up(self):
+        imported = normalize_row({"Yritys": "Example Oy", "Soittosyy": "Tarkista uusi tuotantolinja", "Seuraava tehtävä": "Sovi demo", "Määräpäivä": "2031-02-11"})
+        self.assertEqual(imported["call_prompt"], "Tarkista uusi tuotantolinja")
+        self.assertEqual(imported["task"], "Sovi demo")
+        self.assertEqual(imported["due_date"], "2031-02-11")
+
+    def test_call_prompt_persists_without_creating_a_follow_up(self):
+        application = create_app(self.settings)
+        repository = application.extensions["ossi_customer_repository"]
+        customer_id = repository.import_customers([{"name": "Prompt Oy", "call_prompt": "Valmistautumisohje", "source": "Test"}])[0]
+        customer = next(item for item in repository.list_customers() if item["id"] == customer_id)
+        self.assertEqual(customer["call_prompt"], "Valmistautumisohje")
+        repository.update_customer(customer_id, {"call_prompt": "Päivitetty valmistautumisohje"})
+        customer = next(item for item in repository.list_customers() if item["id"] == customer_id)
+        self.assertEqual(customer["call_prompt"], "Päivitetty valmistautumisohje")
+        self.assertEqual(customer["task"], "")
+        self.assertEqual(customer["tasks"], [])
 
     def test_unavailable_is_not_empty(self):
         self.assertIsNone(self.crm.state()["deals"])
@@ -241,6 +274,12 @@ class CRMTests(unittest.TestCase):
             response.headers.get("Access-Control-Allow-Origin"),
             "http://127.0.0.1:3000",
         )
+        ossi_write = application.test_client().post(
+            "/api/ossi/v1/customers",
+            json={"name": "Dev Frontend Origin Oy"},
+            headers={"Origin": "http://127.0.0.1:5174", "X-Company-Brain": "1"},
+        )
+        self.assertEqual(ossi_write.status_code, 201)
 
     def test_versioned_ossi_customer_contract_delegates_to_local_store(self):
         application = create_app(self.settings)
@@ -272,8 +311,14 @@ class CRMTests(unittest.TestCase):
         )
         self.assertIn("operational, tested, documented", configuration["launch_definition"])
         self.assertIn("pain_points", {field["key"] for field in configuration["fields"]})
+        self.assertTrue({"pilot_agreement_status", "pilot_responsibilities", "pilot_results", "pilot_feedback", "pilot_conversion_decision"}.issubset({field["key"] for field in configuration["fields"]}))
         self.assertIn("Tarjous / pilotti", {stage["label"] for stage in configuration["stages"]})
-        self.assertIn("email.approve", configuration["roles"]["sales"]["permissions"])
+        self.assertIn("email.approve", configuration["roles"]["manager"]["permissions"])
+        self.assertIn("reports.read", configuration["roles"]["manager"]["permissions"])
+        self.assertIn("manager", configuration["email_approval"]["permitted_approvers"])
+        self.assertIn("email.send", configuration["roles"]["sales"]["permissions"])
+        self.assertNotIn("admin.configure", configuration["roles"]["manager"]["permissions"])
+        self.assertNotIn("email.send", configuration["roles"]["manager"]["permissions"])
         self.assertEqual(configuration["notion_column_map"]["Pain points"], "pain_points")
         self.assertNotIn("client_secret", json.dumps(configuration).lower())
 
@@ -298,6 +343,23 @@ class CRMTests(unittest.TestCase):
         self.assertEqual(client.get("/api/ossi/v1/config", headers=other_admin).json["stages"][0]["label"], "Varaamaton")
         self.assertEqual(client.patch("/api/ossi/v1/config", json={"name": "Denied"}, headers=viewer).status_code, 403)
 
+    def test_legacy_ossi_configuration_gains_manager_role_without_losing_labels(self):
+        application = create_app(self.settings)
+        repository = application.extensions["ossi_customer_repository"]
+        legacy = repository.get_configuration("legacy-role-tenant")
+        legacy["roles"].pop("manager")
+        legacy["roles"]["admin"]["label"] = "Panmentis admin"
+        legacy["roles"]["sales"]["permissions"] = ["crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send"]
+        with application.extensions["brain_store"].transaction() as connection:
+            connection.execute(
+                "INSERT INTO local_ossi_configurations(organization_id,config_json,updated_by,updated_at) VALUES(?,?,?,?)",
+                ("legacy-role-tenant", json.dumps(legacy), "test", time.time()),
+            )
+        upgraded = repository.get_configuration("legacy-role-tenant")
+        self.assertIn("manager", upgraded["roles"])
+        self.assertEqual(upgraded["roles"]["admin"]["label"], "Panmentis admin")
+        self.assertIn("reports.read", upgraded["roles"]["sales"]["permissions"])
+
     def test_ossi_team_members_are_admin_managed_and_tenant_scoped(self):
         application = create_app(self.settings)
         client = application.test_client()
@@ -305,6 +367,16 @@ class CRMTests(unittest.TestCase):
         sales = {**admin, "X-Ossi-Role": "sales"}
         other_admin = {**admin, "X-Ossi-Organization": "other-company"}
         self.assertEqual(client.get("/api/ossi/v1/team/members", headers=admin).json["members"], [])
+        manager_created = client.post(
+            "/api/ossi/v1/team/members",
+            json={"user_id": "commercial-lead", "display_name": "Leevi Commercial Lead", "email": "leevi@panmentis.test", "role": "manager"},
+            headers=admin,
+        )
+        self.assertEqual(manager_created.status_code, 201)
+        self.assertEqual(manager_created.json["member"]["role"], "manager")
+        manager = {**admin, "X-Ossi-User": "commercial-lead", "X-Ossi-Role": "manager"}
+        self.assertEqual(client.get("/api/ossi/v1/reports/pipeline", headers=manager).status_code, 200)
+        self.assertEqual(client.patch("/api/ossi/v1/config", json={"name": "Denied"}, headers=manager).status_code, 403)
         created = client.post(
             "/api/ossi/v1/team/members",
             json={"user_id": "sales-user", "display_name": "Salla Sales", "email": "salla@panmentis.com", "role": "sales"},
@@ -340,6 +412,10 @@ class CRMTests(unittest.TestCase):
                     "Alue": {"type": "select", "select": {"name": "Helsinki"}},
                     "Segmentti": {"type": "multi_select", "multi_select": [{"name": "Ohjelmisto"}]},
                     "Kipupisteet": {"type": "rich_text", "rich_text": [{"plain_text": "Manuaalinen raportointi"}]},
+                    "Pilot agreement status": {"type": "select", "select": {"name": "Allekirjoitettu"}},
+                    "Pilot responsibilities": {"type": "rich_text", "rich_text": [{"plain_text": "Customer supplies sample data."}]},
+                    "Next action": {"type": "rich_text", "rich_text": [{"plain_text": "Varaa esittely"}]},
+                    "Next follow-up": {"type": "date", "date": {"start": "2031-02-03"}},
                 },
             },
             {"Yritys": ""},
@@ -369,6 +445,10 @@ class CRMTests(unittest.TestCase):
         imported_customer = next(item for item in customers if item["name"] == "Notion Systems Oy")
         self.assertEqual(imported_customer["external_id"], "page-new")
         self.assertEqual(imported_customer["source"], "Notion/JSON-tuonti")
+        self.assertEqual(imported_customer["tasks"][0]["title"], "Varaa esittely")
+        self.assertEqual(imported_customer["tasks"][0]["due_date"], "2031-02-03")
+        self.assertEqual(imported_customer["pilot_agreement_status"], "Allekirjoitettu")
+        self.assertEqual(imported_customer["pilot_responsibilities"], "Customer supplies sample data.")
 
     def test_ossi_follow_up_rules_create_idempotent_tasks_and_reports(self):
         application = create_app(self.settings)
@@ -616,7 +696,7 @@ class CRMTests(unittest.TestCase):
             201,
         )
         customer = client.get("/api/ossi/v1/customers", headers=headers).json["leads"][0]
-        self.assertEqual(customer["stage"], "Varaus tehty")
+        self.assertEqual(customer["stage"], "Tapaaminen sovittu")
         self.assertTrue(all(activity["actor"] == "sales-1" for activity in customer["activities"]))
 
     def test_ossi_email_draft_is_editable_and_requires_approval(self):
@@ -786,12 +866,259 @@ class CRMTests(unittest.TestCase):
         self.assertEqual(booking.status_code, 201)
 
         customer = client.get("/api/ossi/v1/customers", headers=headers).json["leads"][0]
-        self.assertEqual(customer["stage"], "Varaus tehty")
+        self.assertEqual(customer["stage"], "Tapaaminen sovittu")
         self.assertTrue(any(item["type"] == "Tapaaminen" for item in customer["activities"]))
-        self.assertEqual(
-            client.get("/api/ossi/v1/reports/overdue-follow-ups", headers=headers).json["total"],
-            0,
+        # A booked meeting from yesterday is represented as an overdue open task.
+        overdue_report = client.get("/api/ossi/v1/reports/overdue-follow-ups", headers=headers).json
+        self.assertEqual(overdue_report["total"], 1)
+        self.assertTrue(overdue_report["customers"][0]["overdue_tasks"])
+        overdue_task = client.post(
+            f"/api/ossi/v1/customers/{customer_id}/follow-ups",
+            json={"title": "Soita takaisin", "due_date": "2020-01-02", "owner": "Leevi"},
+            headers=headers,
         )
+        self.assertEqual(overdue_task.status_code, 201)
+        overdue_report = client.get("/api/ossi/v1/reports/overdue-follow-ups", headers=headers).json
+        self.assertEqual(overdue_report["total"], 1)
+        self.assertEqual(
+            {task["title"] for task in overdue_report["customers"][0]["overdue_tasks"]},
+            {"Soita takaisin", "Teams-tapaaminen vahvistettu: 2026-12-22T09:00"},
+        )
+
+    def test_ossi_follow_up_create_complete_and_next_task_sync(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1"}
+        customer_id = client.post("/api/ossi/v1/customers", json={"name": "Follow-up Oy"}, headers=headers).json["id"]
+        invalid_date = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups", json={"title": "Invalid date", "due_date": "2030-W01-2"}, headers=headers)
+        self.assertEqual(invalid_date.status_code, 400)
+        first = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups", json={"title": "Soita yhteyshenkilölle", "due_date": "2030-01-02", "owner": "Leevi"}, headers=headers)
+        second = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups", json={"title": "Lähetä esittely", "due_date": "2030-01-04", "owner": "Leevi"}, headers=headers)
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(second.status_code, 201)
+        customer = client.get("/api/ossi/v1/customers", headers=headers).json["leads"][0]
+        self.assertEqual(customer["task"], "Soita yhteyshenkilölle")
+        self.assertEqual(len(customer["tasks"]), 2)
+        completed = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups/{first.json['id']}/complete", headers=headers)
+        self.assertEqual(completed.status_code, 200)
+        customer = client.get("/api/ossi/v1/customers", headers=headers).json["leads"][0]
+        self.assertEqual(customer["task"], "Lähetä esittely")
+        self.assertEqual([task["id"] for task in customer["tasks"]], [second.json["id"]])
+        self.assertTrue(any("Tehtävä valmis" in activity["summary"] for activity in customer["activities"]))
+
+    def test_ossi_opportunity_fields_validate_persist_and_import(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1"}
+        created = client.post("/api/ossi/v1/customers", json={"name": "Pipeline Value Oy"}, headers=headers)
+        customer_id = created.json["id"]
+        update = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": "Tarjous / pilotti", "opportunity_value": 12500.5, "expected_close_date": "2031-02-01"}, headers=headers)
+        self.assertEqual(update.status_code, 200)
+        customer = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["id"] == customer_id)
+        self.assertEqual(customer["opportunity_value"], 12500.5)
+        self.assertEqual(customer["expected_close_date"], "2031-02-01")
+        bad_value = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"opportunity_value": -1}, headers=headers)
+        bad_date = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"expected_close_date": "not-a-date"}, headers=headers)
+        self.assertEqual(bad_value.status_code, 400)
+        self.assertEqual(bad_date.status_code, 400)
+        missing_lost_reason = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": "Ei kiinnostunut"}, headers=headers)
+        self.assertEqual(missing_lost_reason.status_code, 400)
+        lost = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": "Ei kiinnostunut", "lost_reason": "Budjetti puuttuu"}, headers=headers)
+        self.assertEqual(lost.status_code, 200)
+        reopened = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": "Työstettävä"}, headers=headers)
+        self.assertEqual(reopened.status_code, 200)
+        customer = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["id"] == customer_id)
+        self.assertEqual(customer["lost_reason"], "")
+        imported = client.post("/api/ossi/v1/customers/batch", json={"leads": [{"Yritys": "Imported Pipeline Oy", "Myyntimahdollisuuden arvo": "7500", "Arvioitu sulkeutumispäivä": "2031-03-01", "Hävitty syy": "Ei ajankohtainen"}]}, headers=headers)
+        self.assertEqual(imported.status_code, 201)
+        imported_customer = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["name"] == "Imported Pipeline Oy")
+        self.assertEqual(imported_customer["opportunity_value"], 7500)
+        self.assertEqual(imported_customer["expected_close_date"], "2031-03-01")
+
+    def test_ossi_pilot_tracking_fields_persist(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1"}
+        customer_id = client.post("/api/ossi/v1/customers", json={"name": "Pilot Account Oy"}, headers=headers).json["id"]
+        response = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"pilot_status": "Käynnissä", "pilot_agreement_status": "Allekirjoitettu", "pilot_data_status": "Tarkistettu", "pilot_start_date": "2031-04-01", "pilot_end_date": "2031-05-01", "pilot_responsibilities": "Asiakas toimittaa datan, Leevi vetää kickoffin.", "pilot_results": "Aikasäästö 18 %.", "pilot_feedback": "Asiakas haluaa jatkaa.", "pilot_conversion_decision": "Muunna asiakkaaksi", "pilot_notes": "Data valmis, seurataan säästöjä"}, headers=headers)
+        self.assertEqual(response.status_code, 200)
+        customer = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["id"] == customer_id)
+        self.assertEqual(customer["pilot_status"], "Käynnissä")
+        self.assertEqual(customer["pilot_agreement_status"], "Allekirjoitettu")
+        self.assertEqual(customer["pilot_data_status"], "Tarkistettu")
+        self.assertEqual(customer["pilot_start_date"], "2031-04-01")
+        self.assertEqual(customer["pilot_end_date"], "2031-05-01")
+        self.assertEqual(customer["pilot_responsibilities"], "Asiakas toimittaa datan, Leevi vetää kickoffin.")
+        self.assertEqual(customer["pilot_results"], "Aikasäästö 18 %.")
+        self.assertEqual(customer["pilot_feedback"], "Asiakas haluaa jatkaa.")
+        self.assertEqual(customer["pilot_conversion_decision"], "Muunna asiakkaaksi")
+        self.assertEqual(customer["pilot_notes"], "Data valmis, seurataan säästöjä")
+
+    def test_ossi_sales_journey_from_prospect_to_converted_customer(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1", "X-Ossi-User": "leevi", "X-Ossi-Organization": "journey-test", "X-Ossi-Role": "sales"}
+        created = client.post("/api/ossi/v1/customers", json={"name": "Journey Works Oy", "owner": "Leevi", "buying_signal": "Uusi tehdas investointi", "call_prompt": "Kysy investoinnin aikataulusta"}, headers=headers)
+        self.assertEqual(created.status_code, 201)
+        customer_id = created.json["id"]
+
+        for stage, extra in (("Kvalifioitu", {"icp_status": "Kyllä", "opportunity_value": 24000, "expected_close_date": "2031-06-30"}), ("Tapaaminen sovittu", {}), ("Tarjous / pilotti", {})):
+            response = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": stage, **extra}, headers=headers)
+            self.assertEqual(response.status_code, 200)
+        self.assertEqual(client.post(f"/api/ossi/v1/customers/{customer_id}/activities", json={"type": "Puhelu", "summary": "Vastasi, sovittiin kartoitus"}, headers=headers).status_code, 201)
+        follow_up = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups", json={"title": "Valmistele kartoitus", "due_date": "2031-04-04", "owner": "Leevi"}, headers=headers)
+        self.assertEqual(follow_up.status_code, 201)
+        pilot = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": "Pilotti", "pilot_status": "Käynnissä", "pilot_agreement_status": "Allekirjoitettu", "pilot_data_status": "Tarkistettu", "pilot_start_date": "2031-04-10", "pilot_end_date": "2031-05-10", "pilot_responsibilities": "Asiakas toimittaa tapahtumatiedot, Leevi koordinoi käyttöönoton.", "pilot_results": "Käsittelyaika laski 18 prosenttia.", "pilot_feedback": "Jatkuvalle sopimukselle on tarve.", "pilot_conversion_decision": "Muunna asiakkaaksi"}, headers=headers)
+        self.assertEqual(pilot.status_code, 200)
+        completed = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups/{follow_up.json['id']}/complete", headers=headers)
+        self.assertEqual(completed.status_code, 200)
+        converted = client.patch(f"/api/ossi/v1/customers/{customer_id}", json={"stage": "Asiakas", "pilot_status": "Muunnettu jatkuvaksi"}, headers=headers)
+        self.assertEqual(converted.status_code, 200)
+
+        customer = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["id"] == customer_id)
+        self.assertEqual(customer["stage"], "Asiakas")
+        self.assertEqual(customer["opportunity_value"], 24000)
+        self.assertEqual(customer["call_prompt"], "Kysy investoinnin aikataulusta")
+        self.assertEqual(customer["pilot_results"], "Käsittelyaika laski 18 prosenttia.")
+        self.assertEqual(customer["tasks"], [])
+        self.assertTrue(any("Tehtävä valmis" in event["summary"] for event in customer["activities"]))
+        report = client.get("/api/ossi/v1/reports/pipeline?owner=Leevi", headers=headers)
+        self.assertEqual(report.status_code, 200)
+        self.assertEqual(report.json["by_stage"]["Asiakas"], 1)
+
+    def test_ossi_company_supports_multiple_contacts_and_primary_compatibility(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1"}
+        customer_id = client.post("/api/ossi/v1/customers", json={"name": "Contacts Oy"}, headers=headers).json["id"]
+        first = client.post(f"/api/ossi/v1/customers/{customer_id}/contacts", json={"name": "Laura Niemi", "role": "CEO", "email": "laura@example.test"}, headers=headers)
+        second = client.post(f"/api/ossi/v1/customers/{customer_id}/contacts", json={"name": "Mikko Kallio", "role": "Operations", "phone": "+358 40 123 4567"}, headers=headers)
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(second.status_code, 201)
+        customer = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["id"] == customer_id)
+        self.assertEqual([contact["name"] for contact in customer["contacts"]], ["Laura Niemi", "Mikko Kallio"])
+        self.assertEqual(customer["contact"], "Laura Niemi")
+        self.assertEqual(customer["email"], "laura@example.test")
+        self.assertEqual(client.post(f"/api/ossi/v1/customers/{customer_id}/contacts", json={"name": ""}, headers=headers).status_code, 400)
+
+    def test_ossi_primary_contacts_are_linked_immediately_on_company_create_and_import(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1"}
+        created = client.post("/api/ossi/v1/customers", json={"name": "Direct Contact Oy", "contact": "Aino Direct", "role": "CEO"}, headers=headers)
+        imported = client.post("/api/ossi/v1/customers/batch", json={"leads": [{"Yritys": "Imported Contact Oy", "Yhteyshenkilö": "Matti Import", "Rooli": "COO"}]}, headers=headers)
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(imported.status_code, 201)
+        leads = client.get("/api/ossi/v1/customers", headers=headers).json["leads"]
+        direct = next(item for item in leads if item["id"] == created.json["id"])
+        imported_lead = next(item for item in leads if item["name"] == "Imported Contact Oy")
+        self.assertEqual(direct["contacts"][0]["name"], "Aino Direct")
+        self.assertEqual(imported_lead["contacts"][0]["name"], "Matti Import")
+
+    def test_ossi_json_import_preserves_multiple_contacts_per_company(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1"}
+        response = client.post("/api/ossi/v1/customers/batch", json={"leads": [{
+            "Yritys": "Multiple Contacts Oy",
+            "Yhteyshenkilö": "Laura Primary",
+            "Rooli": "CFO",
+            "contacts": [
+                {"name": "Laura Primary", "role": "CFO", "email": "laura@example.test", "is_primary": True},
+                {"name": "Mikko Secondary", "role": "Controller", "phone": "+358 40 123 4567"},
+            ],
+        }]}, headers=headers)
+        self.assertEqual(response.status_code, 201)
+        company = next(item for item in client.get("/api/ossi/v1/customers", headers=headers).json["leads"] if item["name"] == "Multiple Contacts Oy")
+        self.assertEqual({contact["name"] for contact in company["contacts"]}, {"Laura Primary", "Mikko Secondary"})
+        secondary = next(contact for contact in company["contacts"] if contact["name"] == "Mikko Secondary")
+        self.assertEqual(secondary["phone"], "+358 40 123 4567")
+        self.assertEqual(secondary["is_primary"], 0)
+
+    def test_ossi_frontend_has_its_own_served_route_and_remote_gate(self):
+        client = create_app(self.settings).test_client()
+        with tempfile.TemporaryDirectory() as frontend_dir:
+            Path(frontend_dir, "index.html").write_text('<html><script src="/app/ossi/crm/assets/app.js"></script></html>')
+            Path(frontend_dir, "assets").mkdir()
+            Path(frontend_dir, "assets", "app.js").write_text("console.log('Ossi')")
+            client.application.config["OSSI_FRONTEND_DIST"] = frontend_dir
+            page = client.get("/app/ossi/crm")
+            self.assertEqual(page.status_code, 200)
+            self.assertIn("/app/ossi/crm/assets/app.js", page.get_data(as_text=True))
+            asset = client.get("/app/ossi/crm/assets/app.js")
+            self.assertIn("console.log", asset.get_data(as_text=True))
+            asset.close()
+            page.close()
+            with patch.dict(os.environ, {"OSSI_ALLOW_REMOTE": "false"}):
+                blocked = client.get("/app/ossi/crm", environ_base={"REMOTE_ADDR": "10.0.0.7"})
+                self.assertEqual(blocked.status_code, 403)
+                self.assertEqual(client.get("/health/ossi", environ_base={"REMOTE_ADDR": "10.0.0.7"}).status_code, 403)
+            with patch.dict(os.environ, {"OSSI_ALLOW_REMOTE": "true"}):
+                allowed_page = client.get("/app/ossi/crm", environ_base={"REMOTE_ADDR": "10.0.0.7"})
+                self.assertEqual(allowed_page.status_code, 200)
+                allowed_page.close()
+                self.assertEqual(client.get("/health/ossi", environ_base={"REMOTE_ADDR": "10.0.0.7"}).status_code, 200)
+                self.assertEqual(client.get("/api/ossi/v1/customers", environ_base={"REMOTE_ADDR": "10.0.0.7"}).status_code, 401)
+
+    def test_ossi_email_password_auth_uses_roster_role_and_revokes_sessions(self):
+        environment = {
+            "OSSI_AUTH_MODE": "password",
+            "OSSI_SESSION_SECRET": "local-test-session-secret-with-more-than-32-characters",
+            "OSSI_COOKIE_SECURE": "false",
+            "OSSI_ORGANIZATION_ID": "panmentis-auth-test",
+            "OSSI_BOOTSTRAP_ADMIN_EMAIL": "admin@example.test",
+            "OSSI_BOOTSTRAP_ADMIN_PASSWORD": "long-test-password-123",
+            "OSSI_BOOTSTRAP_ADMIN_NAME": "Test Admin",
+        }
+        with patch.dict(os.environ, environment):
+            application = create_app(self.settings)
+            client = application.test_client()
+            self.assertEqual(client.get("/api/ossi/v1/customers").status_code, 401)
+            bad_login = client.post("/api/ossi/v1/auth/login", json={"email": "admin@example.test", "password": "wrong"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(bad_login.status_code, 401)
+            login = client.post("/api/ossi/v1/auth/login", json={"email": "admin@example.test", "password": "long-test-password-123"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(login.status_code, 200)
+            self.assertEqual(login.json["user"]["role"], "admin")
+            self.assertEqual(client.get("/api/ossi/v1/customers").status_code, 200)
+            self.assertTrue(client.get_cookie("session").http_only)
+            other_client = application.test_client()
+            self.assertEqual(other_client.post("/api/ossi/v1/auth/login", json={"email": "admin@example.test", "password": "long-test-password-123"}, headers={"X-Company-Brain": "1"}).status_code, 200)
+            rejected_change = client.post("/api/ossi/v1/auth/password", json={"current_password": "wrong", "new_password": "new-secure-password-456"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(rejected_change.status_code, 401)
+            short_change = client.post("/api/ossi/v1/auth/password", json={"current_password": "long-test-password-123", "new_password": "short"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(short_change.status_code, 400)
+            changed = client.post("/api/ossi/v1/auth/password", json={"current_password": "long-test-password-123", "new_password": "new-secure-password-456"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(changed.status_code, 200)
+            self.assertFalse(changed.json["authenticated"])
+            self.assertEqual(client.get("/api/ossi/v1/customers").status_code, 401)
+            self.assertEqual(other_client.get("/api/ossi/v1/customers").status_code, 401)
+            self.assertFalse(other_client.get("/api/ossi/v1/auth/session").json["authenticated"])
+            old_login = client.post("/api/ossi/v1/auth/login", json={"email": "admin@example.test", "password": "long-test-password-123"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(old_login.status_code, 401)
+            new_login = client.post("/api/ossi/v1/auth/login", json={"email": "admin@example.test", "password": "new-secure-password-456"}, headers={"X-Company-Brain": "1"})
+            self.assertEqual(new_login.status_code, 200)
+
+    def test_ossi_bootstrap_recovers_when_another_worker_creates_admin_first(self):
+        environment = {
+            "OSSI_AUTH_MODE": "password",
+            "OSSI_SESSION_SECRET": "local-test-session-secret-with-more-than-32-characters",
+            "OSSI_ORGANIZATION_ID": "panmentis-bootstrap-race-test",
+            "OSSI_BOOTSTRAP_ADMIN_EMAIL": "admin@example.test",
+            "OSSI_BOOTSTRAP_ADMIN_PASSWORD": "long-test-password-123",
+            "OSSI_BOOTSTRAP_ADMIN_NAME": "Test Admin",
+        }
+        original_create = SQLiteOssiCustomerRepository.create_team_member
+
+        def create_then_report_race(repository, payload, organization_id="panmentis-demo", actor="system"):
+            original_create(repository, payload, organization_id, actor)
+            raise OssiRepositoryError("Tiimin jäsen on jo lisätty", 409)
+
+        with patch.dict(os.environ, environment), patch.object(
+            SQLiteOssiCustomerRepository,
+            "create_team_member",
+            autospec=True,
+            side_effect=create_then_report_race,
+        ):
+            application = create_app(self.settings)
+            login = application.test_client().post(
+                "/api/ossi/v1/auth/login",
+                json={"email": "admin@example.test", "password": "long-test-password-123"},
+                headers={"X-Company-Brain": "1"},
+            )
+            self.assertEqual(login.status_code, 200)
 
     def test_ossi_booking_uses_configured_teams_provider_and_persists_link(self):
         application = create_app(self.settings)
@@ -825,6 +1152,28 @@ class CRMTests(unittest.TestCase):
         self.assertEqual(customer["tasks"][0]["provider"], "fake-graph")
         self.assertEqual(customer["tasks"][0]["meeting_url"], "https://teams.test/event-1")
 
+    def test_ossi_summary_report_counts_sales_activities_and_pipeline(self):
+        client = create_app(self.settings).test_client()
+        headers = {"X-Company-Brain": "1", "X-Ossi-User": "leevi", "X-Ossi-Organization": "panmentis", "X-Ossi-Role": "sales"}
+        active = client.post("/api/ossi/v1/customers", json={"name": "Qualified Pilot Oy", "owner": "Leevi", "stage": "Kvalifioitu", "icp_status": "Kyllä", "opportunity_value": 1500, "pilot_status": "Käynnissä"}, headers=headers).json["id"]
+        won = client.post("/api/ossi/v1/customers", json={"name": "Won Oy", "owner": "Leevi", "stage": "Asiakas"}, headers=headers).json["id"]
+        lost = client.post("/api/ossi/v1/customers", json={"name": "Lost Oy", "owner": "Leevi", "stage": "Ei kiinnostunut", "lost_reason": "Budjetti"}, headers=headers).json["id"]
+        for kind, summary in (("call", "Vastasi"), ("call", "Ei vastausta"), ("Tapaaminen", "Teams-kutsu"), ("Sähköposti", "Hyväksytty viesti lähetetty")):
+            self.assertEqual(client.post(f"/api/ossi/v1/customers/{active}/activities", json={"type": kind, "summary": summary}, headers=headers).status_code, 201)
+        today = date.today().isoformat()
+        report = client.get(f"/api/ossi/v1/reports/summary?from={today}&to={today}&owner=Leevi", headers=headers)
+        self.assertEqual(report.status_code, 200)
+        self.assertEqual(report.json["totals"]["calls"], 2)
+        self.assertEqual(report.json["totals"]["connections"], 1)
+        self.assertEqual(report.json["totals"]["meetings"], 1)
+        self.assertEqual(report.json["totals"]["emails"], 1)
+        self.assertEqual(report.json["totals"]["qualified"], 1)
+        self.assertEqual(report.json["totals"]["active_pilots"], 1)
+        self.assertEqual(report.json["totals"]["open_opportunities"], 1)
+        self.assertEqual(report.json["totals"]["pipeline_value"], 1500)
+        self.assertEqual(report.json["totals"]["win_rate"], 0.5)
+        self.assertEqual(client.get("/api/ossi/v1/reports/summary?from=bad", headers=headers).status_code, 400)
+
     def test_ossi_overdue_report_excludes_terminal_customers(self):
         application = create_app(self.settings)
         client = application.test_client()
@@ -836,7 +1185,22 @@ class CRMTests(unittest.TestCase):
         )
         client.patch(
             f"/api/ossi/v1/customers/{created.json['id']}",
-            json={"due_date": "2020-01-01", "stage": "Työstettävä"},
+            json={"stage": "Työstettävä"},
+            headers=headers,
+        )
+        client.post(
+            f"/api/ossi/v1/customers/{created.json['id']}/follow-ups",
+            json={"title": "Soita takaisin", "due_date": "2020-01-01", "owner": "Leevi"},
+            headers=headers,
+        )
+        terminal = client.post(
+            "/api/ossi/v1/customers",
+            json={"name": "Päättynyt Oy", "stage": "Asiakas"},
+            headers=headers,
+        ).json["id"]
+        client.post(
+            f"/api/ossi/v1/customers/{terminal}/follow-ups",
+            json={"title": "Vanha tehtävä", "due_date": "2020-01-01", "owner": "Leevi"},
             headers=headers,
         )
         report = client.get("/api/ossi/v1/reports/overdue-follow-ups", headers=headers)

@@ -66,6 +66,10 @@ OSSI_CONFIGURATION = {
         {"key": "icp_status", "label": "ICP-status", "type": "select", "required": False, "purpose": "Records whether the account fits the Panmentis ideal customer profile.", "options": ["Ei arvioitu", "Kyllä", "Ehkä", "Ei"]},
         {"key": "revenue", "label": "Liikevaihto", "type": "text", "required": False, "purpose": "Optional company revenue context for qualification."},
         {"key": "software_used", "label": "Käytössä oleva ohjelmisto", "type": "text", "required": False, "purpose": "Current software used by the account."},
+        {"key": "buying_signal", "label": "Ostosignaali", "type": "text", "required": False, "purpose": "Observed signal of buying intent."},
+        {"key": "opportunity_value", "label": "Myyntimahdollisuuden arvo", "type": "number", "required": False, "purpose": "Estimated value of the open opportunity in euros."},
+        {"key": "expected_close_date", "label": "Arvioitu sulkeutumispäivä", "type": "date", "required": False, "purpose": "Expected opportunity close date."},
+        {"key": "lost_reason", "label": "Häviön syy", "type": "text", "required": False, "purpose": "Reason recorded when an opportunity is lost."},
         {"key": "contact", "label": "Yhteyshenkilö", "type": "text", "required": False, "purpose": "Primary contact person."},
         {"key": "role", "label": "Rooli", "type": "text", "required": False, "purpose": "Contact's role or title."},
         {"key": "phone", "label": "Puhelin", "type": "text", "required": False, "purpose": "Direct contact phone number."},
@@ -75,9 +79,14 @@ OSSI_CONFIGURATION = {
         {"key": "priority", "label": "Prioriteetti", "type": "select", "required": True, "purpose": "Controls sales focus.", "options": ["Matala", "Normaali", "Korkea", "Strateginen"]},
         {"key": "source", "label": "Lähde", "type": "select", "required": False, "purpose": "Measures acquisition and prospecting sources.", "options": ["Suositus", "Verkkosivu", "LinkedIn", "Tapahtuma", "Panmentis ICP", "Muu"]},
         {"key": "pilot_status", "label": "Pilotin tila", "type": "select", "required": False, "purpose": "Tracks pilot progress from proposal to recurring agreement.", "options": ["Ei pilottia", "Ehdotus", "Hyväksytty", "Data vastaanotettu", "Käynnissä", "Valmis", "Muunnettu jatkuvaksi", "Ei jatkoon"]},
+        {"key": "pilot_agreement_status", "label": "Pilotin sopimus", "type": "select", "required": False, "purpose": "Tracks proposal and signature separately from delivery progress.", "options": ["Ei ehdotettu", "Ehdotus", "Lähetetty", "Allekirjoitettu", "Ei hyväksytty"]},
         {"key": "pilot_start_date", "label": "Pilotin aloitus", "type": "date", "required": False, "purpose": "Pilot start date for implementation planning."},
         {"key": "pilot_end_date", "label": "Pilotin päättyminen", "type": "date", "required": False, "purpose": "Pilot target end date for conversion review."},
         {"key": "pilot_data_status", "label": "Asiakasdatan tila", "type": "select", "required": False, "purpose": "Tracks delivery and readiness of customer data for a pilot.", "options": ["Ei pyydetty", "Odottaa", "Vastaanotettu", "Tarkistettu"]},
+        {"key": "pilot_responsibilities", "label": "Pilotin vastuut", "type": "text", "required": False, "purpose": "Records named customer and Panmentis responsibilities."},
+        {"key": "pilot_results", "label": "Pilotin tulokset", "type": "text", "required": False, "purpose": "Records measurable pilot outcomes and evidence."},
+        {"key": "pilot_feedback", "label": "Asiakaspalaute pilotista", "type": "text", "required": False, "purpose": "Records customer feedback and open concerns."},
+        {"key": "pilot_conversion_decision", "label": "Pilotin päätös", "type": "select", "required": False, "purpose": "Records the decision to convert, extend, close, or keep the decision open.", "options": ["Avoin", "Muunna asiakkaaksi", "Jatka pilottia", "Sulje"]},
         {"key": "pilot_notes", "label": "Pilotin muistiinpanot", "type": "text", "required": False, "purpose": "Implementation notes, risks, and conversion context."},
         {"key": "task", "label": "Seuraava tehtävä", "type": "text", "required": False, "purpose": "The next concrete customer action."},
         {"key": "due_date", "label": "Seuraava seuranta", "type": "date", "required": False, "purpose": "Drives overdue follow-up reporting and routines."},
@@ -90,8 +99,13 @@ OSSI_CONFIGURATION = {
         {"key": "answered", "label": "Vastasi", "follow_up_days": 3},
         {"key": "no-answer", "label": "Ei vastausta", "follow_up_days": 1},
         {"key": "later", "label": "Palaa myöhemmin", "follow_up_days": 7},
-        {"key": "proposal", "label": "Tarjous / pilotti", "follow_up_days": 5},
-        {"key": "booked", "label": "Varaus tehty", "follow_up_days": 0, "terminal": "won"},
+        {"key": "qualified", "label": "Kvalifioitu", "follow_up_days": 3},
+        {"key": "meeting", "label": "Tapaaminen sovittu", "follow_up_days": 2},
+        {"key": "proposal", "label": "Tarjous", "follow_up_days": 5},
+        {"key": "pilot", "label": "Pilotti", "follow_up_days": 5},
+        {"key": "legacy-proposal", "label": "Tarjous / pilotti", "follow_up_days": 5},
+        {"key": "legacy-booked", "label": "Varaus tehty", "follow_up_days": 2},
+        {"key": "won", "label": "Asiakas", "follow_up_days": 0, "terminal": "won"},
         {"key": "not-interested", "label": "Ei kiinnostunut", "follow_up_days": 0, "terminal": "lost"},
     ],
     "follow_up_rules": [
@@ -102,6 +116,7 @@ OSSI_CONFIGURATION = {
     ],
     "roles": {
         "admin": {"label": "Admin", "permissions": ["crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send", "admin.configure"]},
+        "manager": {"label": "Manager", "permissions": ["crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve"]},
         "sales": {"label": "Sales", "permissions": ["crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send"]},
         "member": {"label": "Member", "permissions": ["crm.read", "crm.write", "assistant.use", "email.draft"]},
         "viewer": {"label": "Viewer", "permissions": ["crm.read", "reports.read"]},
@@ -125,6 +140,11 @@ OSSI_CONFIGURATION = {
         "Software used": "software_used",
         "Pain points": "pain_points",
         "Pilot status": "pilot_status",
+        "Pilot agreement status": "pilot_agreement_status",
+        "Pilot responsibilities": "pilot_responsibilities",
+        "Pilot results": "pilot_results",
+        "Pilot feedback": "pilot_feedback",
+        "Pilot conversion decision": "pilot_conversion_decision",
         "Pilot start": "pilot_start_date",
         "Pilot end": "pilot_end_date",
         "Pilot data status": "pilot_data_status",
@@ -146,7 +166,7 @@ OSSI_CONFIGURATION = {
     "email_approval": {
         "draft_by_default": True,
         "send_requires_explicit_approval": True,
-        "permitted_approvers": ["admin", "sales"],
+        "permitted_approvers": ["admin", "manager", "sales"],
         "automatic_sending": False,
     },
 }
@@ -163,7 +183,7 @@ _CONFIGURATION_SECTIONS = (
     "agent_instructions",
     "email_approval",
 )
-_FIELD_TYPES = {"text", "select", "date", "person", "url"}
+_FIELD_TYPES = {"text", "number", "select", "date", "person", "url"}
 _FUNCTION_STATUSES = {"mvp", "partial", "planned"}
 _FUNCTION_KEYS = {
     "account-contact-crm",
@@ -174,6 +194,7 @@ _FUNCTION_KEYS = {
 }
 _ROLE_PERMISSIONS = {
     "admin": {"crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send", "admin.configure"},
+    "manager": {"crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve"},
     "sales": {"crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send"},
     "member": {"crm.read", "crm.write", "assistant.use", "email.draft"},
     "viewer": {"crm.read", "reports.read"},
@@ -312,7 +333,7 @@ def validate_ossi_configuration(payload: dict[str, Any] | None = None, base: dic
 
     roles = merged["roles"]
     if not isinstance(roles, dict) or set(roles) != set(_ROLE_PERMISSIONS):
-        raise ValueError("roles must contain exactly admin, sales, member, and viewer")
+        raise ValueError("roles must contain exactly admin, manager, sales, member, and viewer")
     for role, definition in roles.items():
         if not isinstance(definition, dict):
             raise ValueError(f"role {role} must be an object")
@@ -367,3 +388,15 @@ def public_ossi_configuration(overrides: dict[str, Any] | None = None) -> dict:
     """Return a validated copy so request handlers cannot mutate defaults."""
 
     return validate_ossi_configuration(overrides)
+
+
+def upgrade_ossi_configuration_roles(payload: dict[str, Any]) -> dict:
+    """Add current built-in roles while preserving organization role labels."""
+    upgraded = deepcopy(payload)
+    current_roles = public_ossi_configuration()["roles"]
+    stored_roles = upgraded.get("roles") if isinstance(upgraded.get("roles"), dict) else {}
+    upgraded["roles"] = {
+        role: {**definition, "label": stored_roles.get(role, {}).get("label", definition["label"])}
+        for role, definition in current_roles.items()
+    }
+    return validate_ossi_configuration(upgraded)

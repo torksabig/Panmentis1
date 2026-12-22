@@ -14,7 +14,7 @@ from typing import Any
 
 
 TERMINAL_STAGES = {
-    "Varaus tehty",
+    "Asiakas",
     "Ei kiinnostunut",
     "Voitettu",
     "Hävitty / ei ajankohtainen",

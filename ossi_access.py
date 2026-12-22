@@ -11,9 +11,10 @@ from dataclasses import dataclass
 import os
 
 
-ROLES = {"admin", "sales", "member", "viewer"}
+ROLES = {"admin", "manager", "sales", "member", "viewer"}
 PERMISSIONS = {
     "admin": {"crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send", "admin.configure"},
+    "manager": {"crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve"},
     "sales": {"crm.read", "crm.write", "sales.manage", "reports.read", "assistant.use", "email.draft", "email.approve", "email.send"},
     "member": {"crm.read", "crm.write", "assistant.use", "email.draft"},
     "viewer": {"crm.read", "reports.read"},

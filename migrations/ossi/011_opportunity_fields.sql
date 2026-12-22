@@ -1,0 +1,3 @@
+ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS opportunity_value DOUBLE PRECISION DEFAULT 0;
+ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS expected_close_date TEXT DEFAULT '';
+ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS lost_reason TEXT DEFAULT '';
