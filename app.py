@@ -1,6 +1,10 @@
 import os
 import json
 import sqlite3
+import hashlib
+import hmac
+import time
+from datetime import date
 
 from dotenv import load_dotenv
 from flask import Flask, g, jsonify, render_template, request
@@ -9,6 +13,13 @@ from company_brain.config import Settings
 from company_brain.store import Store
 from company_brain.processes import catalog, document_sections, get_process
 from company_brain.crm import CRM
+from code_search import CodeSearchError, search_code
+from ossi_repository import OssiRepositoryError, PostgresOssiCustomerRepository, SQLiteOssiCustomerRepository
+from ossi_access import has_permission, required_permission, resolve_identity
+from ossi_assistant import DEMO_CUSTOMERS, answer_question
+from ossi_integrations import integration_statuses
+from ossi_import import validate_rows
+from ossi_microsoft_graph import MicrosoftGraphClient, OssiIntegrationError
 
 
 load_dotenv()
@@ -25,28 +36,128 @@ def get_supabase():
 
 def create_app(settings=None):
     application = Flask(__name__)
-    application.config["MAX_CONTENT_LENGTH"] = 32 * 1024
+    application.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
     store = Store(settings or Settings.from_env())
     application.extensions["brain_store"] = store
     with store.connection() as c:
         c.executescript("""
-        CREATE TABLE IF NOT EXISTS local_crm_leads(id TEXT PRIMARY KEY,name TEXT NOT NULL,domain TEXT DEFAULT '',area TEXT DEFAULT '',segment TEXT DEFAULT '',contact TEXT DEFAULT '',role TEXT DEFAULT '',phone TEXT DEFAULT '',email TEXT DEFAULT '',source TEXT DEFAULT '',stage TEXT DEFAULT 'Varaamaton',priority TEXT DEFAULT 'Normaali',owner TEXT DEFAULT '',task TEXT DEFAULT '',due_date TEXT DEFAULT '',done INTEGER DEFAULT 0,created_at REAL,updated_at REAL);
+        CREATE TABLE IF NOT EXISTS local_crm_leads(id TEXT PRIMARY KEY,name TEXT NOT NULL,domain TEXT DEFAULT '',area TEXT DEFAULT '',country TEXT DEFAULT '',segment TEXT DEFAULT '',icp_status TEXT DEFAULT '',revenue TEXT DEFAULT '',software_used TEXT DEFAULT '',contact TEXT DEFAULT '',role TEXT DEFAULT '',phone TEXT DEFAULT '',email TEXT DEFAULT '',source TEXT DEFAULT '',source_url TEXT DEFAULT '',external_id TEXT DEFAULT '',stage TEXT DEFAULT 'Varaamaton',priority TEXT DEFAULT 'Normaali',owner TEXT DEFAULT '',task TEXT DEFAULT '',due_date TEXT DEFAULT '',notes TEXT DEFAULT '',pain_points TEXT DEFAULT '',pilot_status TEXT DEFAULT 'Ei pilottia',pilot_start_date TEXT DEFAULT '',pilot_end_date TEXT DEFAULT '',pilot_data_status TEXT DEFAULT 'Ei pyydetty',pilot_notes TEXT DEFAULT '',done INTEGER DEFAULT 0,organization_id TEXT NOT NULL DEFAULT 'panmentis-demo',created_at REAL,updated_at REAL);
         CREATE TABLE IF NOT EXISTS local_crm_activities(id TEXT PRIMARY KEY,lead_id TEXT NOT NULL,type TEXT,summary TEXT,actor TEXT,created_at REAL);
-        CREATE TABLE IF NOT EXISTS local_crm_tasks(id TEXT PRIMARY KEY,lead_id TEXT,title TEXT,due_date TEXT,status TEXT,owner TEXT);
+        CREATE TABLE IF NOT EXISTS local_crm_tasks(id TEXT PRIMARY KEY,lead_id TEXT,title TEXT,due_date TEXT,status TEXT,owner TEXT,provider TEXT DEFAULT 'local',external_id TEXT DEFAULT '',meeting_url TEXT DEFAULT '',rule_key TEXT DEFAULT '');
+        CREATE TABLE IF NOT EXISTS local_crm_email_drafts(id TEXT PRIMARY KEY,lead_id TEXT NOT NULL,organization_id TEXT NOT NULL DEFAULT 'panmentis-demo',to_email TEXT NOT NULL,subject TEXT NOT NULL,body TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'draft',created_by TEXT NOT NULL,approved_by TEXT DEFAULT '',sent_by TEXT DEFAULT '',created_at REAL NOT NULL,updated_at REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS local_crm_webhook_events(id TEXT PRIMARY KEY,provider TEXT NOT NULL,event_id TEXT NOT NULL,organization_id TEXT NOT NULL,payload_hash TEXT NOT NULL,created_at REAL NOT NULL,UNIQUE(provider,event_id,organization_id));
         CREATE TABLE IF NOT EXISTS local_crm_requests(id TEXT PRIMARY KEY,title TEXT,region TEXT,segment TEXT,role TEXT,quantity INTEGER,priority TEXT,status TEXT,created_at REAL);
         """)
+        lead_columns = {row[1] for row in c.execute("PRAGMA table_info(local_crm_leads)")}
+        if "notes" not in lead_columns:
+            c.execute("ALTER TABLE local_crm_leads ADD COLUMN notes TEXT DEFAULT ''")
+        if "pain_points" not in lead_columns:
+            c.execute("ALTER TABLE local_crm_leads ADD COLUMN pain_points TEXT DEFAULT ''")
+        if "source_url" not in lead_columns:
+            c.execute("ALTER TABLE local_crm_leads ADD COLUMN source_url TEXT DEFAULT ''")
+        if "external_id" not in lead_columns:
+            c.execute("ALTER TABLE local_crm_leads ADD COLUMN external_id TEXT DEFAULT ''")
+        for column, definition in {
+            "country": "TEXT DEFAULT ''",
+            "icp_status": "TEXT DEFAULT ''",
+            "revenue": "TEXT DEFAULT ''",
+            "software_used": "TEXT DEFAULT ''",
+            "pilot_status": "TEXT DEFAULT 'Ei pilottia'",
+            "pilot_start_date": "TEXT DEFAULT ''",
+            "pilot_end_date": "TEXT DEFAULT ''",
+            "pilot_data_status": "TEXT DEFAULT 'Ei pyydetty'",
+            "pilot_notes": "TEXT DEFAULT ''",
+        }.items():
+            if column not in lead_columns:
+                c.execute(f"ALTER TABLE local_crm_leads ADD COLUMN {column} {definition}")
+        if "organization_id" not in lead_columns:
+            c.execute("ALTER TABLE local_crm_leads ADD COLUMN organization_id TEXT NOT NULL DEFAULT 'panmentis-demo'")
+        c.execute("UPDATE local_crm_leads SET organization_id='panmentis-demo' WHERE organization_id IS NULL OR organization_id=''")
+        draft_columns = {row[1] for row in c.execute("PRAGMA table_info(local_crm_email_drafts)")}
+        if "sent_by" not in draft_columns:
+            c.execute("ALTER TABLE local_crm_email_drafts ADD COLUMN sent_by TEXT DEFAULT ''")
+        task_columns = {row[1] for row in c.execute("PRAGMA table_info(local_crm_tasks)")}
+        for column in ("provider", "external_id", "meeting_url", "rule_key"):
+            if column not in task_columns:
+                c.execute(f"ALTER TABLE local_crm_tasks ADD COLUMN {column} TEXT DEFAULT ''")
     crm = CRM(store)
     application.extensions["brain_crm"] = crm
+    ossi_database_url = os.environ.get("OSSI_DATABASE_URL")
+    ossi_repository = (
+        PostgresOssiCustomerRepository(ossi_database_url)
+        if ossi_database_url
+        else SQLiteOssiCustomerRepository(store)
+    )
+    application.extensions["ossi_customer_repository"] = ossi_repository
+    application.extensions["ossi_graph"] = MicrosoftGraphClient.from_env()
+
+    def list_ossi_customers(organization_id: str) -> list[dict]:
+        """Return one tenant's records, optionally bootstrapping local demo data."""
+        customers = ossi_repository.list_customers(organization_id)
+        if customers or os.getenv("OSSI_SEED_DEMO_DATA", "false").lower() != "true":
+            return customers
+        for demo in DEMO_CUSTOMERS:
+            payload = {
+                key: value
+                for key, value in demo.items()
+                if key not in {"id", "activities", "tasks"}
+            }
+            customer_id = ossi_repository.create_customer(payload, organization_id, "demo-seed")
+            for activity in demo.get("activities", []):
+                ossi_repository.add_activity(customer_id, activity, organization_id, "demo-seed")
+        return ossi_repository.list_customers(organization_id)
+
+    def configured_ossi_stage_sets(organization_id: str) -> tuple[set[str], set[str], set[str]]:
+        """Return configured terminal, won, and lost stage labels for one tenant."""
+        configuration = ossi_repository.get_configuration(organization_id)
+        terminal = {stage["label"] for stage in configuration["stages"] if stage.get("terminal")}
+        won = {stage["label"] for stage in configuration["stages"] if stage.get("terminal") == "won"}
+        lost = {stage["label"] for stage in configuration["stages"] if stage.get("terminal") == "lost"}
+        return terminal, won, lost
+
     @application.before_request
     def local_access():
-        if request.remote_addr not in ("127.0.0.1", "::1") or request.host.split(":")[0] not in ("localhost", "127.0.0.1"):
+        local_request = request.remote_addr in ("127.0.0.1", "::1") and request.host.split(":")[0] in ("localhost", "127.0.0.1")
+        is_ossi_api = request.path.startswith("/api/ossi/")
+        remote_ossi_allowed = os.getenv("OSSI_ALLOW_REMOTE", "false").lower() == "true"
+        if not local_request and not (is_ossi_api and remote_ossi_allowed):
             return jsonify({"error": "This single-user preview is localhost-only"}), 403
+        if is_ossi_api:
+            identity = resolve_identity(
+                request.headers,
+                request.remote_addr,
+                lambda organization_id, user_id: ossi_repository.get_team_member_role(user_id, organization_id),
+            )
+            if identity is None:
+                return jsonify({"error": "Ossi authentication required"}), 401
+            if not has_permission(identity, required_permission(request.method, request.path)):
+                return jsonify({"error": "Ossi permission denied"}), 403
+            g.ossi_identity = identity
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("Origin")
-            if (origin and origin != request.host_url.rstrip("/")) or request.headers.get("X-Company-Brain") != "1":
+            allowed_origins = {
+                request.host_url.rstrip("/"),
+                "http://127.0.0.1:3000",
+                "http://localhost:3000",
+                "http://127.0.0.1:5173",
+                "http://localhost:5173",
+            }
+            if (origin and origin not in allowed_origins) or request.headers.get("X-Company-Brain") != "1":
                 return jsonify({"error": "Same-origin request header required"}), 403
     @application.after_request
     def security_headers(response):
+        origin = request.headers.get("Origin")
+        local_origins = {
+            "http://127.0.0.1:3000",
+            "http://localhost:3000",
+            "http://127.0.0.1:5173",
+            "http://localhost:5173",
+        }
+        if origin in local_origins:
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Company-Brain, X-Ossi-User, X-Ossi-Organization, X-Ossi-Role, X-Ossi-Signature"
+            response.headers["Access-Control-Allow-Methods"] = "GET, PATCH, POST, OPTIONS"
+            response.headers["Vary"] = "Origin"
         response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -64,6 +175,24 @@ def create_app(settings=None):
     @application.get("/crm")
     def crm_dashboard():
         return render_template("crm.html")
+
+    @application.get("/code-search")
+    def code_search_page():
+        return render_template("code_search.html")
+
+    @application.post("/api/code-search")
+    def code_search_api():
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict) or set(payload) != {"query"}:
+            return jsonify({"error": "Supply only a query"}), 400
+        try:
+            result = search_code(payload["query"], os.getenv("EXA_API_KEY", ""))
+        except CodeSearchError as error:
+            return jsonify({"error": str(error)}), 400
+        except Exception:
+            application.logger.exception("Exa code search failed")
+            return jsonify({"error": "Exa code search failed"}), 502
+        return jsonify(result)
 
     @application.get("/api/crm/leads")
     def crm_leads():
@@ -84,9 +213,29 @@ def create_app(settings=None):
             c.execute("INSERT INTO local_crm_leads(id,name,domain,area,segment,contact,role,phone,email,source,stage,priority,owner,task,due_date,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",(lead_id,name,p.get("domain",""),p.get("area",""),p.get("segment",""),p.get("contact",""),p.get("role",""),p.get("phone",""),p.get("email",""),p.get("source","Manuaalinen"),"Varaamaton",p.get("priority","Normaali"),"","","",now,now))
         return jsonify({"id":lead_id}),201
 
+    @application.post("/api/crm/leads/batch")
+    def crm_import_leads():
+        payload = request.get_json(silent=True)
+        rows = payload.get("leads") if isinstance(payload, dict) else payload
+        if not isinstance(rows, list) or not rows:
+            return jsonify({"error": "Supply a non-empty leads array"}), 400
+        if len(rows) > 500:
+            return jsonify({"error": "Import is limited to 500 leads"}), 413
+        import time, uuid
+        now = time.time()
+        created = []
+        with store.transaction() as c:
+            for row in rows:
+                if not isinstance(row, dict) or not str(row.get("name", "")).strip():
+                    continue
+                lead_id = str(uuid.uuid4())
+                created.append(lead_id)
+                c.execute("INSERT INTO local_crm_leads(id,name,domain,area,segment,contact,role,phone,email,source,stage,priority,owner,task,due_date,notes,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (lead_id, str(row["name"]).strip(), row.get("domain", ""), row.get("area", ""), row.get("segment", ""), row.get("contact", ""), row.get("role", ""), row.get("phone", ""), row.get("email", ""), row.get("source", "CSV-tuonti"), row.get("stage", "Varaamaton"), row.get("priority", "Normaali"), row.get("owner", ""), row.get("task", ""), row.get("due_date", ""), row.get("notes", ""), now, now))
+        return jsonify({"created": len(created), "ids": created}), 201
+
     @application.patch("/api/crm/leads/<lead_id>")
     def crm_update_lead(lead_id):
-        p=request.get_json(silent=True) or {}; fields={k:v for k,v in p.items() if k in {"stage","owner","priority","task","due_date","done"}}
+        p=request.get_json(silent=True) or {}; fields={k:v for k,v in p.items() if k in {"stage","owner","priority","task","due_date","done","notes"}}
         if not fields: return jsonify({"error":"Ei muutettavia kenttiä"}),400
         import time
         with store.transaction() as c:
@@ -101,11 +250,356 @@ def create_app(settings=None):
     def crm_add_activity(lead_id):
         p=request.get_json(silent=True) or {}; import time,uuid
         with store.transaction() as c:
+            if not c.execute("SELECT 1 FROM local_crm_leads WHERE id=?", (lead_id,)).fetchone():
+                return jsonify({"error":"Liidiä ei löydy"}),404
             c.execute("INSERT INTO local_crm_activities(id,lead_id,type,summary,actor,created_at) VALUES(?,?,?,?,?,?)",(uuid.uuid4().hex,lead_id,p.get("type","Muistiinpano"),p.get("summary",""),"Teodor",time.time()))
+            if p.get("stage"):
+                c.execute("UPDATE local_crm_leads SET stage=?,updated_at=? WHERE id=?",(p["stage"],time.time(),lead_id))
             if p.get("next_task"):
                 c.execute("INSERT INTO local_crm_tasks(id,lead_id,title,due_date,status,owner) VALUES(?,?,?,?,?,?)",(uuid.uuid4().hex,lead_id,p["next_task"],p.get("due_date",""),"Avoin",p.get("owner","Teodor")))
                 c.execute("UPDATE local_crm_leads SET task=?,due_date=?,updated_at=? WHERE id=?",(p["next_task"],p.get("due_date",""),time.time(),lead_id))
         return jsonify({"ok":True}),201
+
+    @application.post("/api/crm/leads/<lead_id>/booking")
+    def crm_book_lead(lead_id):
+        p=request.get_json(silent=True) or {}; slot=str(p.get("slot", "")).strip()
+        if not slot:
+            return jsonify({"error":"Valitse Teams-aika"}),400
+        import time,uuid
+        summary=f"Teams-tapaaminen vahvistettu: {slot}"
+        with store.transaction() as c:
+            if not c.execute("SELECT 1 FROM local_crm_leads WHERE id=?", (lead_id,)).fetchone():
+                return jsonify({"error":"Liidiä ei löydy"}),404
+            now=time.time()
+            c.execute("UPDATE local_crm_leads SET stage='Varaus tehty',task=?,updated_at=? WHERE id=?",(summary,now,lead_id))
+            c.execute("INSERT INTO local_crm_tasks(id,lead_id,title,due_date,status,owner) VALUES(?,?,?,?,?,?)",(uuid.uuid4().hex,lead_id,summary,p.get("due_date", ""),"Avoin",p.get("owner","Teodor")))
+            c.execute("INSERT INTO local_crm_activities(id,lead_id,type,summary,actor,created_at) VALUES(?,?,?,?,?,?)",(uuid.uuid4().hex,lead_id,"Tapaaminen",summary,"Teodor",now))
+        return jsonify({"ok":True,"stage":"Varaus tehty","task":summary}),201
+
+    # Ossi-owned versioned contract. The legacy /api/crm paths remain available
+    # for the standalone frontend during the migration period.
+    @application.get("/api/ossi/v1/health")
+    def ossi_health():
+        return jsonify({"ok": True, "service": "ossi-crm", "version": "v1", "storage": "sqlite-adapter"})
+
+    @application.get("/api/ossi/v1/config")
+    def ossi_configuration():
+        return jsonify(ossi_repository.get_configuration(g.ossi_identity.organization_id))
+
+    @application.patch("/api/ossi/v1/config")
+    def update_ossi_configuration():
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Configuration must be a JSON object"}), 400
+        try:
+            configuration = ossi_repository.update_configuration(
+                payload,
+                g.ossi_identity.organization_id,
+                g.ossi_identity.user_id,
+            )
+            return jsonify(configuration)
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.get("/api/ossi/v1/team/members")
+    def ossi_team_members():
+        return jsonify({"members": ossi_repository.list_team_members(g.ossi_identity.organization_id)})
+
+    @application.post("/api/ossi/v1/team/members")
+    def create_ossi_team_member():
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Team member must be a JSON object"}), 400
+        try:
+            member = ossi_repository.create_team_member(
+                payload,
+                g.ossi_identity.organization_id,
+                g.ossi_identity.user_id,
+            )
+            return jsonify({"member": member}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.patch("/api/ossi/v1/team/members/<user_id>")
+    def update_ossi_team_member(user_id):
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Team member update must be a JSON object"}), 400
+        try:
+            member = ossi_repository.update_team_member(
+                user_id,
+                payload,
+                g.ossi_identity.organization_id,
+                g.ossi_identity.user_id,
+            )
+            return jsonify({"member": member})
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.get("/api/ossi/v1/integrations")
+    def ossi_integrations():
+        return jsonify({"integrations": integration_statuses()})
+
+    @application.post("/api/ossi/v1/webhooks/notetaker")
+    def ossi_notetaker_webhook():
+        secret = os.getenv("OSSI_NOTETAKER_WEBHOOK_SECRET", "")
+        if not secret:
+            return jsonify({"error": "Notetaker webhook is not configured"}), 503
+        provided = request.headers.get("X-Ossi-Signature", "").removeprefix("sha256=")
+        expected = hmac.new(secret.encode(), request.get_data(), hashlib.sha256).hexdigest()
+        if not provided or not hmac.compare_digest(provided, expected):
+            return jsonify({"error": "Invalid webhook signature"}), 401
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Webhook payload must be a JSON object"}), 400
+        try:
+            result = ossi_repository.ingest_notetaker_event(payload, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify(result), 200
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.get("/api/ossi/v1/reports/pipeline")
+    def ossi_pipeline_report():
+        customers = list_ossi_customers(g.ossi_identity.organization_id)
+        stages = {}
+        owners = {}
+        for customer in customers:
+            stage = customer.get("stage") or "Varaamaton"
+            stages[stage] = stages.get(stage, 0) + 1
+            owner = customer.get("owner") or "Unassigned"
+            owners[owner] = owners.get(owner, 0) + 1
+        return jsonify({
+            "report": "pipeline",
+            "generated_at": date.today().isoformat(),
+            "total": len(customers),
+            "by_stage": stages,
+            "by_owner": owners,
+        })
+
+    @application.get("/api/ossi/v1/reports/overdue-follow-ups")
+    def ossi_overdue_follow_ups_report():
+        today = date.today().isoformat()
+        terminal, _, _ = configured_ossi_stage_sets(g.ossi_identity.organization_id)
+        overdue = [
+            customer for customer in list_ossi_customers(g.ossi_identity.organization_id)
+            if customer.get("due_date") and customer["due_date"] < today
+            and customer.get("stage") not in terminal
+        ]
+        return jsonify({
+            "report": "overdue-follow-ups",
+            "generated_at": today,
+            "total": len(overdue),
+            "customers": overdue,
+        })
+
+    @application.get("/api/ossi/v1/reports/inactive-open")
+    def ossi_inactive_open_report():
+        cutoff = time.time() - 14 * 86400
+        terminal, _, _ = configured_ossi_stage_sets(g.ossi_identity.organization_id)
+        inactive = []
+        for customer in list_ossi_customers(g.ossi_identity.organization_id):
+            if customer.get("stage") in terminal:
+                continue
+            last_activity = max((float(item.get("created_at") or 0) for item in customer.get("activities", [])), default=0)
+            if last_activity and last_activity < cutoff:
+                inactive.append(customer)
+        return jsonify({
+            "report": "inactive-open",
+            "generated_at": date.today().isoformat(),
+            "threshold_days": 14,
+            "total": len(inactive),
+            "customers": inactive,
+        })
+
+    @application.get("/api/ossi/v1/reports/source-conversion")
+    def ossi_source_conversion_report():
+        _, terminal_won, terminal_lost = configured_ossi_stage_sets(g.ossi_identity.organization_id)
+        by_source: dict[str, dict[str, int]] = {}
+        for customer in list_ossi_customers(g.ossi_identity.organization_id):
+            source = str(customer.get("source") or "Tuntematon")
+            bucket = by_source.setdefault(source, {"total": 0, "won": 0, "lost": 0, "open": 0})
+            bucket["total"] += 1
+            stage = customer.get("stage")
+            if stage in terminal_won:
+                bucket["won"] += 1
+            elif stage in terminal_lost:
+                bucket["lost"] += 1
+            else:
+                bucket["open"] += 1
+        return jsonify({
+            "report": "source-conversion",
+            "generated_at": date.today().isoformat(),
+            "by_source": by_source,
+        })
+
+    @application.post("/api/ossi/v1/automation/follow-ups/run")
+    def ossi_run_follow_up_rules():
+        payload = request.get_json(silent=True) or {}
+        try:
+            return jsonify(ossi_repository.run_follow_up_rules(
+                g.ossi_identity.organization_id,
+                g.ossi_identity.user_id,
+                payload.get("today"),
+            ))
+        except (OssiRepositoryError, ValueError) as error:
+            return jsonify({"error": str(error)}), getattr(error, "status", 400)
+
+    @application.post("/api/ossi/v1/assistant/query")
+    def ossi_assistant_query():
+        payload = request.get_json(silent=True) or {}
+        question = payload.get("question") if isinstance(payload, dict) else ""
+        if not isinstance(question, str) or len(question.strip()) > 500:
+            return jsonify({"error": "Question must be a non-empty string up to 500 characters"}), 400
+        try:
+            customers = list_ossi_customers(g.ossi_identity.organization_id)
+            result = answer_question(question, customers)
+            return jsonify(result)
+        except ValueError as error:
+            return jsonify({"error": str(error)}), 400
+
+    @application.get("/api/ossi/v1/customers")
+    def ossi_customers():
+        return jsonify({"leads": list_ossi_customers(g.ossi_identity.organization_id)})
+
+    @application.post("/api/ossi/v1/customers")
+    def ossi_create_customer():
+        try:
+            return jsonify({"id": ossi_repository.create_customer(request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/batch")
+    def ossi_import_customers():
+        payload = request.get_json(silent=True)
+        rows = payload.get("leads") if isinstance(payload, dict) else payload
+        source = payload.get("source", "CSV-tuonti") if isinstance(payload, dict) else "CSV-tuonti"
+        try:
+            if not isinstance(rows, list) or not rows:
+                raise OssiRepositoryError("Supply a non-empty leads array")
+            validation = validate_rows(rows, list_ossi_customers(g.ossi_identity.organization_id), str(source or "CSV-tuonti"))
+            if not validation["valid"]:
+                return jsonify({
+                    "created": 0,
+                    "ids": [],
+                    "valid_count": 0,
+                    "invalid_count": len(validation["invalid"]),
+                    "duplicate_count": len(validation["duplicates"]),
+                    "invalid": validation["invalid"],
+                    "duplicates": validation["duplicates"],
+                }), 422
+            ids = ossi_repository.import_customers(validation["valid"], g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({
+                "created": len(ids),
+                "ids": ids,
+                "valid_count": len(validation["valid"]),
+                "invalid_count": len(validation["invalid"]),
+                "duplicate_count": len(validation["duplicates"]),
+                "invalid": validation["invalid"],
+                "duplicates": validation["duplicates"],
+            }), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/import/preview")
+    def ossi_preview_import():
+        payload = request.get_json(silent=True)
+        rows = payload.get("leads") if isinstance(payload, dict) else payload
+        source = payload.get("source", "CSV-tuonti") if isinstance(payload, dict) else "CSV-tuonti"
+        validation = validate_rows(rows, list_ossi_customers(g.ossi_identity.organization_id), str(source or "CSV-tuonti"))
+        return jsonify({
+            "valid": validation["valid"],
+            "invalid": validation["invalid"],
+            "duplicates": validation["duplicates"],
+            "valid_count": len(validation["valid"]),
+            "invalid_count": len(validation["invalid"]),
+            "duplicate_count": len(validation["duplicates"]),
+            "source": str(source or "CSV-tuonti"),
+        })
+
+    @application.patch("/api/ossi/v1/customers/<customer_id>")
+    def ossi_update_customer(customer_id):
+        try:
+            ossi_repository.update_customer(customer_id, request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"ok": True})
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/activities")
+    def ossi_add_customer_activity(customer_id):
+        try:
+            ossi_repository.add_activity(customer_id, request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"ok": True}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/bookings")
+    def ossi_book_customer(customer_id):
+        try:
+            payload = request.get_json(silent=True) or {}
+            customer = next(
+                (item for item in list_ossi_customers(g.ossi_identity.organization_id) if item["id"] == customer_id),
+                None,
+            )
+            if not customer:
+                return jsonify({"error": "Liidiä ei löydy"}), 404
+            graph = application.extensions["ossi_graph"]
+            integration = "local"
+            if graph.configuration.configured:
+                event = graph.create_teams_event(customer, str(payload.get("slot", "")))
+                payload = {
+                    **payload,
+                    "provider": event["provider"],
+                    "external_event_id": event["event_id"],
+                    "meeting_url": event["join_url"],
+                }
+                integration = event["provider"]
+            result = ossi_repository.book_customer(customer_id, payload, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"ok": True, "integration": integration, "meeting_url": payload.get("meeting_url", ""), **result}), 201
+        except (OssiRepositoryError, OssiIntegrationError) as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.get("/api/ossi/v1/customers/<customer_id>/email-drafts")
+    def ossi_list_email_drafts(customer_id):
+        try:
+            return jsonify({"drafts": ossi_repository.list_email_drafts(customer_id, g.ossi_identity.organization_id)})
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/email-drafts")
+    def ossi_create_email_draft(customer_id):
+        try:
+            draft = ossi_repository.create_email_draft(customer_id, request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"draft": draft}), 201
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.patch("/api/ossi/v1/customers/<customer_id>/email-drafts/<draft_id>")
+    def ossi_update_email_draft(customer_id, draft_id):
+        try:
+            draft = ossi_repository.update_email_draft(customer_id, draft_id, request.get_json(silent=True) or {}, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"draft": draft})
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/email-drafts/<draft_id>/approve")
+    def ossi_approve_email_draft(customer_id, draft_id):
+        try:
+            draft = ossi_repository.approve_email_draft(customer_id, draft_id, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"draft": draft})
+        except OssiRepositoryError as error:
+            return jsonify({"error": str(error)}), error.status
+
+    @application.post("/api/ossi/v1/customers/<customer_id>/email-drafts/<draft_id>/send")
+    def ossi_send_email_draft(customer_id, draft_id):
+        try:
+            draft = ossi_repository.get_email_draft(customer_id, draft_id, g.ossi_identity.organization_id)
+            if draft.get("status") != "approved":
+                return jsonify({"error": "Sähköpostiluonnos pitää hyväksyä ennen lähetystä"}), 400
+            delivery = application.extensions["ossi_graph"].send_email(draft)
+            sent = ossi_repository.mark_email_draft_sent(customer_id, draft_id, g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify({"draft": sent, "delivery": delivery})
+        except (OssiRepositoryError, OssiIntegrationError) as error:
+            return jsonify({"error": str(error)}), error.status
 
     @application.get("/api/crm/requests")
     def crm_requests():
