@@ -6,3 +6,23 @@ __pycache__/
 data/company-brain.sqlite3*
 backups/
 
+# Local dependencies, credentials, databases, and build output.
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/.venv/
+**/.venv*/
+**/node_modules/
+**/target/
+**/dist/
+**/build/
+**/.cache/
+**/.vite/
+*.sqlite3
+
+# Large raw research datasets are not needed in the published application.
+building-brain-data/data/raw/bdg2/electricity_cleaned.csv
+building-brain-data/data/raw/lbnl/boiler_scenarios.zip
+building-brain-data/data/prepared/lbnl_boiler_hourly_research.csv
+

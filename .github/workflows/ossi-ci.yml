@@ -1,0 +1,126 @@
+name: Ossi CRM checks
+
+on:
+  pull_request:
+    paths:
+      - 'app.py'
+      - 'company_brain/**'
+      - 'ossi*.py'
+      - 'ossi/**'
+      - 'migrations/ossi/**'
+      - 'infra/cdk/**'
+      - 'tests/**'
+      - 'Dockerfile'
+      - 'requirements.txt'
+      - '.github/workflows/ossi-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app.py'
+      - 'company_brain/**'
+      - 'ossi*.py'
+      - 'ossi/**'
+      - 'migrations/ossi/**'
+      - 'infra/cdk/**'
+      - 'tests/**'
+      - 'Dockerfile'
+      - 'requirements.txt'
+      - '.github/workflows/ossi-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ossi_test
+          POSTGRES_PASSWORD: ossi_test_password
+          POSTGRES_DB: ossi_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ossi_test -d ossi_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install backend dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run backend and PostgreSQL integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Run PostgreSQL integration tests
+        env:
+          OSSI_TEST_POSTGRES_URL: postgresql://ossi_test:ossi_test_password@127.0.0.1:5432/ossi_test
+        run: python -m unittest tests.test_ossi_postgres -v
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ossi/package-lock.json
+      - name: Install and verify Ossi frontend
+        working-directory: ossi
+        run: |
+          npm ci
+          npm audit
+          npm run type-check
+          npm run build
+
+  infrastructure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: infra/cdk/package-lock.json
+      - name: Install and build CDK
+        working-directory: infra/cdk
+        run: |
+          npm ci
+          npm audit
+          npm run build
+      - name: Synthesize non-production stack with placeholders
+        working-directory: infra/cdk
+        env:
+          OSSI_DEPLOY_ENV: ci
+          OSSI_DOMAIN_NAME: ossi.example.com
+          ACM_CERTIFICATE_ARN: arn:aws:acm:eu-west-1:111111111111:certificate/00000000-0000-0000-0000-000000000000
+          OSSI_BOOTSTRAP_ADMIN_SECRET_ARN: arn:aws:secretsmanager:eu-west-1:111111111111:secret:ossi-bootstrap-placeholder-Ab12Cd
+          OSSI_ALARM_EMAIL: ossi-alerts@example.test
+        run: npx cdk synth --strict
+      - name: Confirm production synthesis requires an alert recipient
+        working-directory: infra/cdk
+        env:
+          OSSI_DOMAIN_NAME: ossi.example.com
+          ACM_CERTIFICATE_ARN: arn:aws:acm:eu-west-1:111111111111:certificate/00000000-0000-0000-0000-000000000000
+          OSSI_BOOTSTRAP_ADMIN_SECRET_ARN: arn:aws:secretsmanager:eu-west-1:111111111111:secret:ossi-bootstrap-placeholder-Ab12Cd
+        run: |
+          for deployment_environment in production PRODUCTION ' Production '; do
+            if OSSI_DEPLOY_ENV="$deployment_environment" npx cdk synth --strict >/tmp/ossi-production-synth.log 2>&1; then
+              echo "Production synthesis unexpectedly succeeded for '$deployment_environment' without OSSI_ALARM_EMAIL."
+              exit 1
+            fi
+            grep -F 'OSSI_ALARM_EMAIL is required for production monitoring' /tmp/ossi-production-synth.log
+          done
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production container
+        run: docker build -t ossi-crm:ci .
