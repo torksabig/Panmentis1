@@ -29,7 +29,7 @@ test('Finnish and English are available and language preference persists', async
   await expect(drawer.getByRole('heading', { name: 'Opportunity' })).toBeVisible();
   await expect(drawer.getByRole('heading', { name: 'Buying signal' })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Today' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'CRM' })).toBeVisible();
   await page.getByRole('button', { name: 'Prospects' }).click();
   await expect(page.getByRole('heading', { name: 'Prospects' })).toBeVisible();
   await page.locator('.language-switch').first().click();
