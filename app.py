@@ -181,7 +181,7 @@ def create_app(settings=None):
     def local_access():
         local_request = request.remote_addr in ("127.0.0.1", "::1") and request.host.split(":")[0] in ("localhost", "127.0.0.1")
         is_ossi_api = request.path.startswith("/api/ossi/")
-        is_ossi_frontend = request.path == "/app/ossi/crm" or request.path.startswith("/app/ossi/crm/")
+        is_ossi_frontend = request.path.rstrip("/") in {"/app/ossi", "/app/ossi/home", "/app/ossi/crm"} or request.path.startswith("/app/ossi/crm/")
         is_ossi_health = request.path == "/health/ossi"
         remote_ossi_allowed = os.getenv("OSSI_ALLOW_REMOTE", "false").lower() == "true"
         if not local_request and not ((is_ossi_api or is_ossi_frontend or is_ossi_health) and remote_ossi_allowed):
@@ -236,6 +236,10 @@ def create_app(settings=None):
         "OSSI_FRONTEND_DIST", os.path.join(application.root_path, "ossi", "dist")
     )
 
+    @application.get("/app/ossi")
+    @application.get("/app/ossi/")
+    @application.get("/app/ossi/home")
+    @application.get("/app/ossi/home/")
     @application.get("/app/ossi/crm")
     @application.get("/app/ossi/crm/")
     def ossi_frontend():

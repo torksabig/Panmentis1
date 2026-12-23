@@ -57,3 +57,13 @@ OSSI_TEST_EMAIL="$OSSI_TEST_EMAIL" OSSI_TEST_PASSWORD="$OSSI_TEST_PASSWORD" npm 
 
 The checks cover the Finnish eight-column company table, search, opening company details,
 mobile card layout, and drawer width. They do not create or edit CRM records.
+
+## Company workspace preview
+
+Open /app/ossi/home for personal work or /app/ossi/crm for sales. CRM subpages use URL fragments. Team is under Settings for administrators. Home matches the signed-in display name against the current owner text. Matching names are a convenience filter. The API enforces organization and role access.
+
+From a clean checkout, install requirements.txt in a virtual environment and run npm ci, npm run type-check and npm run build in ossi. Install the web-agent-testers dependencies with npm ci and install Chromium with npx playwright install chromium. Set OSSI_TEST_EMAIL and OSSI_TEST_PASSWORD to disposable test values in both terminals. From the repository root run the following command.
+
+    OSSI_FIXTURE_PORT=5098 python -m web-agent-testers.ux_fixture
+
+From web-agent-testers run BASE_URL=http://127.0.0.1:5098 npm test. Restart the fixture to reset its synthetic SQLite data. The separate ratings test requires its own isolated fixture on 5095 and OSSI_SYNTHETIC=1. For backend tests point OSSI_TEST_POSTGRES_URL at a disposable PostgreSQL 16 database before running python -m unittest discover -s tests -v. Never use a shared database for these checks.

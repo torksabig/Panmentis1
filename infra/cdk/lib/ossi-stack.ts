@@ -178,6 +178,6 @@ export class OssiStack extends cdk.Stack {
     new cdk.CfnOutput(this, 'DatabaseBackupVaultArn', { value: backupVault.backupVaultArn });
     new cdk.CfnOutput(this, 'AlarmTopicArn', { value: alarmTopic.topicArn });
     new cdk.CfnOutput(this, 'LoadBalancerDns', { value: alb.loadBalancer.loadBalancerDnsName });
-    new cdk.CfnOutput(this, 'OssiUrl', { value: `https://${domainName}/app/ossi/crm` });
+    new cdk.CfnOutput(this, 'OssiUrl', { value: `https://${domainName}/app/ossi/home` });
   }
 }
