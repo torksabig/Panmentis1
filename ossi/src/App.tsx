@@ -72,6 +72,16 @@ export function App() {
   const [newPassword, setNewPassword] = createSignal('');
   const [confirmPassword, setConfirmPassword] = createSignal('');
   const [selectedId, setSelectedId] = createSignal<string>();
+  const sidebarKey = 'ossi-nav-closed';
+  const [expanded, setExpanded] = createSignal(localStorage.getItem(sidebarKey) !== '1');
+  function expandPages(next: boolean) {
+    if (expanded() === next) return;
+    setExpanded(next);
+    try {
+      if (next) localStorage.removeItem(sidebarKey);
+      else localStorage.setItem(sidebarKey, '1');
+    } catch { /* Keep navigation usable when storage is full. */ }
+  }
   const [view, setView] = createSignal<View>('Päivä');
   const [queries, setQueries] = createSignal<Partial<Record<View,string>>>({});
   const search = () => queries()[view()] ?? '';
@@ -308,7 +318,28 @@ export function App() {
   function open(customer: Customer) { trigger=document.activeElement as HTMLElement; dirty=false; setSelectedId(customer.id); setNotes(customer.notes ?? ''); setBuyingSignal(customer.buying_signal ?? ''); setPipelineStage(customer.stage ?? 'Varaamaton'); setOpportunityValue(String(customer.opportunity_value ?? 0)); setExpectedClose(customer.expected_close_date ?? ''); setLostReason(customer.lost_reason ?? ''); setPilotStatus(customer.pilot_status || 'Ei pilottia'); setPilotAgreementStatus(customer.pilot_agreement_status || 'Ei ehdotettu'); setPilotDataStatus(customer.pilot_data_status || 'Ei pyydetty'); setPilotStartDate(customer.pilot_start_date || ''); setPilotEndDate(customer.pilot_end_date || ''); setPilotResponsibilities(customer.pilot_responsibilities || ''); setPilotResults(customer.pilot_results || ''); setPilotFeedback(customer.pilot_feedback || ''); setPilotConversionDecision(customer.pilot_conversion_decision || 'Avoin'); setPilotNotes(customer.pilot_notes || ''); }
 
   return <Show when={authenticated()} fallback={<main class="login-page"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><form class="login-card" onSubmit={(event) => void login(event)}><div class="brand-icon">O</div><div class="breadcrumb">PANMENTIS · OSSI</div><h1>{tx('Kirjaudu CRM:ään', 'Sign in to CRM')}</h1><p>{tx('Käytä Ossi-tiliäsi jatkaaksesi.', 'Sign in with your Ossi account to continue.')}</p><Show when={error()}><div class="error" role="alert">{error()}</div></Show><label>{tx('Sähköposti', 'Email')}<input type="email" autocomplete="username" required value={loginEmail()} onInput={(event) => setLoginEmail(event.currentTarget.value)} /></label><label>{tx('Salasana', 'Password')}<input type="password" autocomplete="current-password" required value={loginPassword()} onInput={(event) => setLoginPassword(event.currentTarget.value)} /></label><button class="primary" disabled={saving()}>{tx('Kirjaudu', 'Sign in')}</button></form></main>}><div class="shell">
-    <aside class="sidebar"><div class="brand"><span class="brand-icon">O</span><div><strong>Ossi</strong><small>Panmentis</small></div></div><div class="side-label">CRM</div><nav aria-label={tx('CRM-navigaatio', 'CRM navigation')}><For each={views.filter((item) => item !== 'Tiimi' || currentRole() === 'admin')}>{(item) => <button aria-current={view()===item?"page":undefined} classList={{ active: view() === item }} onClick={() => setView(item)}>{viewLabel(item)}</button>}</For></nav><div class="side-bottom"><Show when={currentUser()}><div class="account-footer"><button onClick={() => { setError(''); setPasswordDialog(true); }}>{tx('Vaihda salasana', 'Change password')}</button><button onClick={() => void signOut()}>{tx('Kirjaudu ulos', 'Sign out')}</button></div></Show></div></aside>
+    <aside class="sidebar"><div class="brand"><span class="brand-icon">O</span><div><strong>Ossi</strong><small>Panmentis</small></div></div>
+      <nav aria-label={tx('CRM-navigaatio', 'CRM navigation')}>
+        <div class="home-row">
+          <button class="home-link" aria-current={view()==='Päivä'?'page':undefined}
+            classList={{active:view()==='Päivä'}} onClick={()=>{setView('Päivä'); expandPages(true);}}>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg>
+            {viewLabel('Päivä')}
+          </button>
+          <button class="page-toggle" aria-controls="home-pages" aria-expanded={expanded()}
+            aria-label={expanded()?tx('Piilota sivut','Collapse pages'):tx('Näytä sivut','Expand pages')}
+            onClick={()=>expandPages(!expanded())}>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+        <div id="home-pages" hidden={!expanded()}>
+          <For each={views.slice(1).filter(item=>item!=='Tiimi'||currentRole()==='admin')}>{item=>
+            <button aria-current={view()===item?'page':undefined} classList={{active:view()===item}}
+              onClick={()=>setView(item)}>{viewLabel(item)}</button>
+          }</For>
+        </div>
+      </nav>
+      <div class="side-bottom"><Show when={currentUser()}><div class="account-footer"><button onClick={() => { setError(''); setPasswordDialog(true); }}>{tx('Vaihda salasana', 'Change password')}</button><button onClick={() => void signOut()}>{tx('Kirjaudu ulos', 'Sign out')}</button></div></Show></div></aside>
     <main class="main"><header class="top"><div><h1>{viewLabel(view())}</h1></div><div class="header-actions"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><Show when={view() !== 'Tiimi'}><button class="primary" onClick={() => setCreating(true)}>＋ {tx('Uusi yritys', 'New company')}</button></Show></div></header>
       <Show when={error()}><div class="error" role="alert">{error()} <button onClick={reload}>{tx('Yritä uudelleen', 'Try again')}</button></div></Show>
       <Show when={view() !== 'Tiimi' && view() !== 'Raportit'}><div class="toolbar" ><input aria-label={tx('Hae asiakkaita', 'Search customers')} placeholder={tx('Hae yritystä, henkilöä tai segmenttiä', 'Search companies, people, or segments')} value={search()} onInput={(event) => setSearch(event.currentTarget.value)} /><Show when={view() !== 'Henkilöt' && view() !== 'Soitot'} fallback={<span>{view()==='Henkilöt'?people().length:calls().length}</span>}><span>{visible().length} {visible().length === 1 ? tx('yritys', 'company') : tx('yritystä', 'companies')}</span></Show></div></Show>
