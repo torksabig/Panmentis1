@@ -178,36 +178,91 @@ export function SearchDialog(p:{tx:Translate;label:(v:View)=>string;admin:boolea
   const [q,setQ]=createSignal('');
   const [index,setIndex]=createSignal(0);
   let dialog!:HTMLDialogElement;
+
+  const normalize=(s:string)=>s.normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+
   const results=createMemo(()=>{
-    const items:{name:string;detail:string;run:()=>void}[]=[];
-    const match=(...values:string[])=>values.join(' ').toLowerCase().includes(q().trim().toLowerCase());
+    const query=normalize(q());
+    const terms=query.split(' ').filter(Boolean);
+    const items:{name:string;detail:string;run:()=>void;score:number}[]=[];
+
+    function add(name:string,detail:string,run:()=>void,extra=''){
+      const title=normalize(name);
+      const other=normalize(detail+' '+extra);
+      const combined=title+' '+other;
+      if(!terms.every(term=>combined.includes(term))) return;
+
+      const score=!query?0:
+        title===query?0:
+        title.startsWith(query)?1:
+        title.split(' ').some(word=>word.startsWith(query))?2:
+        title.includes(query)?3:
+        terms.every(term=>title.includes(term))?4:5;
+
+      items.push({name,detail,run,score});
+    }
+
     for(const v of Object.keys(routes) as View[]){
-      if((v!=='Tiimi'||p.admin)&&match(p.label(v))) items.push({name:p.label(v),detail:t('Sivu','Page'),run:()=>p.go(v)});
+      if(v!=='Tiimi'||p.admin)
+        add(p.label(v),t('Sivu','Page'),()=>p.go(v));
     }
+
     for(const c of p.customers){
-      if(match(c.name,c.domain))items.push({name:c.name,detail:t('Yritys','Company'),run:()=>p.company(c)});
-      for(const person of c.contacts)if(match(person.name,person.email,person.phone))
-        items.push({name:person.name,detail:c.name,run:()=>p.company(c)});
+      add(c.name,t('Yritys','Company'),()=>p.company(c),c.domain||'');
+      for(const person of c.contacts)
+        add(person.name,c.name,()=>p.company(c),
+          [person.email,person.phone].join(' '));
     }
-    for(const e of p.rows)if(!e.work?.archived&&match(e.title,e.owner,e.customer?.name||''))items.push({name:e.title,detail:e.customer?.name||t('Tehtävä','Task'),run:()=>p.open(e)});
-    return items.slice(0,40);
+
+    for(const e of p.rows){
+      if(e.work?.archived) continue;
+      add(e.title,e.customer?.name||t('Tehtävä','Task'),
+        ()=>p.open(e),e.owner);
+    }
+
+    return items.sort((a,b)=>a.score-b.score).slice(0,40);
   });
-  function pick(i:number){const hit=results()[i];if(hit){dialog.close();hit.run();}}
-  return <dialog class="work-search" aria-label={t('Haku','Search')} ref={el=>{dialog=el;queueMicrotask(()=>el.isConnected&&el.showModal())}}
+
+  function pick(i:number){
+    const hit=results()[i];
+    if(hit){dialog.close();hit.run();}
+  }
+
+  function move(direction:number){
+    const n=results().length;
+    if(!n) return;
+    const next=(index()+direction+n)%n;
+    setIndex(next);
+    dialog.querySelectorAll('.daily-task')[next]?.scrollIntoView({block:'nearest'});
+  }
+
+  return <dialog class="work-search" aria-label={t('Haku','Search')}
+    ref={el=>{dialog=el;queueMicrotask(()=>el.isConnected&&el.showModal())}}
     onClose={p.close} onClick={e=>{if(e.target===dialog)dialog.close()}}>
-    <div><header><input autofocus type="search" aria-label={t('Hae työtilasta','Search workspace')} placeholder={t('Hae työtilasta','Search workspace')}
-      onInput={e=>{setIndex(0);setQ(e.currentTarget.value)}} onKeyDown={e=>{
-        if(e.key==='Enter'){e.preventDefault();pick(index());}
-        if(['ArrowDown','ArrowUp'].includes(e.key)&&results().length){
-          e.preventDefault();const n=results().length;
-          setIndex((index()+(e.key==='ArrowDown'?1:-1)+n)%n);
-          dialog.querySelectorAll('.daily-task')[index()]?.scrollIntoView({block:'nearest'});
-        }
-      }}/><button aria-label={t('Sulje','Close')} onClick={()=>dialog.close()}>×</button></header>
-      <Show when={!results().length}><p>{t('Ei tuloksia','No results')}</p></Show>
-      <For each={results()}>{(hit,i)=><button class="daily-task" classList={{active:index()===i()}} onClick={()=>pick(i())}>
+    <div><header>
+      <input autofocus type="search" role="combobox" aria-expanded="true"
+        aria-controls="workspace-search-results"
+        aria-activedescendant={results().length?'workspace-result-'+index():undefined}
+        aria-label={t('Hae työtilasta','Search workspace')}
+        placeholder={t('Hae työtilasta','Search workspace')}
+        value={q()} onInput={e=>{setIndex(0);setQ(e.currentTarget.value)}}
+        onKeyDown={e=>{
+          if(e.key==='Enter'){e.preventDefault();pick(index());}
+          if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+            e.preventDefault();move(e.key==='ArrowDown'?1:-1);
+          }
+        }}/>
+      <button aria-label={t('Sulje','Close')} onClick={()=>dialog.close()}>×</button>
+    </header>
+    <Show when={!results().length}><p>{t('Ei tuloksia','No results')}</p></Show>
+    <div id="workspace-search-results" role="listbox" aria-label={t('Hakutulokset','Search results')}>
+      <For each={results()}>{(hit,i)=><button class="daily-task" role="option"
+        id={'workspace-result-'+i()} aria-selected={index()===i()} tabIndex={-1}
+        classList={{active:index()===i()}} onClick={()=>pick(i())}>
         <strong>{hit.name}</strong><small>{hit.detail}</small>
       </button>}</For>
     </div>
-  </dialog>
+    </div>
+  </dialog>;
 }
