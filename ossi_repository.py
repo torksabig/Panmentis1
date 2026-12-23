@@ -12,6 +12,7 @@ import uuid
 import hashlib
 import hmac
 import json
+from ossi_config import ICP_DEFAULT
 import math
 from datetime import date, timedelta
 from contextlib import contextmanager
@@ -138,6 +139,10 @@ def _decorate_customer(customer: dict[str, Any]) -> dict[str, Any]:
 
 
 def _normalize_patch(patch: dict[str, Any]) -> dict[str, Any]:
+    for key in ICP_DEFAULT.keys() & patch.keys():
+        value = patch[key]
+        if value is not None and (type(value) is not int or not 0 <= value <= 5):
+            raise OssiRepositoryError("ICP rating must be an integer from 0 to 5 or null", 400)
     normalized = dict(patch)
     aliases = {
         "next_action": "task",
@@ -348,16 +353,22 @@ class SQLiteOssiCustomerRepository:
             base = public_ossi_configuration()
             if row:
                 base = validate_ossi_configuration(json.loads(row["config_json"]))
+            previous = row["config_json"] if row else None
+            payload = dict(payload)
+            if "icp_weights" in payload and payload.pop("expected_weights", None) != base["icp_weights"]:
+                raise OssiRepositoryError("Rubric changed", 409)
             configuration = validate_ossi_configuration(payload, base=base)
         except (TypeError, ValueError, json.JSONDecodeError) as error:
             raise OssiRepositoryError(str(error), 400) from error
         now = time.time()
         with self.store.transaction() as connection:
-            connection.execute(
+            result = connection.execute(
                 "INSERT INTO local_ossi_configurations(organization_id,config_json,updated_by,updated_at) VALUES(?,?,?,?) "
-                "ON CONFLICT(organization_id) DO UPDATE SET config_json=excluded.config_json,updated_by=excluded.updated_by,updated_at=excluded.updated_at",
-                (organization_id, json.dumps(configuration, ensure_ascii=False), actor, now),
+                "ON CONFLICT(organization_id) DO UPDATE SET config_json=excluded.config_json,updated_by=excluded.updated_by,updated_at=excluded.updated_at WHERE local_ossi_configurations.config_json=?",
+                (organization_id, json.dumps(configuration, ensure_ascii=False), actor, now, previous),
             )
+            if result.rowcount != 1:
+                raise OssiRepositoryError("Configuration changed", 409)
             connection.execute(
                 "INSERT INTO local_ossi_configuration_events(id,organization_id,actor,summary,created_at) VALUES(?,?,?,?,?)",
                 (uuid.uuid4().hex, organization_id, actor, "Ossi-konfiguraatio päivitettiin", now),
@@ -613,7 +624,7 @@ class SQLiteOssiCustomerRepository:
         actor = str(actor or "system")
         normalized = _normalize_patch(patch)
         fields = {key: value for key, value in normalized.items()
-                  if key in {"name", "stage", "owner", "priority", "task", "call_prompt", "due_date", "done", "notes", "pain_points", "source_url", "external_id", "source", "domain", "area", "country", "segment", "icp_status", "revenue", "software_used", "buying_signal", "contact", "role", "phone", "email", "pilot_status", "pilot_agreement_status", "pilot_start_date", "pilot_end_date", "pilot_data_status", "pilot_responsibilities", "pilot_results", "pilot_feedback", "pilot_conversion_decision", "pilot_notes", "opportunity_value", "expected_close_date", "lost_reason"}}
+                  if key in {*ICP_DEFAULT, "name", "stage", "owner", "priority", "task", "call_prompt", "due_date", "done", "notes", "pain_points", "source_url", "external_id", "source", "domain", "area", "country", "segment", "icp_status", "revenue", "software_used", "buying_signal", "contact", "role", "phone", "email", "pilot_status", "pilot_agreement_status", "pilot_start_date", "pilot_end_date", "pilot_data_status", "pilot_responsibilities", "pilot_results", "pilot_feedback", "pilot_conversion_decision", "pilot_notes", "opportunity_value", "expected_close_date", "lost_reason"}}
         fields = _validated_opportunity_fields(fields)
         if "opportunity_value" in fields:
             try:
@@ -635,6 +646,8 @@ class SQLiteOssiCustomerRepository:
             ).fetchone()
             if not before:
                 raise OssiRepositoryError("Liidiä ei löydy", 404)
+            if ICP_DEFAULT.keys() & fields.keys() and patch.get("expected_updated_at") != before["updated_at"]:
+                raise OssiRepositoryError("Refresh the company before rating", 409)
             sets = ",".join(f"{key}=?" for key in fields)
             connection.execute(
                 f"UPDATE local_crm_leads SET {sets},updated_at=? WHERE id=? AND organization_id=?",
@@ -664,6 +677,9 @@ class SQLiteOssiCustomerRepository:
                 (uuid.uuid4().hex, customer_id, payload.get("type", "Muistiinpano"),
                  payload.get("summary", ""), actor, now),
             )
+            if payload.get("type") == "call" and payload.get("stage") == "Ei kiinnostunut":
+                connection.execute("UPDATE local_crm_leads SET lost_reason=? WHERE id=? AND organization_id=?",
+                                ("Ei kiinnostunut puhelun perusteella", customer_id, organization_id))
             if payload.get("stage"):
                 connection.execute(
                     "UPDATE local_crm_leads SET stage=?,updated_at=? WHERE id=? AND organization_id=?",
@@ -699,6 +715,29 @@ class SQLiteOssiCustomerRepository:
             connection.execute("UPDATE local_crm_leads SET task=?,due_date=?,updated_at=? WHERE id=? AND organization_id=?", (next_task["title"], next_task["due_date"], now, customer_id, organization_id))
             connection.execute("INSERT INTO local_crm_activities(id,lead_id,type,summary,actor,created_at) VALUES(?,?,?,?,?,?)", (uuid.uuid4().hex, customer_id, "Seuranta", f"Tehtävä luotu: {title} ({due_date})", actor, now))
         return task_id
+
+    def revise_follow_up(self, customer_id, task_id, due_date, owner, organization_id, actor):
+        if not isinstance(owner, str) or not owner.strip() or len(owner) > 160:
+            raise OssiRepositoryError("Invalid owner", 400)
+        if not isinstance(due_date, str) or not due_date:
+            raise OssiRepositoryError("Invalid date", 400)
+        try:
+            _validated_iso_date(due_date, "Due date")
+        except ValueError as error:
+            raise OssiRepositoryError("Invalid date", 400) from error
+        now = time.time()
+        with self.store.transaction() as connection:
+            result = connection.execute(
+                "UPDATE local_crm_tasks SET due_date=?, owner=? WHERE id=? AND lead_id=? AND status='Avoin' "
+                "AND EXISTS (SELECT 1 FROM local_crm_leads WHERE id=? AND organization_id=?)",
+                (due_date, owner.strip(), task_id, customer_id, customer_id, organization_id),
+            )
+            if result.rowcount != 1:
+                raise OssiRepositoryError("Open task missing", 404)
+            next_task = connection.execute("SELECT title,due_date FROM local_crm_tasks WHERE lead_id=? AND status='Avoin' ORDER BY due_date,id LIMIT 1", (customer_id,)).fetchone()
+            connection.execute("UPDATE local_crm_leads SET task=?,due_date=?,updated_at=? WHERE id=? AND organization_id=?", (next_task["title"], next_task["due_date"], now, customer_id, organization_id))
+            connection.execute("INSERT INTO local_crm_activities(id,lead_id,type,summary,actor,created_at) VALUES(?,?,?,?,?,?)", (uuid.uuid4().hex, customer_id, "Seuranta", f"Seuranta päivitetty: {owner} ({due_date})", actor, now))
+
 
     def complete_follow_up(self, customer_id: str, task_id: str, organization_id: str = DEFAULT_ORGANIZATION_ID, actor: str = "system") -> None:
         now = time.time()
@@ -1054,6 +1093,8 @@ class PostgresOssiCustomerRepository:
             cursor.execute("ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS external_id TEXT DEFAULT ''")
             cursor.execute("ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS pain_points TEXT DEFAULT ''")
             cursor.execute("ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS country TEXT DEFAULT ''")
+            for key in ICP_DEFAULT:
+                cursor.execute(f"ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS {key} INTEGER")
             cursor.execute("ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS icp_status TEXT DEFAULT ''")
             cursor.execute("ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS revenue TEXT DEFAULT ''")
             cursor.execute("ALTER TABLE ossi_customers ADD COLUMN IF NOT EXISTS software_used TEXT DEFAULT ''")
@@ -1098,7 +1139,14 @@ class PostgresOssiCustomerRepository:
         organization_id = _organization_id(organization_id)
         actor = str(actor or "system")
         try:
-            base = self.get_configuration(organization_id)
+            with self.transaction() as cursor:
+                cursor.execute("SELECT config_json FROM ossi_configurations WHERE organization_id=%s", (organization_id,))
+                row = cursor.fetchone()
+            previous = row["config_json"] if row else None
+            base = validate_ossi_configuration(json.loads(previous)) if previous else public_ossi_configuration()
+            payload = dict(payload)
+            if "icp_weights" in payload and payload.pop("expected_weights", None) != base["icp_weights"]:
+                raise OssiRepositoryError("Rubric changed", 409)
             configuration = validate_ossi_configuration(payload, base=base)
         except (TypeError, ValueError, json.JSONDecodeError) as error:
             raise OssiRepositoryError(str(error), 400) from error
@@ -1106,9 +1154,11 @@ class PostgresOssiCustomerRepository:
         with self.transaction() as cursor:
             cursor.execute(
                 "INSERT INTO ossi_configurations(organization_id,config_json,updated_by,updated_at) VALUES(%s,%s,%s,%s) "
-                "ON CONFLICT(organization_id) DO UPDATE SET config_json=EXCLUDED.config_json,updated_by=EXCLUDED.updated_by,updated_at=EXCLUDED.updated_at",
-                (organization_id, json.dumps(configuration, ensure_ascii=False), actor, now),
+                "ON CONFLICT(organization_id) DO UPDATE SET config_json=EXCLUDED.config_json,updated_by=EXCLUDED.updated_by,updated_at=EXCLUDED.updated_at WHERE ossi_configurations.config_json=%s",
+                (organization_id, json.dumps(configuration, ensure_ascii=False), actor, now, previous),
             )
+            if cursor.rowcount != 1:
+                raise OssiRepositoryError("Configuration changed", 409)
             cursor.execute(
                 "INSERT INTO ossi_configuration_events(id,organization_id,actor,summary,created_at) VALUES(%s,%s,%s,%s,%s)",
                 (uuid.uuid4().hex, organization_id, actor, "Ossi-konfiguraatio päivitettiin", now),
@@ -1366,7 +1416,7 @@ class PostgresOssiCustomerRepository:
         organization_id = _organization_id(organization_id)
         actor = str(actor or "system")
         normalized = _normalize_patch(patch)
-        fields = {key: value for key, value in normalized.items() if key in {"name", "stage", "owner", "priority", "task", "call_prompt", "due_date", "done", "notes", "pain_points", "source_url", "external_id", "source", "domain", "area", "country", "segment", "icp_status", "revenue", "software_used", "buying_signal", "contact", "role", "phone", "email", "pilot_status", "pilot_agreement_status", "pilot_start_date", "pilot_end_date", "pilot_data_status", "pilot_responsibilities", "pilot_results", "pilot_feedback", "pilot_conversion_decision", "pilot_notes", "opportunity_value", "expected_close_date", "lost_reason"}}
+        fields = {key: value for key, value in normalized.items() if key in {*ICP_DEFAULT, "name", "stage", "owner", "priority", "task", "call_prompt", "due_date", "done", "notes", "pain_points", "source_url", "external_id", "source", "domain", "area", "country", "segment", "icp_status", "revenue", "software_used", "buying_signal", "contact", "role", "phone", "email", "pilot_status", "pilot_agreement_status", "pilot_start_date", "pilot_end_date", "pilot_data_status", "pilot_responsibilities", "pilot_results", "pilot_feedback", "pilot_conversion_decision", "pilot_notes", "opportunity_value", "expected_close_date", "lost_reason"}}
         fields = _validated_opportunity_fields(fields)
         if "opportunity_value" in fields:
             try:
@@ -1383,10 +1433,12 @@ class PostgresOssiCustomerRepository:
         if not fields:
             raise OssiRepositoryError("Ei muutettavia kenttiä")
         with self.transaction() as cursor:
-            cursor.execute("SELECT owner FROM ossi_customers WHERE id=%s AND organization_id=%s", (customer_id, organization_id))
+            cursor.execute("SELECT owner,updated_at FROM ossi_customers WHERE id=%s AND organization_id=%s FOR UPDATE", (customer_id, organization_id))
             before = cursor.fetchone()
             if not before:
                 raise OssiRepositoryError("Liidiä ei löydy", 404)
+            if ICP_DEFAULT.keys() & fields.keys() and patch.get("expected_updated_at") != before["updated_at"]:
+                raise OssiRepositoryError("Refresh the company before rating", 409)
             sets = ",".join(f"{key}=%s" for key in fields)
             cursor.execute(f"UPDATE ossi_customers SET {sets},updated_at=%s WHERE id=%s AND organization_id=%s", (*fields.values(), time.time(), customer_id, organization_id))
             if fields.get("owner") and not before["owner"]:
@@ -1402,6 +1454,9 @@ class PostgresOssiCustomerRepository:
                 raise OssiRepositoryError("Liidiä ei löydy", 404)
             now = time.time()
             cursor.execute("INSERT INTO ossi_activities(id,customer_id,type,summary,actor,created_at) VALUES(%s,%s,%s,%s,%s,%s)", (uuid.uuid4().hex, customer_id, payload.get("type", "Muistiinpano"), payload.get("summary", ""), actor, now))
+            if payload.get("type") == "call" and payload.get("stage") == "Ei kiinnostunut":
+                cursor.execute("UPDATE ossi_customers SET lost_reason=%s WHERE id=%s AND organization_id=%s",
+                                ("Ei kiinnostunut puhelun perusteella", customer_id, organization_id))
             if payload.get("stage"):
                 cursor.execute("UPDATE ossi_customers SET stage=%s,updated_at=%s WHERE id=%s AND organization_id=%s", (payload["stage"], now, customer_id, organization_id))
 
@@ -1437,6 +1492,36 @@ class PostgresOssiCustomerRepository:
                 (uuid.uuid4().hex, customer_id, "Seuranta", f"Tehtävä luotu: {title} ({due_date})", actor, now),
             )
         return task_id
+
+    def revise_follow_up(self, customer_id, task_id, due_date, owner, organization_id, actor):
+        if not isinstance(owner, str) or not owner.strip() or len(owner) > 160:
+            raise OssiRepositoryError("Invalid owner", 400)
+        if not isinstance(due_date, str) or not due_date:
+            raise OssiRepositoryError("Invalid date", 400)
+        try:
+            _validated_iso_date(due_date, "Due date")
+        except ValueError as error:
+            raise OssiRepositoryError("Invalid date", 400) from error
+        now = time.time()
+        with self.transaction() as cursor:
+            cursor.execute(
+                "UPDATE ossi_tasks SET due_date=%s, owner=%s WHERE id=%s AND customer_id=%s AND status='Avoin' "
+                "AND EXISTS (SELECT 1 FROM ossi_customers WHERE id=%s AND organization_id=%s)",
+                (due_date, owner.strip(), task_id, customer_id, customer_id, organization_id),
+            )
+            if cursor.rowcount != 1:
+                raise OssiRepositoryError("Open task missing", 404)
+            cursor.execute("SELECT title,due_date FROM ossi_tasks WHERE customer_id=%s AND status='Avoin' ORDER BY due_date,id LIMIT 1", (customer_id,))
+            next_task = cursor.fetchone()
+            cursor.execute(
+                "UPDATE ossi_customers SET task=%s,due_date=%s,updated_at=%s WHERE id=%s AND organization_id=%s",
+                (next_task["title"], next_task["due_date"], now, customer_id, organization_id),
+            )
+            cursor.execute(
+                "INSERT INTO ossi_activities(id,customer_id,type,summary,actor,created_at) VALUES(%s,%s,%s,%s,%s,%s)",
+                (uuid.uuid4().hex, customer_id, "Seuranta", f"Seuranta päivitetty: {owner} ({due_date})", actor, now),
+            )
+
 
     def complete_follow_up(self, customer_id: str, task_id: str, organization_id: str = DEFAULT_ORGANIZATION_ID, actor: str = "system") -> None:
         """Complete an open task and select the next dated open task atomically."""

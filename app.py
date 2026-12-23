@@ -16,6 +16,7 @@ from company_brain.processes import catalog, document_sections, get_process
 from company_brain.crm import CRM
 from code_search import CodeSearchError, search_code
 from ossi_repository import OssiRepositoryError, PostgresOssiCustomerRepository, SQLiteOssiCustomerRepository
+from ossi_config import ICP_DEFAULT, score_icp
 from ossi_access import has_permission, required_permission, resolve_identity
 from ossi_assistant import DEMO_CUSTOMERS, answer_question
 from ossi_integrations import integration_statuses
@@ -73,6 +74,7 @@ def create_app(settings=None):
         if "external_id" not in lead_columns:
             c.execute("ALTER TABLE local_crm_leads ADD COLUMN external_id TEXT DEFAULT ''")
         for column, definition in {
+            **{key: "INTEGER" for key in ICP_DEFAULT},
             "country": "TEXT DEFAULT ''",
             "icp_status": "TEXT DEFAULT ''",
             "revenue": "TEXT DEFAULT ''",
@@ -568,7 +570,12 @@ def create_app(settings=None):
         active_pilots = {"Hyväksytty", "Data vastaanotettu", "Käynnissä"}
         counts = {"calls": 0, "connections": 0, "emails": 0, "meetings": 0}
         owner_counts: dict[str, dict[str, int]] = {}
-        filtered_customers = [customer for customer in customers if not owner_filter or customer.get("owner") == owner_filter]
+        stage_filter = request.args.get("stage", "").strip()
+        filtered_customers = [
+            c for c in customers
+            if (not owner_filter or c.get("owner") == owner_filter)
+            and (not stage_filter or c.get("stage") == stage_filter)
+        ]
         qualified = 0
         open_pipeline_value = 0.0
         won = lost = 0
@@ -709,7 +716,12 @@ def create_app(settings=None):
 
     @application.get("/api/ossi/v1/customers")
     def ossi_customers():
-        return jsonify({"leads": list_ossi_customers(g.ossi_identity.organization_id)})
+        org = g.ossi_identity.organization_id
+        leads = list_ossi_customers(org)
+        weights = ossi_repository.get_configuration(org)["icp_weights"]
+        for lead in leads:
+            lead["icp"] = score_icp(lead, weights)
+        return jsonify(leads=leads, weights=weights, defaults=ICP_DEFAULT)
 
     @application.post("/api/ossi/v1/customers")
     def ossi_create_customer():
@@ -800,6 +812,18 @@ def create_app(settings=None):
             return jsonify({"id": task_id}), 201
         except OssiRepositoryError as error:
             return jsonify({"error": str(error)}), error.status
+
+    @application.patch("/api/ossi/v1/customers/<customer_id>/follow-ups/<task_id>")
+    def ossi_revise_follow_up(customer_id, task_id):
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify(error="Expected object"), 400
+        try:
+            ossi_repository.revise_follow_up(customer_id, task_id, body.get("due_date"), body.get("owner"),
+                                             g.ossi_identity.organization_id, g.ossi_identity.user_id)
+            return jsonify(ok=True)
+        except OssiRepositoryError as error:
+            return jsonify(error=str(error)), error.status
 
     @application.post("/api/ossi/v1/customers/<customer_id>/follow-ups/<task_id>/complete")
     def ossi_complete_follow_up(customer_id, task_id):

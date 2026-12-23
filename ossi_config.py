@@ -212,6 +212,17 @@ def _text(value: Any, label: str, *, required: bool = True, max_length: int = 50
     return value
 
 
+ICP_DEFAULT = dict(icp_industry=25, icp_size=20, icp_geo=15, icp_software=15, icp_pain=15, icp_signal=10)
+
+
+def score_icp(customer, weights):
+    rated = [(customer[k], w) for k, w in weights.items() if customer.get(k) is not None]
+    coverage = sum(w for _, w in rated)
+    points = sum(v*w for v,w in rated)
+    score = (40*points + coverage)//(2*coverage) if coverage else None
+    return {"score": score, "coverage": coverage}
+
+
 def validate_ossi_configuration(payload: dict[str, Any] | None = None, base: dict[str, Any] | None = None) -> dict:
     """Merge and validate an organization-level Ossi configuration.
 
@@ -224,7 +235,7 @@ def validate_ossi_configuration(payload: dict[str, Any] | None = None, base: dic
         raise ValueError("Configuration must be a JSON object")
     merged = deepcopy(base or OSSI_CONFIGURATION)
     payload = payload or {}
-    unknown = set(payload) - {"version", "name", "launch_definition", *_CONFIGURATION_SECTIONS}
+    unknown = set(payload) - {"version", "name", "launch_definition", "icp_weights", *_CONFIGURATION_SECTIONS}
     if unknown:
         raise ValueError(f"Unknown configuration keys: {', '.join(sorted(unknown))}")
     if "version" in payload and payload["version"] != "v1":
@@ -237,6 +248,11 @@ def validate_ossi_configuration(payload: dict[str, Any] | None = None, base: dic
         if section in payload:
             merged[section] = deepcopy(payload[section])
 
+    weights = payload.get("icp_weights", merged.get("icp_weights", ICP_DEFAULT))
+    if (not isinstance(weights, dict) or weights.keys() != ICP_DEFAULT.keys()
+            or any(type(w) is not int or w < 0 for w in weights.values()) or sum(weights.values()) != 100):
+        raise ValueError("ICP weights must be six nonnegative integers totaling 100")
+    merged["icp_weights"] = dict(weights)
     functions = merged.get("functions")
     if not isinstance(functions, list) or len(functions) != 5:
         raise ValueError("functions must contain exactly five Ossi functions")

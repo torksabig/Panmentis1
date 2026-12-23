@@ -951,6 +951,49 @@ class CRMTests(unittest.TestCase):
         self.assertEqual(customer["pilot_conversion_decision"], "Muunna asiakkaaksi")
         self.assertEqual(customer["pilot_notes"], "Data valmis, seurataan säästöjä")
 
+    def test_icp_roundtrip_and_permissions(self):
+        client = create_app(self.settings).test_client()
+        h = {"X-Company-Brain":"1", "X-Ossi-User":"leevi", "X-Ossi-Organization":"rubric-test", "X-Ossi-Role":"sales"}
+        url = "/api/ossi/v1/customers"
+        item = url + "/" + client.post(url, json={"name":"Test Oy"}, headers=h).json["id"]
+        def read():
+            return client.get(url, headers=h).json["leads"][0]
+        self.assertIsNone(read()["icp"]["score"])
+        patch = {"expected_updated_at":read()["updated_at"], "icp_industry":5, "icp_size":0}
+        for v in (False, 1.5, 6, -1):
+            self.assertEqual(client.patch(item,json={**patch,"icp_size":v},headers=h).status_code,400)
+        self.assertEqual(client.patch(item,json=patch,headers=h).status_code,200)
+        self.assertEqual(read()["icp"], {"score":56,"coverage":45})
+        self.assertEqual(client.patch(item,json=patch,headers=h).status_code,409)
+        self.assertEqual(client.patch(item,json={"expected_updated_at":read()["updated_at"],"icp_size":None},headers=h).status_code,200)
+        self.assertEqual(read()["icp"], {"score":100,"coverage":25})
+        weights = client.get(url,headers=h).json["weights"]
+        data = {"expected_weights":weights,"icp_weights":dict(weights,icp_industry=20,icp_size=25)}
+        self.assertEqual(client.patch("/api/ossi/v1/config",json=data,headers=h).status_code,403)
+        admin = {**h,"X-Ossi-Role":"admin"}
+        self.assertEqual(client.patch("/api/ossi/v1/config",json=data,headers=admin).status_code,200)
+        self.assertEqual(read()["icp"]["coverage"],20)
+        self.assertEqual(client.patch("/api/ossi/v1/config",json=data,headers=admin).status_code,409)
+        tasks = item + "/follow-ups"
+        for day in ("01","02"):
+            response = client.post(tasks,json={"title":day,"due_date":"2031-01-"+day,"owner":"Leevi"},headers=h)
+            if day=="01":
+                task = tasks + "/" + response.json["id"]
+        edit = {"due_date":"2031-01-03","owner":"Ina"}
+        self.assertEqual(client.patch(task,json=edit,headers=h).status_code,200)
+        self.assertEqual(read()["task"],"02")
+        self.assertEqual(client.patch(task,json=edit,headers={**h,"X-Ossi-Organization":"other"}).status_code,404)
+        self.assertEqual(client.post(task+"/complete",headers=h,json={}).status_code,200)
+        self.assertEqual(client.patch(task,json=edit,headers=h).status_code,404)
+        outcome = "Ei kiinnostunut"
+        self.assertEqual(client.post(item+"/activities",json={"type":"call","summary":outcome,"stage":outcome},headers=h).status_code,201)
+        self.assertEqual(read()["stage"], outcome)
+        self.assertTrue(read()["lost_reason"])
+        for stage, count in [(outcome,1),("Pilotti",0)]:
+            report = client.get("/api/ossi/v1/reports/summary",query_string={"stage":stage},headers=h)
+            self.assertEqual(report.json["totals"]["companies"],count)
+        self.assertEqual(sum(a["type"]=="call" for a in read()["activities"]),1)
+
     def test_ossi_sales_journey_from_prospect_to_converted_customer(self):
         client = create_app(self.settings).test_client()
         headers = {"X-Company-Brain": "1", "X-Ossi-User": "leevi", "X-Ossi-Organization": "journey-test", "X-Ossi-Role": "sales"}

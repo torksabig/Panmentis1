@@ -1,6 +1,8 @@
 export type Activity = { id?: string; type: string; summary: string; created_at?: number };
 export type Contact = { id: string; customer_id: string; name: string; role: string; email: string; phone: string; is_primary: number };
-export type Customer = {
+export type Weights = Record<'icp_industry'|'icp_size'|'icp_geo'|'icp_software'|'icp_pain'|'icp_signal',number>;
+export type Customer = Record<keyof Weights,number|null> & {
+  updated_at:number; expected_updated_at?:number; icp:{score:number|null;coverage:number};
   id: string; name: string; domain: string; area: string; country: string; segment: string;
   contact: string; role: string; phone: string; email: string; owner: string; stage: string;
   task: string; call_prompt: string; due_date: string; source: string; notes: string; pain_points: string;
@@ -45,12 +47,15 @@ export async function createTeamMember(member: Pick<TeamMember, 'user_id' | 'dis
 export async function updateTeamMember(userId: string, patch: { display_name?: string; email?: string; role?: string; active?: boolean; password?: string }): Promise<void> {
   await request(`/team/members/${encodeURIComponent(userId)}`, { method: 'PATCH', headers, body: JSON.stringify(patch) });
 }
-export async function listCustomers(): Promise<Customer[]> {
-  const response = await request<{ leads: Customer[] }>('/customers');
-  return response.leads;
+export function listCustomers() {
+  return request<{leads: Customer[];weights:Weights;defaults:Weights}>('/customers');
 }
-export async function getSummaryReport(from: string, to: string, owner = ''): Promise<SummaryReport> {
+export function saveWeights(icp_weights:Weights,expected_weights:Weights) {
+  return request('/config',{method:'PATCH',headers,body:JSON.stringify({icp_weights,expected_weights})});
+}
+export async function getSummaryReport(from: string, to: string, owner = '', stage = ''): Promise<SummaryReport> {
   const query = new URLSearchParams({ from, to });
+  if (stage) query.set('stage', stage);
   if (owner) query.set('owner', owner);
   return request(`/reports/summary?${query}`);
 }
@@ -63,12 +68,18 @@ export async function createContact(id: string, contact: Pick<Contact, 'name' | 
 export async function updateCustomer(id: string, patch: Partial<Customer>): Promise<void> {
   await request(`/customers/${encodeURIComponent(id)}`, { method: 'PATCH', headers, body: JSON.stringify(patch) });
 }
-export async function addActivity(id: string, type: string, summary: string): Promise<void> {
-  await request(`/customers/${encodeURIComponent(id)}/activities`, { method: 'POST', headers, body: JSON.stringify({ type, summary }) });
+export async function addActivity(id: string, type: string, summary: string, stage?: string): Promise<void> {
+  await request(`/customers/${encodeURIComponent(id)}/activities`, { method: 'POST', headers, body: JSON.stringify({ type, summary, stage }) });
 }
 export async function createFollowUp(id: string, task: Pick<FollowUp, 'title' | 'due_date' | 'owner'>): Promise<void> {
   await request(`/customers/${encodeURIComponent(id)}/follow-ups`, { method: 'POST', headers, body: JSON.stringify(task) });
 }
 export async function completeFollowUp(id: string, taskId: string): Promise<void> {
   await request(`/customers/${encodeURIComponent(id)}/follow-ups/${encodeURIComponent(taskId)}/complete`, { method: 'POST', headers, body: '{}' });
+}
+
+export function reviseFollowUp(id:string, taskId:string, due_date:string, owner:string) {
+  return request('/customers/'+encodeURIComponent(id)+'/follow-ups/'+encodeURIComponent(taskId), {
+    method:'PATCH', headers, body:JSON.stringify({due_date,owner})
+  });
 }

@@ -25,6 +25,22 @@ class PostgresOssiIntegrationTests(unittest.TestCase):
     def setUpClass(cls):
         cls.repository = PostgresOssiCustomerRepository(POSTGRES_URL)
 
+    def test_icp_ratings_and_config(self):
+        org = f"test-{uuid.uuid4()}"
+        r = self.repository
+        cid = r.create_customer({"name":"Synthetic Oy"},org)
+        patch = {"expected_updated_at":r.list_customers(org)[0]["updated_at"],"icp_geo":0}
+        r.update_customer(cid,patch,org)
+        self.assertEqual(r.list_customers(org)[0]["icp_geo"],0)
+        with self.assertRaises(OssiRepositoryError):
+            r.update_customer(cid,patch,org)
+        tid = r.create_follow_up(cid,{"title":"Test","due_date":"2031-01-01","owner":"Leevi"},org)
+        r.revise_follow_up(cid,tid,"2031-01-02","Ina",org,"test")
+        self.assertEqual(r.list_customers(org)[0]["due_date"],"2031-01-02")
+        w = r.get_configuration(org)["icp_weights"]
+        r.update_configuration({"expected_weights":w,"icp_weights":dict(w,icp_geo=10,icp_size=25)},org)
+        self.assertEqual(r.get_configuration(org)["icp_weights"]["icp_geo"],10)
+
     def test_follow_up_lifecycle_syncs_next_action_and_activity(self):
         organization_id = f"test-{uuid.uuid4()}"
         customer_id = self.repository.create_customer(
