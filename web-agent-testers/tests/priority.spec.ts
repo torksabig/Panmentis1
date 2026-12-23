@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 test('priority survives archive and restore',async({page,baseURL})=>{
-  test.skip(baseURL!=='http://127.0.0.1:5127'||process.env.OSSI_SYNTHETIC!=='1');
+  test.skip(baseURL!=='http://127.0.0.1:5137'||process.env.OSSI_SYNTHETIC!=='1');
   page.setDefaultTimeout(3000);
   await page.goto('/app/ossi/tasks');
   await page.getByLabel('Sähköposti').fill(process.env.OSSI_TEST_EMAIL!);
