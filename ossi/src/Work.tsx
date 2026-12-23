@@ -60,9 +60,33 @@ export function WorkList(p:{
     <select name="priority"><For each={levels}>{v=><option value={v} selected={level===v}>{priorityName(v)}</option>}</For></select>
   </label>;
   const badge=(level:Priority)=><span class="priority-tag" data-level={level}>{priorityName(level)}</span>;
+  const [inboxPeriod,setInboxPeriod]=createSignal('all');
+  const inboxPeriods=['all','late','today','upcoming'] as const;
+
+  const periodLabel=(period:typeof inboxPeriods[number])=>({
+    all:t('Kaikki','All assigned'),
+    late:t('Myöhässä','Overdue'),
+    today:t('Tänään','Today'),
+    upcoming:t('Tulevat','Upcoming')
+  })[period];
+
+  const matchesPeriod=(e:Entry,period:string)=>{
+    if(period==='late') return !!e.due && e.due<p.day;
+    if(period==='today') return e.due===p.day;
+    if(period==='upcoming') return !!e.due && e.due>p.day;
+    return true;
+  };
+
+  const inboxCount=(period:string)=>p.rows.filter(e=>
+    e.mine && !e.done && matchesPeriod(e,period) &&
+    [e.title,e.owner,e.customer?.name].join(' ')
+      .toLowerCase().includes(query().trim().toLowerCase())
+  ).length;
+
   const shown=createMemo(()=>p.rows.filter(e=>{
+    if(p.inbox && (!e.mine || e.done)) return false;
     if(p.selected) return e.id===p.selected;
-    if(p.inbox && !e.mine) return false;
+    if(p.inbox && !matchesPeriod(e,inboxPeriod())) return false;
     if(filter()==='mine' && !e.mine) return false;
     if(filter()==='late' && !(e.due && e.due<p.day)) return false;
     if(e.done!==(filter()==='done')) return false;
@@ -95,6 +119,18 @@ export function WorkList(p:{
       <option selected={id===key} value={key}>{name}</option>}</For></select>
   </label>;
   return <section class="work-page">
+    <Show when={p.inbox}>
+      <div class="work-controls" role="group"
+        aria-label={t('Saapuneiden suodatus','Inbox filters')}>
+        <For each={inboxPeriods}>{period=>
+          <button aria-pressed={inboxPeriod()===period}
+            classList={{primary:inboxPeriod()===period}}
+            onClick={()=>setInboxPeriod(period)}>
+            {periodLabel(period)} · {inboxCount(period)}
+          </button>
+        }</For>
+      </div>
+    </Show>
     <Show when={p.inbox}><p>{t('Sinulle osoitetut avoimet tehtävät ja seurannat.','Open tasks and follow-ups assigned to you.')}</p></Show>
     <div class="work-controls">
       <Show when={!p.selected} fallback={<button onClick={p.clear}>{t('Kaikki tehtävät','All tasks')}</button>}>
