@@ -1,3 +1,5 @@
+import {entries, SearchDialog, WorkList, type Entry} from './Work';
+import {getWork,type WorkspaceData} from './api';
 import { Icp } from './Icp';
 import type { Weights } from './api';
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount } from 'solid-js';
@@ -7,7 +9,7 @@ import { WorkspaceNav, readRoute, pathFor, type View } from './Workspace';
 const pipelineStages = ['Varaamaton', 'Työstettävä', 'Vastasi', 'Ei vastausta', 'Palaa myöhemmin', 'Kvalifioitu', 'Tapaaminen sovittu', 'Tarjous', 'Pilotti', 'Tarjous / pilotti', 'Varaus tehty'];
 const teamRoles = ['admin', 'manager', 'sales', 'member', 'viewer'];
 const viewEnglish: Record<View, string> = {
-  Home: 'Home', CRM: 'CRM', Prospektit: 'Prospects', Yritykset: 'Companies', Henkilöt: 'People', Soitot: 'Calls',
+  Home: 'Home', Tasks:'Tasks', Inbox:'Inbox', CRM: 'CRM', Prospektit: 'Prospects', Yritykset: 'Companies', Henkilöt: 'People', Soitot: 'Calls',
   Seurannat: 'Follow-ups', Myyntiputki: 'Pipeline', Pilotit: 'Pilots', Raportit: 'Reports', Tiimi: 'Team',
 };
 const statusEnglish: Record<string, string> = {
@@ -31,7 +33,7 @@ export function App() {
   const [language, setLanguage] = createSignal<Language>(localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'fi');
   const tx = (finnish: string, english: string) => language() === 'fi' ? finnish : english;
   const label = (value: string) => language() === 'fi' ? value : statusEnglish[value] ?? value;
-  const viewLabel = (item: View) => language() === 'fi' ? (item==='Home'?'Koti':item) : viewEnglish[item];
+  const viewLabel = (item: View) => language() === 'fi' ? (item==='Home'?'Koti':item==='Tasks'?'Tehtävät':item==='Inbox'?'Saapuneet':item) : viewEnglish[item];
   const roleLabel = (role: string) => ({ admin: tx('Järjestelmänvalvoja', 'Administrator'), manager: tx('Myyntijohtaja', 'Sales manager'), sales: tx('Myyjä', 'Salesperson'), member: tx('Käyttäjä', 'Member'), viewer: tx('Katselija', 'Viewer') })[role] ?? role;
   const numberLocale = () => language() === 'fi' ? 'fi-FI' : 'en-GB';
   function switchLanguage() {
@@ -73,6 +75,25 @@ export function App() {
   const [selectedId, setSelectedId] = createSignal<string>();
   const [view,setView]=createSignal<View>(readRoute());
   const scroll = new Map<View,number>();
+  const [work,setWork]=createSignal<WorkspaceData>({people:{},tasks:[],me:''});
+  const [finding,setFinding]=createSignal(false);
+  const [target,setTarget]=createSignal('');
+  const workPage=()=>view()==='Tasks'||view()==='Inbox';
+  const rows=createMemo(()=>entries(work(),customers(),currentUser()));
+  const assigned=createMemo(()=>rows().filter(e=>e.mine&&!e.done));
+  function openEntry(e:Entry){
+    if(e.customer) openTask(e.customer,e.id);
+    else {go('Tasks');setTarget(e.id);}
+  }
+  onMount(()=>{
+    function shortcut(event:KeyboardEvent){
+      if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k' && authenticated()&&!selectedId()&&!passwordDialog()){
+        event.preventDefault();setFinding(true);
+      }
+    }
+    window.addEventListener('keydown',shortcut);
+    onCleanup(()=>window.removeEventListener('keydown',shortcut));
+  });
   function go(next:View,historyChange=false){
     if(next==='Tiimi' && currentRole()!=='admin') next='Home';
     if(selectedId()){
@@ -86,7 +107,7 @@ export function App() {
       else history.pushState(null,'',url);
     }
     setCreating(false);
-    setView(next);
+    setTarget(''); setView(next);
     requestAnimationFrame(()=>window.scrollTo(0,scroll.get(next)??0));
   }
   onMount(()=>{
@@ -165,8 +186,6 @@ export function App() {
   const meetings=createMemo(()=>visible().filter(c=>['Tapaaminen sovittu','Varaus tehty'].includes(c.stage)));
   const tasks=createMemo(()=>visible().flatMap(customer=>customer.tasks.filter(task=>task.status==='Avoin')
     .map(task=>({customer,task}))).sort((a,b)=>(a.task.due_date||'9999').localeCompare(b.task.due_date||'9999')));
-  const mine = createMemo(()=>tasks().filter(({task,customer})=>
-    Boolean(currentUser()) && (task.owner||customer.owner)===currentUser()));
   const accounts = createMemo(()=>customers().filter(c=>c.owner===currentUser() && Boolean(currentUser())));
   function openTask(customer:Customer,id:string){
     open(customer);
@@ -184,19 +203,19 @@ export function App() {
     setLoading(true);
     try {
       const auth = await getAuthSession();
-      if (!auth.authenticated) { setAuthenticated(false); setCurrentUser(''); setCurrentRole(''); setTeam([]); setError(''); return; }
+      if (!auth.authenticated) { setFinding(false); setWork({people:{},tasks:[],me:''});setCustomers([]);setAuthenticated(false); setCurrentUser(''); setCurrentRole(''); setTeam([]); setError(''); return; }
       setAuthenticated(true);
       setCurrentUser(auth.user?.display_name || auth.user?.email || auth.user?.user_id || '');
       setCurrentRole(auth.user?.role || '');
       if(view()==='Tiimi' && currentRole()!=='admin') go('Home',true);
-      const [leads, reportData, roster] = await Promise.all([
-        listCustomers(), getSummaryReport(reportFrom(), reportTo(), reportOwner(), reportStage()),
-        auth.user?.role === 'admin' ? listTeamMembers() : Promise.resolve([]),
+      const [leads, reportData, roster, workData] = await Promise.all([
+        listCustomers(), auth.user?.role==='member'?Promise.resolve(undefined):getSummaryReport(reportFrom(), reportTo(), reportOwner(), reportStage()),
+        auth.user?.role === 'admin' ? listTeamMembers() : Promise.resolve([]), getWork(),
       ]);
-      setRubric(leads); setCustomers(leads.leads); setSummary(reportData); setTeam(roster); setError('');
+      setWork(workData); setRubric(leads); setCustomers(leads.leads); setSummary(reportData); setTeam(roster); setError('');
     } catch (cause) {
       const message = cause instanceof Error ? cause.message : tx('CRM-yhteys epäonnistui', 'CRM connection failed');
-      if (message.includes('(401)')) { setAuthenticated(false); setCurrentUser(''); setCurrentRole(''); setTeam([]); setError(''); }
+      if (message.includes('(401)')) { setFinding(false); setWork({people:{},tasks:[],me:''});setCustomers([]);setAuthenticated(false); setCurrentUser(''); setCurrentRole(''); setTeam([]); setError(''); }
       else setError(message);
     } finally { setLoading(false); }
   }
@@ -208,7 +227,7 @@ export function App() {
     catch (cause) { setError(cause instanceof Error ? cause.message : tx('Kirjautuminen epäonnistui', 'Sign-in failed')); }
     finally { setSaving(false); }
   }
-  async function signOut() { try { await logout(); setQueries({}); setSelectedId(); scroll.clear(); setView('Home'); history.replaceState(null,'',pathFor('Home')); setAuthenticated(false); setCurrentRole(''); setCustomers([]); setTeam([]); } catch (cause) { setError(cause instanceof Error ? cause.message : tx('Uloskirjautuminen epäonnistui', 'Sign-out failed')); } }
+  async function signOut() { try { await logout(); setQueries({}); setSelectedId(); scroll.clear(); setView('Home'); history.replaceState(null,'',pathFor('Home')); setFinding(false); setWork({people:{},tasks:[],me:''});setCustomers([]);setAuthenticated(false); setCurrentRole(''); setCustomers([]); setTeam([]); } catch (cause) { setError(cause instanceof Error ? cause.message : tx('Uloskirjautuminen epäonnistui', 'Sign-out failed')); } }
   async function changePassword(event: SubmitEvent) {
     event.preventDefault();
     if (newPassword().length < 12) { setError(tx('Uudessa salasanassa pitää olla vähintään 12 merkkiä', 'The new password must be at least 12 characters')); return; }
@@ -216,7 +235,7 @@ export function App() {
     setSaving(true); setError('');
     try {
       await changeOwnPassword(currentPassword(), newPassword());
-      setAuthenticated(false); setCurrentUser(''); setCurrentRole(''); setCustomers([]); setTeam([]);
+      setFinding(false); setWork({people:{},tasks:[],me:''});setCustomers([]);setAuthenticated(false); setCurrentUser(''); setCurrentRole(''); setCustomers([]); setTeam([]);
       setPasswordDialog(false); setCurrentPassword(''); setNewPassword(''); setConfirmPassword('');
       setError(tx('Salasana vaihdettiin. Kirjaudu uudelleen uudella salasanalla.', 'Password changed. Sign in again with your new password.'));
     } catch (cause) { setError(cause instanceof Error ? cause.message : tx('Salasanan vaihto epäonnistui', 'Could not change the password')); }
@@ -335,21 +354,26 @@ export function App() {
 
   return <Show when={authenticated()} fallback={<main class="login-page"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><form class="login-card" onSubmit={(event) => void login(event)}><div class="brand-icon">O</div><div class="breadcrumb">PANMENTIS · OSSI</div><h1>{tx('Kirjaudu CRM:ään', 'Sign in to CRM')}</h1><p>{tx('Käytä Ossi-tiliäsi jatkaaksesi.', 'Sign in with your Ossi account to continue.')}</p><Show when={error()}><div class="error" role="alert">{error()}</div></Show><label>{tx('Sähköposti', 'Email')}<input type="email" autocomplete="username" required value={loginEmail()} onInput={(event) => setLoginEmail(event.currentTarget.value)} /></label><label>{tx('Salasana', 'Password')}<input type="password" autocomplete="current-password" required value={loginPassword()} onInput={(event) => setLoginPassword(event.currentTarget.value)} /></label><button class="primary" disabled={saving()}>{tx('Kirjaudu', 'Sign in')}</button></form></main>}><div class="shell">
     <aside class="sidebar"><div class="brand"><span class="brand-icon">O</span><div><strong>Ossi</strong><small>Panmentis</small></div></div>
-      <WorkspaceNav view={view()} admin={currentRole()==='admin'} go={go} label={viewLabel} tx={tx}/>
+      <WorkspaceNav count={assigned().length} search={()=>setFinding(true)} view={view()} admin={currentRole()==='admin'} go={go} label={viewLabel} tx={tx}/>
       <div class="side-bottom"><Show when={currentUser()}><div class="account-footer"><button onClick={() => { setError(''); setPasswordDialog(true); }}>{tx('Vaihda salasana', 'Change password')}</button><button onClick={() => void signOut()}>{tx('Kirjaudu ulos', 'Sign out')}</button></div></Show></div></aside>
-    <main class="main"><header class="top"><div><h1>{viewLabel(view())}</h1></div><div class="header-actions"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><Show when={view() !== 'Home' && view() !== 'Tiimi' && currentRole()!=='viewer'}><button class="primary" onClick={() => setCreating(true)}>＋ {tx('Uusi yritys', 'New company')}</button></Show></div></header>
+    <main class="main"><header class="top"><div><h1>{viewLabel(view())}</h1></div><div class="header-actions"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><Show when={!workPage() && view() !== 'Home' && view() !== 'Tiimi' && currentRole()!=='viewer'}><button class="primary" onClick={() => setCreating(true)}>＋ {tx('Uusi yritys', 'New company')}</button></Show></div></header>
       <Show when={error()}><div class="error" role="alert">{error()} <button onClick={reload}>{tx('Yritä uudelleen', 'Try again')}</button></div></Show>
-      <Show when={view() !== 'Home' && view() !== 'Tiimi' && view() !== 'Raportit'}><div class="toolbar" ><input aria-label={tx('Hae asiakkaita', 'Search customers')} placeholder={tx('Hae yritystä, henkilöä tai segmenttiä', 'Search companies, people, or segments')} value={search()} onInput={(event) => setSearch(event.currentTarget.value)} /><Show when={view() !== 'Henkilöt' && view() !== 'Soitot'} fallback={<span>{view()==='Henkilöt'?people().length:calls().length}</span>}><span>{visible().length} {visible().length === 1 ? tx('yritys', 'company') : tx('yritystä', 'companies')}</span></Show></div></Show>
+      <Show when={!workPage() && view() !== 'Home' && view() !== 'Tiimi' && view() !== 'Raportit'}><div class="toolbar" ><input aria-label={tx('Hae asiakkaita', 'Search customers')} placeholder={tx('Hae yritystä, henkilöä tai segmenttiä', 'Search companies, people, or segments')} value={search()} onInput={(event) => setSearch(event.currentTarget.value)} /><Show when={view() !== 'Henkilöt' && view() !== 'Soitot'} fallback={<span>{view()==='Henkilöt'?people().length:calls().length}</span>}><span>{visible().length} {visible().length === 1 ? tx('yritys', 'company') : tx('yritystä', 'companies')}</span></Show></div></Show>
       <Show when={creating() && view() !== 'Tiimi'}><form class="create" onSubmit={(event) => { event.preventDefault(); void create(); }}><input aria-label={tx('Uuden yrityksen nimi', 'New company name')} placeholder={tx('Yrityksen nimi', 'Company name')} value={name()} onInput={(event) => setName(event.currentTarget.value)} /><button class="primary" disabled={saving()}>{tx('Luo', 'Create')}</button><button type="button" onClick={() => setCreating(false)}>{tx('Peruuta', 'Cancel')}</button></form></Show>
+      <Show when={finding()}><SearchDialog tx={tx} label={viewLabel} admin={currentRole()==='admin'} customers={customers()} rows={rows()} go={go} open={openEntry} company={open} close={()=>setFinding(false)}/></Show>
+      <Show keyed when={!loading() && workPage() && view()}>{page=>
+        <WorkList data={work()} rows={rows()} customers={customers()} day={day()} tx={tx} inbox={page==='Inbox'}
+          editable={currentRole()!=='viewer'} reload={reload} open={openEntry} selected={target()} clear={()=>setTarget('')}/>
+      }</Show>
       <Show when={!loading() && view()==='Home'}>
         <div class="daily-dashboard workspace-home">
           <header><h2>{currentUser()}</h2><button class="primary" onClick={()=>go('CRM')}>{tx('Avaa CRM','Open CRM')} →</button></header>
           <section class="daily-work">
-            <h2>{tx('Omat seurannat','My follow-ups')} · {mine().length}</h2>
-            <Show when={mine().length} fallback={<p>{tx('Sinulle ei ole osoitettu avoimia seurantoja.','No open follow-ups assigned to you.')}</p>}>
-              <For each={mine()}>{({customer,task})=><button class="daily-task" onClick={()=>openTask(customer,task.id)}>
-                <span><strong>{task.title}</strong><small>{customer.name}</small></span>
-                <time classList={{overdue:overdue(task.due_date)}}>{task.due_date || tx('Ei määräpäivää','No due date')}</time>
+            <h2>{tx('Omat tehtävät','My tasks')} · {assigned().length}</h2>
+            <Show when={assigned().length} fallback={<p>{tx('Ei avoimia tehtäviä.','No open tasks assigned to you.')}</p>}>
+              <For each={assigned()}>{e=><button class="daily-task" onClick={()=>openEntry(e)}>
+                <span><strong>{e.title}</strong><small>{e.customer?.name||tx('Työtila','Workspace')}</small></span>
+                <time classList={{overdue:overdue(e.due)}}>{e.due||'—'}</time>
               </button>}</For>
             </Show>
           </section>
@@ -388,7 +412,7 @@ export function App() {
       </select></label></div><Show when={summary()}>{(data) => <><p class="report-period">{tx('Aktiviteetit', 'Activity')} {data().period.from} – {data().period.to} · {tx('Putki ja asiakasmäärät nykytilanteen mukaan', 'Pipeline and company totals reflect the current state')}</p><div class="report-metrics"><article><small>{tx('Puhelut', 'Calls')}</small><strong>{data().totals.calls}</strong></article><article><small>{tx('Yhteydet', 'Connections')}</small><strong>{data().totals.connections}</strong></article><article><small>{tx('Tapaamiset', 'Meetings')}</small><strong>{data().totals.meetings}</strong></article><article><small>{tx('Sähköpostiaktiviteetit', 'Email activities')}</small><strong>{data().totals.emails}</strong></article><article><small>{tx('Kvalifioidut', 'Qualified')}</small><strong>{data().totals.qualified}</strong></article><article><small>{tx('Avoimet mahdollisuudet', 'Open opportunities')}</small><strong>{data().totals.open_opportunities}</strong></article><article><small>{tx('Avoimen putken arvo', 'Open pipeline value')}</small><strong>{data().totals.pipeline_value.toLocaleString(numberLocale())} €</strong></article><article><small>{tx('Aktiiviset pilotit', 'Active pilots')}</small><strong>{data().totals.active_pilots}</strong></article><article><small>{tx('Voitetut / hävityt', 'Won / lost')}</small><strong>{data().totals.won} / {data().totals.lost}</strong></article><article><small>{tx('Voittoprosentti', 'Win rate')}</small><strong>{(data().totals.win_rate * 100).toLocaleString(numberLocale(), { maximumFractionDigits: 1 })} %</strong></article><article><small>{tx('Tapaamiset / puhelu', 'Meetings / call')}</small><strong>{(data().totals.meeting_per_call_rate * 100).toLocaleString(numberLocale(), { maximumFractionDigits: 1 })} %</strong></article><article><small>{tx('Yritykset', 'Companies')}</small><strong>{data().totals.companies}</strong></article></div><Show when={Object.keys(data().by_owner).length}><div class="daily-work"><h2>{tx('Aktiviteetit omistajittain', 'Activity by owner')}</h2><For each={Object.entries(data().by_owner).sort(([a],[b]) => a.localeCompare(b, language()))}>{([owner, counts]) => <div class="daily-task"><span><strong>{owner}</strong></span><span>{counts.calls} {tx('puhelua', 'calls')} · {counts.meetings} {tx('tapaamista', 'meetings')}</span></div>}</For></div></Show></>}</Show></div></Show>
       <Show when={!loading() && view() === 'Myyntiputki'}><div class="pipeline-wrap"><div class="pipeline-total"><span>{tx('Avoin myyntiputki', 'Open pipeline')}</span><strong>{visible().reduce((sum, customer) => sum + Number(customer.opportunity_value || 0), 0).toLocaleString(numberLocale())} €</strong><small>{visible().length} {tx('mahdollisuutta', 'opportunities')}</small></div><div class="pipeline-board"><For each={pipelineStages}>{(stage) => { const records = () => visible().filter((customer) => customer.stage === stage); return <section class="pipeline-column"><header><strong>{label(stage)}</strong><span>{records().length}</span><small>{records().reduce((sum, customer) => sum + Number(customer.opportunity_value || 0), 0).toLocaleString(numberLocale())} €</small></header><For each={records()}>{(customer) => <button class="pipeline-card" onClick={() => open(customer)}><strong>{customer.name}</strong><small>{customer.domain || customer.area}</small><span>{Number(customer.opportunity_value || 0).toLocaleString(numberLocale())} €</span><small>{tx('Sulkeutuu', 'Closes')} {customer.expected_close_date || tx('ei asetettu', 'not set')}</small><small>{customer.owner || tx('Ei omistajaa', 'No owner')}</small></button>}</For><Show when={!records().length}><p class="pipeline-empty">{tx('Ei mahdollisuuksia', 'No opportunities')}</p></Show></section>}}</For></div></div></Show>
       <Show when={!loading() && view() === 'Tiimi' && currentRole() === 'admin'}><section class="team-page"><div class="team-intro"><div><div class="breadcrumb">{tx('Käyttöoikeudet', 'Access')}</div><h2>{tx('Tiimin jäsenet', 'Team members')}</h2><p>{tx('Järjestelmänvalvoja ylläpitää käyttäjiä ja rooleja. Ossi ei lähetä sähköpostikutsuja.', 'Administrators manage users and roles. Ossi does not send email invitations.')}</p></div><span class="team-count">{team().filter((member) => Boolean(member.active)).length} {tx('aktiivista', 'active')}</span></div><form class="team-create" onSubmit={(event) => { event.preventDefault(); void addTeamMember(); }}><label>{tx('Nimi', 'Name')}<input required value={teamName()} onInput={(event) => setTeamName(event.currentTarget.value)} /></label><label>{tx('Työsähköposti', 'Work email')}<input required type="email" value={teamEmail()} onInput={(event) => setTeamEmail(event.currentTarget.value)} /></label><label>{tx('Rooli', 'Role')}<select value={teamRole()} onChange={(event) => setTeamRole(event.currentTarget.value)}><For each={teamRoles}>{(role) => <option value={role}>{roleLabel(role)}</option>}</For></select></label><label>{tx('Alkusalasana', 'Temporary password')}<input required type="password" minlength="12" autocomplete="new-password" value={teamPassword()} onInput={(event) => setTeamPassword(event.currentTarget.value)} /></label><button class="primary" disabled={saving()}>{tx('Lisää jäsen', 'Add member')}</button><small>{tx('Vähintään 12 merkkiä. Toimita alkusalasana käyttäjälle suojatusti.', 'At least 12 characters. Share the temporary password securely.')}</small></form><div class="team-list"><For each={team()}>{(member) => <article class="team-member"><div class="team-person"><strong>{member.display_name}</strong><small>{member.email || member.user_id}</small><small>{member.password_configured ? tx('Salasana määritetty', 'Password configured') : tx('Kirjautuminen odottaa salasanaa', 'Password setup pending')}</small></div><label>{tx('Rooli', 'Role')}<select disabled={saving()} value={member.role} onChange={(event) => void changeTeamRole(member, event.currentTarget.value)}><For each={teamRoles}>{(role) => <option value={role}>{roleLabel(role)}</option>}</For></select></label><button disabled={saving()} onClick={() => void toggleTeamMember(member)}>{member.active ? tx('Poista käytöstä', 'Deactivate') : tx('Aktivoi', 'Activate')}</button></article>}</For><Show when={!team().length}><p class="empty">{tx('Tiimiä ei ole vielä lisätty.', 'No team members have been added yet.')}</p></Show></div></section></Show>
-      <Show when={!loading() && view() !== 'Home' && view() !== 'Myyntiputki' && view() !== 'CRM' && view() !== 'Raportit' && view() !== 'Tiimi'} fallback={<Show when={loading()}><p class="empty">{tx('Ladataan asiakkaita…', 'Loading customers…')}</p></Show>}>
+      <Show when={!loading() && !workPage() && view() !== 'Home' && view() !== 'Myyntiputki' && view() !== 'CRM' && view() !== 'Raportit' && view() !== 'Tiimi'} fallback={<Show when={loading()}><p class="empty">{tx('Ladataan asiakkaita…', 'Loading customers…')}</p></Show>}>
         {view()==='Henkilöt' ? <div class="daily-work">
           <Show when={people().length} fallback={<p class="empty">{tx('Ei yhteyshenkilöitä.','No contacts found.')}</p>}>
             <For each={people()}>{({c,person})=><button class="daily-task" onClick={()=>open(c)}>

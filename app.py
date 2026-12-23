@@ -18,6 +18,7 @@ from company_brain.crm import CRM
 from code_search import CodeSearchError, search_code
 from ossi_repository import OssiRepositoryError, PostgresOssiCustomerRepository, SQLiteOssiCustomerRepository
 from ossi_config import ICP_DEFAULT, score_icp
+from ossi_work import register_work
 from ossi_access import has_permission, required_permission, resolve_identity
 from ossi_assistant import DEMO_CUSTOMERS, answer_question
 from ossi_integrations import integration_statuses
@@ -123,6 +124,8 @@ def create_app(settings=None):
         if ossi_database_url
         else SQLiteOssiCustomerRepository(store)
     )
+    register_work(application, ossi_repository,
+                  ossi_repository.transaction if ossi_database_url else store.transaction, bool(ossi_database_url))
     application.extensions["ossi_customer_repository"] = ossi_repository
     application.extensions["ossi_graph"] = MicrosoftGraphClient.from_env()
 
@@ -181,7 +184,7 @@ def create_app(settings=None):
     def local_access():
         local_request = request.remote_addr in ("127.0.0.1", "::1") and request.host.split(":")[0] in ("localhost", "127.0.0.1")
         is_ossi_api = request.path.startswith("/api/ossi/")
-        is_ossi_frontend = request.path.rstrip("/") in {"/app/ossi", "/app/ossi/home", "/app/ossi/crm"} or request.path.startswith("/app/ossi/crm/")
+        is_ossi_frontend = request.path.rstrip("/") in {"/app/ossi", "/app/ossi/home", "/app/ossi/tasks", "/app/ossi/inbox", "/app/ossi/crm"} or request.path.startswith("/app/ossi/crm/")
         is_ossi_health = request.path == "/health/ossi"
         remote_ossi_allowed = os.getenv("OSSI_ALLOW_REMOTE", "false").lower() == "true"
         if not local_request and not ((is_ossi_api or is_ossi_frontend or is_ossi_health) and remote_ossi_allowed):
@@ -238,6 +241,8 @@ def create_app(settings=None):
 
     @application.get("/app/ossi")
     @application.get("/app/ossi/")
+    @application.get("/app/ossi/tasks", strict_slashes=False)
+    @application.get("/app/ossi/inbox", strict_slashes=False)
     @application.get("/app/ossi/home")
     @application.get("/app/ossi/home/")
     @application.get("/app/ossi/crm")

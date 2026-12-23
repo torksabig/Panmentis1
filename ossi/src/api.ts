@@ -83,3 +83,10 @@ export function reviseFollowUp(id:string, taskId:string, due_date:string, owner:
     method:'PATCH', headers, body:JSON.stringify({due_date,owner})
   });
 }
+
+export type Work = {id:string;title:string;owner_id:string;due_date:string;completed:number;version:number};
+export type WorkspaceData = {tasks:Work[];people:Record<string,string>;me:string};
+export const getWork=()=>request<WorkspaceData>('/work');
+export const saveWork=(task:Partial<Work>)=>request('/work'+(task.id?'/'+encodeURIComponent(task.id):''),{
+  method:task.id?'PATCH':'POST',headers,body:JSON.stringify(task)
+});

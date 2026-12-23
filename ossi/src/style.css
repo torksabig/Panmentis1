@@ -60,3 +60,22 @@
 .workspace-home h2 {margin:0;font-size:16px}
 .workspace-home .daily-work p {color:var(--muted,#aaa);font-size:14px}
 @media(max-width:700px){.workspace-settings{margin:0;padding:4px 0;display:flex;align-items:center;justify-content:space-between}}
+
+.workspace-find kbd,.work-count {margin-left:auto;color:#aaa;font:inherit;font-size:12px}
+.work-page {display:grid;gap:16px;padding:clamp(10px,2vw,28px);min-width:0}
+.work-page p,.work-form label {color:#aaa;font-size:13px}
+.work-form,.work-controls,.work-line,.work-search header {display:flex;align-items:center;gap:10px}
+.work-form,.work-controls {flex-wrap:wrap}
+.work-form {align-items:end;padding:14px;background:#171717;border-radius:10px}
+.work-form label {display:grid;gap:6px;flex:1 1 155px;min-width:0}
+.work-page :is(input,select),.work-search input,.work-page button:not(.daily-task,.primary),.work-search header button {font:inherit;background:#191919;border:1px solid #333;border-radius:8px;color:inherit;padding:9px 12px;min-height:40px;min-width:0;max-width:100%}
+.work-controls input,.work-search input {flex:1 1 180px}
+.work-line {border-bottom:1px solid #292929}
+.work-line .daily-task {border:0;min-width:0}
+.work-line .finish-work {flex:none}
+.work-search {width:min(580px,94vw);max-height:72dvh;background:#151515;color:#eee;border:1px solid #383838;border-radius:14px;padding:0;box-shadow:0 12px 50px #0008}
+.work-search::backdrop {background:#0009}
+.work-search header {position:sticky;top:0;padding:12px;background:#151515}
+.work-search .daily-task,.work-search p {padding:12px 16px}
+.work-search .active {background:#292929}
+.work-search strong {font-weight:500;font-size:14px}
