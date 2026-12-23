@@ -4,6 +4,7 @@ import sqlite3
 import hashlib
 import hmac
 import time
+from zoneinfo import ZoneInfo
 from datetime import date, datetime, timedelta
 from urllib.parse import quote, urlencode
 
@@ -556,7 +557,7 @@ def create_app(settings=None):
 
     @application.get("/api/ossi/v1/reports/summary")
     def ossi_summary_report():
-        today = date.today()
+        today = datetime.now(ZoneInfo("Europe/Helsinki")).date()
         try:
             end_date = date.fromisoformat(request.args.get("to", today.isoformat()))
             start_date = date.fromisoformat(request.args.get("from", (today - timedelta(days=29)).isoformat()))
@@ -591,7 +592,7 @@ def create_app(settings=None):
             for activity in customer.get("activities", []):
                 stamp = activity.get("created_at")
                 try:
-                    activity_date = datetime.fromtimestamp(float(stamp)).date() if stamp else today
+                    activity_date = datetime.fromtimestamp(float(stamp), ZoneInfo("Europe/Helsinki")).date() if stamp else today
                 except (TypeError, ValueError, OverflowError, OSError):
                     continue
                 if not start_date <= activity_date <= end_date:
@@ -628,7 +629,7 @@ def create_app(settings=None):
 
     @application.get("/api/ossi/v1/reports/overdue-follow-ups")
     def ossi_overdue_follow_ups_report():
-        today = date.today().isoformat()
+        today = datetime.now(ZoneInfo("Europe/Helsinki")).date().isoformat()
         terminal, _, _ = configured_ossi_stage_sets(g.ossi_identity.organization_id)
         overdue = []
         for customer in list_ossi_customers(g.ossi_identity.organization_id):
