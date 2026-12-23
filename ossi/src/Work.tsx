@@ -248,6 +248,12 @@ export function SearchDialog(p:{tx:Translate;label:(v:View)=>string;admin:boolea
         placeholder={t('Hae työtilasta','Search workspace')}
         value={q()} onInput={e=>{setIndex(0);setQ(e.currentTarget.value)}}
         onKeyDown={e=>{
+          if(e.key==='Escape'){
+            e.preventDefault();
+            e.stopPropagation();
+            dialog.close();
+            return;
+          }
           if(e.key==='Enter'){e.preventDefault();pick(index());}
           if(e.key==='ArrowDown'||e.key==='ArrowUp'){
             e.preventDefault();move(e.key==='ArrowDown'?1:-1);
