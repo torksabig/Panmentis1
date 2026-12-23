@@ -26,6 +26,17 @@ def register_work(app, repository, transaction, postgres):
                     TEXT NOT NULL DEFAULT 'normal'
                     CHECK (priority IN ('low','normal','high','urgent'))
                 """)
+                execute(db, f"""
+                    ALTER TABLE {table}
+                    ADD COLUMN IF NOT EXISTS archived
+                    INTEGER NOT NULL DEFAULT 0
+                    CHECK (archived IN (0,1))
+                """)
+                execute(db, f"""
+                    ALTER TABLE {table}
+                    ADD COLUMN IF NOT EXISTS archived_at
+                    DOUBLE PRECISION
+                """)
             else:
                 columns = {
                     row[1] for row in
@@ -38,6 +49,19 @@ def register_work(app, repository, transaction, postgres):
                         TEXT NOT NULL DEFAULT 'normal'
                         CHECK (priority IN ('low','normal','high','urgent'))
                     """)
+                if "archived" not in columns:
+                    execute(db, f"""
+                        ALTER TABLE {table}
+                        ADD COLUMN archived
+                        INTEGER NOT NULL DEFAULT 0
+                        CHECK (archived IN (0,1))
+                    """)
+                if "archived_at" not in columns:
+                    execute(db, f"""
+                        ALTER TABLE {table}
+                        ADD COLUMN archived_at
+                        REAL
+                    """)
 
     def roster(identity):
         people = {m["user_id"]: m["display_name"] for m in
@@ -49,9 +73,14 @@ def register_work(app, repository, transaction, postgres):
     @app.get("/api/ossi/v1/work")
     def list_work():
         identity = g.ossi_identity
+        include_archived = request.args.get("include_archived", "false").lower() == "true"
         with transaction() as db:
-            rows = execute(db, "SELECT * FROM ossi_work WHERE organization_id=? ORDER BY due_date,title",
-                           (identity.organization_id,)).fetchall()
+            if include_archived:
+                rows = execute(db, "SELECT * FROM ossi_work WHERE organization_id=? ORDER BY due_date,title",
+                               (identity.organization_id,)).fetchall()
+            else:
+                rows = execute(db, "SELECT * FROM ossi_work WHERE organization_id=? AND archived=0 ORDER BY due_date,title",
+                               (identity.organization_id,)).fetchall()
         return jsonify(tasks=[dict(row) for row in rows], people=roster(identity), me=identity.user_id)
 
     @app.post("/api/ossi/v1/work")
@@ -86,14 +115,14 @@ def register_work(app, repository, transaction, postgres):
                 if not isinstance(title, str) or not 1 <= len(title.strip()) <= 240:
                     return jsonify(error="Invalid title"), 400
                 task_id, version, done = uuid.uuid4().hex, 1, 0
-                execute(db, "INSERT INTO ossi_work(id,organization_id,title,owner_id,due_date,version,completed,created_by,priority) VALUES(?,?,?,?,?,?,?,?,?)",
-                        (task_id, org, title.strip(), owner, due, version, done, actor, priority))
+                execute(db, "INSERT INTO ossi_work(id,organization_id,title,owner_id,due_date,version,completed,created_by,priority,archived,archived_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                        (task_id, org, title.strip(), owner, due, version, done, actor, priority, 0, None))
             else:
                 version, done = body.get("version"), body.get("completed")
                 if type(version) is not int or type(done) is not int or done not in (0, 1):
                     return jsonify(error="Invalid update"), 400
                 result = execute(db, "UPDATE ossi_work SET owner_id=?, due_date=?, completed=?, priority=COALESCE(?,priority), version=version+1 "
-                                 "WHERE id=? AND organization_id=? AND version=?",
+                                 "WHERE id=? AND organization_id=? AND version=? AND archived=0",
                                  (owner, due, done, body.get("priority"), task_id, org, version))
                 if result.rowcount != 1:
                     return jsonify(error="Refresh tasks"), 409
@@ -101,10 +130,72 @@ def register_work(app, repository, transaction, postgres):
             execute(db, """
                 INSERT INTO ossi_work_history
                 (task_id,version,actor,changed_at,owner_id,
-                 due_date,completed,priority)
+                 due_date,completed,priority,archived,archived_at)
                 SELECT id,version,?,?,owner_id,due_date,
-                       completed,priority
+                       completed,priority,archived,archived_at
                 FROM ossi_work
                 WHERE id=? AND organization_id=?
             """, (actor, time.time(), task_id, org))
         return jsonify(id=task_id, version=version), 200 if version > 1 else 201
+
+    @app.post("/api/ossi/v1/work/<task_id>/archive")
+    def archive_work(task_id):
+        who = g.ossi_identity
+        org, actor = who.organization_id, who.user_id
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify(error="Invalid request"), 400
+        if who.role == "viewer":
+            return jsonify(error="Forbidden"), 403
+        version = body.get("version")
+        if type(version) is not int:
+            return jsonify(error="Invalid version"), 400
+        with transaction() as db:
+            now = time.time()
+            result = execute(db, "UPDATE ossi_work SET archived=1, archived_at=?, version=version+1 "
+                             "WHERE id=? AND organization_id=? AND version=? AND archived=0",
+                             (now, task_id, org, version))
+            if result.rowcount != 1:
+                return jsonify(error="Refresh tasks"), 409
+            version += 1
+            execute(db, """
+                INSERT INTO ossi_work_history
+                (task_id,version,actor,changed_at,owner_id,
+                 due_date,completed,priority,archived,archived_at)
+                SELECT id,version,?,?,owner_id,due_date,
+                       completed,priority,1,?
+                FROM ossi_work
+                WHERE id=? AND organization_id=?
+            """, (actor, now, now, task_id, org))
+        return jsonify(id=task_id, version=version, archived=1), 200
+
+    @app.post("/api/ossi/v1/work/<task_id>/restore")
+    def restore_work(task_id):
+        who = g.ossi_identity
+        org, actor = who.organization_id, who.user_id
+        body = request.get_json(silent=True)
+        if not isinstance(body, dict):
+            return jsonify(error="Invalid request"), 400
+        if who.role == "viewer":
+            return jsonify(error="Forbidden"), 403
+        version = body.get("version")
+        if type(version) is not int:
+            return jsonify(error="Invalid version"), 400
+        with transaction() as db:
+            now = time.time()
+            result = execute(db, "UPDATE ossi_work SET archived=0, archived_at=NULL, version=version+1 "
+                             "WHERE id=? AND organization_id=? AND version=? AND archived=1",
+                             (task_id, org, version))
+            if result.rowcount != 1:
+                return jsonify(error="Refresh tasks"), 409
+            version += 1
+            execute(db, """
+                INSERT INTO ossi_work_history
+                (task_id,version,actor,changed_at,owner_id,
+                 due_date,completed,priority,archived,archived_at)
+                SELECT id,version,?,?,owner_id,due_date,
+                       completed,priority,0,NULL
+                FROM ossi_work
+                WHERE id=? AND organization_id=?
+            """, (actor, now, task_id, org))
+        return jsonify(id=task_id, version=version, archived=0), 200
