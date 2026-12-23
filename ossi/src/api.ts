@@ -84,9 +84,16 @@ export function reviseFollowUp(id:string, taskId:string, due_date:string, owner:
   });
 }
 
-export type Work = {id:string;title:string;owner_id:string;due_date:string;completed:number;version:number};
+export type Priority = 'low' | 'normal' | 'high' | 'urgent';
+export type Work = {id:string;title:string;owner_id:string;due_date:string;completed:number;version:number;archived:number;priority:Priority};
 export type WorkspaceData = {tasks:Work[];people:Record<string,string>;me:string};
-export const getWork=()=>request<WorkspaceData>('/work');
+export const getWork=(includeArchived=false)=>request<WorkspaceData>('/work'+(includeArchived?'?include_archived=true':''));
 export const saveWork=(task:Partial<Work>)=>request('/work'+(task.id?'/'+encodeURIComponent(task.id):''),{
   method:task.id?'PATCH':'POST',headers,body:JSON.stringify(task)
+});
+export const archiveTask=(id:string, version:number)=>request('/work/'+encodeURIComponent(id)+'/archive',{
+  method:'POST',headers,body:JSON.stringify({version})
+});
+export const restoreTask=(id:string, version:number)=>request('/work/'+encodeURIComponent(id)+'/restore',{
+  method:'POST',headers,body:JSON.stringify({version})
 });

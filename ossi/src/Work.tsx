@@ -1,12 +1,12 @@
 import { For, Show, createMemo, createSignal } from 'solid-js';
-import { createFollowUp, completeFollowUp, saveWork, type Customer, type WorkspaceData, type Work } from './api';
+import { createFollowUp, completeFollowUp, saveWork, getWork, archiveTask, restoreTask, type Customer, type WorkspaceData, type Work, type Priority } from './api';
 import { routes, type View } from './Workspace';
 
 type Translate=(fi:string,en:string)=>string;
 export type Entry={id:string;title:string;owner:string;due:string;mine:boolean;done:boolean;customer?:Customer;work?:Work};
 
 export function entries(data:WorkspaceData,customers:Customer[],name:string):Entry[]{
-  const rows:Entry[]=data.tasks.map(w=>({
+  const rows:Entry[]=data.tasks.filter(t=>!t.archived).map(w=>({
     id:w.id,title:w.title,work:w,owner:data.people[w.owner_id]||w.owner_id,
     due:w.due_date,mine:w.owner_id===data.me,done:!!w.completed
   }));
@@ -21,6 +21,7 @@ export function entries(data:WorkspaceData,customers:Customer[],name:string):Ent
   return rows.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
 }
 
+
 export function WorkList(p:{
   data:WorkspaceData;rows:Entry[];customers:Customer[];day:string;tx:Translate;
   inbox:boolean;editable:boolean;reload:()=>Promise<void>;open:(e:Entry)=>void;
@@ -32,13 +33,46 @@ export function WorkList(p:{
   const [busy,setBusy]=createSignal(false);
   const [failed,setFailed]=createSignal(false);
   const [creating,setCreating]=createSignal(false);
+  const [showArchived,setShowArchived]=createSignal(false);
+  const [archivedRows,setArchivedRows]=createSignal<Work[]>([]);
+  async function loadArchived(){
+    const data=await getWork(true);
+    setArchivedRows(data.tasks.filter(w=>w.archived));
+  }
+  async function toggleArchived(){
+    if(showArchived()){
+      setShowArchived(false);
+      return;
+    }
+    try{
+      await loadArchived();
+      setShowArchived(true);
+    }catch{
+      setFailed(true);
+    }
+  }
+  const [linked,setLinked]=createSignal(false);
+  const levels:Priority[]=['low','normal','high','urgent'];
+  const priorityName=(level:Priority)=>({
+    low:t('Matala','Low'),normal:t('Normaali','Normal'),high:t('Korkea','High'),urgent:t('Kiireellinen','Urgent')
+  })[level];
+  const prioritySelect=(level:Priority)=><label>{t('Prioriteetti','Priority')}
+    <select name="priority"><For each={levels}>{v=><option value={v} selected={level===v}>{priorityName(v)}</option>}</For></select>
+  </label>;
+  const badge=(level:Priority)=><span class="priority-tag" data-level={level}>{priorityName(level)}</span>;
   const shown=createMemo(()=>p.rows.filter(e=>{
     if(p.selected) return e.id===p.selected;
     if(p.inbox && !e.mine) return false;
     if(filter()==='mine' && !e.mine) return false;
     if(filter()==='late' && !(e.due && e.due<p.day)) return false;
     if(e.done!==(filter()==='done')) return false;
-    return [e.title,e.owner,e.customer?.name].join(' ').toLowerCase().includes(query().trim().toLowerCase());
+    const searchText=[e.title,e.owner,e.customer?.name].join(' ').toLowerCase();
+    return searchText.includes(query().trim().toLowerCase());
+  }));
+  const archivedTasks=archivedRows;
+  const shownArchived=createMemo(()=>archivedTasks().filter(e=>{
+    const searchText=[e.title,p.data.people[e.owner_id]||e.owner_id].join(' ').toLowerCase();
+    return searchText.includes(query().trim().toLowerCase());
   }));
   async function submit(action:()=>Promise<unknown>){
     if(busy()) return;
@@ -52,8 +86,9 @@ export function WorkList(p:{
     const form=new FormData(event.currentTarget as HTMLFormElement);
     const title=String(form.get('title')).trim(), due_date=String(form.get('due'));
     const owner_id=String(form.get('owner')),company=String(form.get('company'));
+    const priority=String(form.get('priority')||'normal') as Priority;
     if(!title){setFailed(true);return;}
-    void submit(()=>company?createFollowUp(company,{title,due_date,owner:p.data.people[owner_id]}):saveWork({title,due_date,owner_id}));
+    void submit(()=>company?createFollowUp(company,{title,due_date,owner:p.data.people[owner_id]}):saveWork({title,due_date,owner_id,priority}));
   }
   const ownerSelect=(id:string)=><label>{t('Vastuuhenkilö','Assignee')}
     <select required name="owner"><For each={Object.entries(p.data.people)}>{([key,name])=>
@@ -72,19 +107,23 @@ export function WorkList(p:{
         </select>
       </Show>
       <button disabled={busy()} onClick={()=>void p.reload()}>{t('Päivitä','Refresh')}</button>
-      <Show when={!p.inbox && p.editable}><button class="primary" onClick={()=>setCreating(!creating())}>{creating()?t('Peruuta','Cancel'):t('＋ Uusi tehtävä','＋ New task')}</button></Show>
+      <Show when={!p.inbox && p.editable}><button class="primary" onClick={()=>{setLinked(false);setCreating(!creating())}}>{creating()?t('Peruuta','Cancel'):t('＋ Uusi tehtävä','＋ New task')}</button></Show>
+      <Show when={!p.inbox}><button disabled={busy()} onClick={()=>void toggleArchived()}>
+        {showArchived()?t('Piilota arkistoidut','Hide archived'):t('Näytä arkistoidut','Show archived')}
+      </button></Show>
     </div>
     <Show when={creating() && !p.inbox}><form class="work-form" onSubmit={create}>
       <label>{t('Tehtävä','Task title')}<input name="title" required maxlength={240}/></label>
-      <label>{t('Yritys','Company')}<select name="company"><option value="">{t('Ei yritystä','No company')}</option>
+      <label>{t('Yritys','Company')}<select name="company" onChange={e=>setLinked(!!e.currentTarget.value)}><option value="">{t('Ei yritystä','No company')}</option>
         <For each={p.customers}>{c=><option value={c.id}>{c.name}</option>}</For></select></label>
       {ownerSelect(p.data.me)}
+      <Show when={!linked()}>{prioritySelect('normal')}</Show>
       <label>{t('Määräpäivä','Due date')}<input type="date" name="due" required value={p.day}/></label>
       <button disabled={busy()} class="primary">{t('Luo tehtävä','Create task')}</button>
     </form></Show>
     <Show when={failed()}><p role="alert">{t('Tallennus epäonnistui. Tarkista tiedot tai päivitä lista.','Save failed. Check the fields or refresh the list.')}</p></Show>
     <div class="daily-work">
-      <Show when={!shown().length}><p>{t('Ei tehtäviä tässä näkymässä.','No tasks in this view.')}</p></Show>
+      <Show when={!shown().length && !showArchived()}><p>{t('Ei tehtäviä tässä näkymässä.','No tasks in this view.')}</p></Show>
       <For each={shown()}>{e=>{
         const [edit,setEdit]=createSignal(false);
         return <article>
@@ -92,18 +131,44 @@ export function WorkList(p:{
             <Show when={p.editable}><button class="finish-work" disabled={busy()} aria-label={(e.done?t('Avaa uudelleen','Reopen'):t('Merkitse valmiiksi','Complete'))+' '+e.title}
               onClick={()=>submit(()=>e.customer?completeFollowUp(e.customer.id,e.id):saveWork({...e.work!,completed:e.done?0:1}))}>{e.done?'✓':'○'}</button></Show>
             <button class="daily-task" disabled={!e.customer&&!p.editable} onClick={()=>e.customer?p.open(e):setEdit(!edit())}>
-              <span><strong>{e.title}</strong><small>{e.customer?.name||t('Työtila','Workspace')} · {e.owner||'—'}</small></span>
+              <span><strong>{e.title}{e.work?.priority&&badge(e.work.priority)}</strong><small>{e.customer?.name||t('Työtila','Workspace')} · {e.owner||'—'}</small></span>
               <time classList={{overdue:!!e.due && !e.done && e.due<p.day}}>{e.due||'—'}</time>
             </button>
+            <Show when={p.editable&&e.work&&!e.work.archived}>
+              <button disabled={busy()} aria-label={t('Arkistoi','Archive')+' '+e.title}
+                onClick={(ev)=>{ev.stopPropagation();void submit(async()=>{
+      await archiveTask(e.id,e.work!.version);
+      if(showArchived()) await loadArchived();
+    })}}>{t('Arkistoi','Archive')}</button>
+            </Show>
           </div>
           <Show when={edit() && e.work}>{w=><form class="work-form" onSubmit={event=>{
             event.preventDefault();const form=new FormData(event.currentTarget);
-            void submit(()=>saveWork({...w(),owner_id:String(form.get('owner')),due_date:String(form.get('due'))}));
-          }}>{ownerSelect(w().owner_id)}<label>{t('Määräpäivä','Due date')}<input required type="date" name="due" value={e.due}/></label>
+            void submit(()=>saveWork({...w(),owner_id:String(form.get('owner')),due_date:String(form.get('due')),priority:(String(form.get('priority'))||'normal') as Priority}));
+          }}>{ownerSelect(w().owner_id)}{prioritySelect(w().priority)}<label>{t('Määräpäivä','Due date')}<input required type="date" name="due" value={e.due}/></label>
             <button disabled={busy()}>{t('Tallenna','Save')}</button></form>}</Show>
         </article>
       }}</For>
     </div>
+    <Show when={showArchived()}>
+      <h3>{t('Arkistoidut tehtävät','Archived tasks')}</h3>
+      <div class="daily-work">
+        <Show when={!shownArchived().length}><p>{t('Ei arkistoituja tehtäviä.','No archived tasks.')}</p></Show>
+        <For each={shownArchived()}>{e=><article>
+          <div class="work-line">
+            <button class="daily-task" disabled>
+              <span><strong>{e.title}{badge(e.priority)}</strong><small>{t('Työtila','Workspace')} · {p.data.people[e.owner_id]||e.owner_id}</small></span>
+              <time>{e.due_date||'—'}</time>
+            </button>
+            <Show when={p.editable}><button disabled={busy()} aria-label={t('Palauta arkistosta','Restore')+' '+e.title}
+              onClick={()=>void submit(async()=>{
+      await restoreTask(e.id,e.version);
+      await loadArchived();
+    })}>{t('Palauta','Restore')}</button></Show>
+          </div>
+        </article>}</For>
+      </div>
+    </Show>
   </section>
 }
 
@@ -124,7 +189,7 @@ export function SearchDialog(p:{tx:Translate;label:(v:View)=>string;admin:boolea
       for(const person of c.contacts)if(match(person.name,person.email,person.phone))
         items.push({name:person.name,detail:c.name,run:()=>p.company(c)});
     }
-    for(const e of p.rows)if(match(e.title,e.owner,e.customer?.name||''))items.push({name:e.title,detail:e.customer?.name||t('Tehtävä','Task'),run:()=>p.open(e)});
+    for(const e of p.rows)if(!e.work?.archived&&match(e.title,e.owner,e.customer?.name||''))items.push({name:e.title,detail:e.customer?.name||t('Tehtävä','Task'),run:()=>p.open(e)});
     return items.slice(0,40);
   });
   function pick(i:number){const hit=results()[i];if(hit){dialog.close();hit.run();}}

@@ -79,3 +79,8 @@
 .work-search .daily-task,.work-search p {padding:12px 16px}
 .work-search .active {background:#292929}
 .work-search strong {font-weight:500;font-size:14px}
+
+.priority-tag {display:inline-block;margin-inline-start:8px;padding:2px 6px;border-radius:5px;font-size:12px;font-weight:500;background:#292929;color:#ddd}
+.priority-tag[data-level=low] {color:#bdbdbd}
+.priority-tag[data-level=high] {background:#422f17;color:#ffd18a}
+.priority-tag[data-level=urgent] {background:#49232a;color:#ffb6ba}
