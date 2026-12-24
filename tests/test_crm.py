@@ -281,6 +281,18 @@ class CRMTests(unittest.TestCase):
         )
         self.assertEqual(ossi_write.status_code, 201)
 
+    def test_remote_ossi_rejects_development_origin(self):
+        with patch.dict(os.environ, {"OSSI_ALLOW_REMOTE": "true"}):
+            application = create_app(self.settings)
+            response = application.test_client().post(
+                "/api/ossi/v1/auth/login",
+                json={"email": "admin@example.test", "password": "invalid"},
+                headers={"Origin": "http://127.0.0.1:5174", "X-Company-Brain": "1"},
+                environ_base={"REMOTE_ADDR": "10.0.0.7"},
+            )
+            self.assertEqual(response.status_code, 403)
+            self.assertIsNone(response.headers.get("Access-Control-Allow-Origin"))
+
     def test_versioned_ossi_customer_contract_delegates_to_local_store(self):
         application = create_app(self.settings)
         client = application.test_client()

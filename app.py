@@ -223,15 +223,13 @@ def create_app(settings=None):
                 g.ossi_identity = identity
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("Origin")
-            allowed_origins = {
-                request.host_url.rstrip("/"),
-                "http://127.0.0.1:3000",
-                "http://localhost:3000",
-                "http://127.0.0.1:5173",
-                "http://localhost:5173",
-                "http://127.0.0.1:5174",
-                "http://localhost:5174",
-            }
+            allowed_origins = {request.host_url.rstrip("/")}
+            if not remote_ossi_allowed and local_request:
+                allowed_origins.update({
+                    "http://127.0.0.1:3000", "http://localhost:3000",
+                    "http://127.0.0.1:5173", "http://localhost:5173",
+                    "http://127.0.0.1:5174", "http://localhost:5174",
+                })
             if (origin and origin not in allowed_origins) or request.headers.get("X-Company-Brain") != "1":
                 return jsonify({"error": "Same-origin request header required"}), 403
 
@@ -280,7 +278,8 @@ def create_app(settings=None):
             "http://127.0.0.1:5174",
             "http://localhost:5174",
         }
-        if origin in local_origins:
+        local_request = request.remote_addr in ("127.0.0.1", "::1") and request.host.split(":")[0] in ("localhost", "127.0.0.1")
+        if origin in local_origins and local_request and os.getenv("OSSI_ALLOW_REMOTE", "false").lower() != "true":
             response.headers["Access-Control-Allow-Origin"] = origin
             response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Company-Brain, X-Ossi-User, X-Ossi-Organization, X-Ossi-Role, X-Ossi-Signature"
             response.headers["Access-Control-Allow-Methods"] = "GET, PATCH, POST, OPTIONS"
