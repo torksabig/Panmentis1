@@ -1,6 +1,16 @@
-# Ossi CRM
+# Ossi — Panmentis workspace
 
 Ossi is the Panmentis sales workspace at `/app/ossi/crm`. The SolidJS frontend follows the Macro-inspired navigation and visual system. Its Flask API provides company, contact, activity, follow-up, pipeline, pilot, import, and report workflows. The API routes currently run inside the workspace's parent `app.py`, so this is a dedicated Ossi page/container build rather than a separately versioned backend repository.
+
+## Current status (25 December 2026)
+
+Draft PR #5, not merged or deployed; all four GitHub Actions jobs passed for commit 7ef8ccf: backend including PostgreSQL, frontend, Docker image, CDK synthesis. [CI run](https://github.com/torksabig/Panmentis1/actions/runs/51807639869).
+
+Home assigned tasks All/Today/Overdue, pipeline count and value, recent calls; CRM companies/contacts/calls/follow-ups/pipeline/pilots/import preview/reporting; Tasks priority/history/archive and restore; assigned Inbox, search, Finnish/English desktop/mobile.
+
+Server-side replay key and stable owner identification implemented; browser retry still unverified, legacy slot-only bookings still supported despite explicit false acceptance rejected.
+
+Next Projects, Documents, Intelligence, staging and migration after signoff. [Rollout](ROLLOUT.md) and [Development plan](OSSI_V02_MCP_PLAN.md).
 
 ## Local development
 
@@ -26,7 +36,7 @@ The root Dockerfile builds and type-checks this frontend, then packages the outp
 
 ```sh
 docker build -t ossi-crm:local .
-docker run --rm -p 5000:5000 --env-file .env.ossi ossi-crm:local
+docker run --rm -p 127.0.0.1:5000:5000 --env-file .env.ossi ossi-crm:local
 ```
 
 Production requires `OSSI_AUTH_MODE=password`, HTTPS, a strong random `OSSI_SESSION_SECRET`, `OSSI_ALLOW_REMOTE=true`, `OSSI_COOKIE_SECURE=true`, and PostgreSQL through `OSSI_DATABASE_URL`. Copy [../.env.ossi.example](../.env.ossi.example) into a secret manager and provide real values there. Do not commit the populated file.
@@ -46,21 +56,11 @@ From the workspace root:
 cd ossi && npm run type-check && npm run build
 ```
 
-Run the local read-only desktop/mobile browser checks from the workspace root with a
-test-only Ossi login configured in the environment. The account configuration file under
-`web-agent-testers/` contains environment-variable names only and is ignored by Git.
-
-```sh
-cd web-agent-testers
-OSSI_TEST_EMAIL="$OSSI_TEST_EMAIL" OSSI_TEST_PASSWORD="$OSSI_TEST_PASSWORD" npm test
-```
-
-The checks cover the Finnish eight-column company table, search, opening company details,
-mobile card layout, and drawer width. They do not create or edit CRM records.
+The read-only CRM browser checks cover the Finnish eight-column company table, search, company details, mobile cards and drawer width. The separate isolated synthetic tests can create/update fixture records to verify Home, Tasks, Inbox, search, ratings and navigation. GitHub CI does not run Playwright; run it separately and never target live data.
 
 ## Company workspace preview
 
-Open /app/ossi/home for personal work or /app/ossi/crm for sales. CRM subpages use URL fragments. Team is under Settings for administrators. Home matches the signed-in display name against the current owner text. Matching names are a convenience filter. The API enforces organization and role access.
+Open `/app/ossi/home` for personal work, `/app/ossi/crm` for sales, `/app/ossi/tasks` for tasks and `/app/ossi/inbox` for assigned work. Use Cmd/Ctrl+K for search. Team settings require admin access. CRM-linked task ownership uses a stable roster ID or a unique legacy display-name match. Server-side organization and role permissions still apply.
 
 From a clean checkout, install requirements.txt in a virtual environment and run npm ci, npm run type-check and npm run build in ossi. Install the web-agent-testers dependencies with npm ci and install Chromium with npx playwright install chromium. Set OSSI_TEST_EMAIL and OSSI_TEST_PASSWORD to disposable test values in both terminals. From the repository root run the following command.
 

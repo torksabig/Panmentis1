@@ -1,5 +1,9 @@
 # Aether Applied Automation Backend
 
+## Ossi — Panmentis workspace
+
+See the [Ossi README](ossi/README.md) for the workspace status, setup, verification and rollout plan.
+
 ## Company Brain — Local Durable Workspace
 
 For the dedicated old-laptop pilot, see `docs/laptop-hosting.md`: private localhost
