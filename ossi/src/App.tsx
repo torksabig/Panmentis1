@@ -479,7 +479,7 @@ const homeRows = createMemo(() => {
         </div> : view() === 'Prospektit' || view() === 'Yritykset' ? (
           visible().length ? <div class="lead-table" role="table" aria-label={tx('Prospektit ja yritykset', 'Prospects and companies')}>
             <div class="lead-head" role="row"><span role="columnheader">{tx('Yritys', 'Company')}</span><span role="columnheader">{tx('Alue', 'Region')}</span><span role="columnheader">{tx('Segmentti', 'Segment')}</span><span role="columnheader">{tx('Yhteyshenkilö', 'Contact')}</span><span role="columnheader">{tx('Omistaja', 'Owner')}</span><span role="columnheader">{tx('Vaihe', 'Stage')}</span><span role="columnheader">{tx('Seuraava tehtävä', 'Next task')}</span><span role="columnheader">{tx('Lähde', 'Source')}</span></div>
-            <For each={visible()}>{(customer) => <div class="lead-row" role="row">
+            <For each={visible()}>{(customer) => <div class="lead-row" role="row" onClick={(e) => { if (!(e.target instanceof Element && ['button', 'a', 'input', 'select', 'textarea', '[role="button"]', '[contenteditable]'].some(t => e.target.closest(t)))) { open(customer); } }}>
               <div class="lead-cell lead-company-cell" role="cell" data-label={tx('Yritys', 'Company')}><button class="lead-company" onClick={() => open(customer)}><strong>{customer.name}</strong><small>{customer.domain || tx('Verkkotunnus puuttuu', 'No website')}</small><small>{scoreText(customer)}</small></button></div>
               <div class="lead-cell" role="cell" data-label={tx('Alue', 'Region')}>{customer.area || '—'}</div>
               <div class="lead-cell" role="cell" data-label={tx('Segmentti', 'Segment')}><span class="segment-badge">{customer.segment || '—'}</span></div>
