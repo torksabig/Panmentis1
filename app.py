@@ -852,6 +852,8 @@ def create_app(settings=None):
             )
             if not customer:
                 return jsonify({"error": "Liidiä ei löydy"}), 404
+            if "accepted" in payload and payload["accepted"] is not True:
+                return jsonify(error="Buyer acceptance required"), 409
             graph = application.extensions["ossi_graph"]
             integration = "local"
             if graph.configuration.configured:

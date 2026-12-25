@@ -13,6 +13,9 @@ test('Inbox filters assigned tasks by due date', async ({page, baseURL}) => {
   await page.locator('nav button').filter({hasText:'Inbox'}).first().click();
 
   const list = page.locator('.daily-work');
+await expect(list.getByText('Early', { exact: true })).toHaveCount(1);
+await page.reload();
+await expect(list.getByText('Early', { exact: true })).toHaveCount(1);
 
   await expect(list).toContainText('Early');
   await expect(list).not.toContainText('Later');

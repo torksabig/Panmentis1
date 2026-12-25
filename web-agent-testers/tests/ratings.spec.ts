@@ -11,7 +11,7 @@ test('isolated rubric and reload',async({page,baseURL})=>{
       if(await page.locator('html').getAttribute('lang')!==lang) await page.locator('.language-switch').first().click();
       await page.getByRole('button',{name:lang==='fi'?'Prospektit':'Prospects',exact:true}).click();
       await page.locator('.lead-company').first().click();
-      const box=page.locator('.icp');
+      const box = page.locator('details.icp:not([id])');
       await box.locator('summary').first().click();
       if(width===1440 && lang==='fi'){
         await box.locator('select').nth(0).selectOption('5');

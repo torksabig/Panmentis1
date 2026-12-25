@@ -115,8 +115,23 @@ def register_work(app, repository, transaction, postgres):
                 if not isinstance(title, str) or not 1 <= len(title.strip()) <= 240:
                     return jsonify(error="Invalid title"), 400
                 task_id, version, done = uuid.uuid4().hex, 1, 0
-                execute(db, "INSERT INTO ossi_work(id,organization_id,title,owner_id,due_date,version,completed,created_by,priority,archived,archived_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                if "request_id" in body:
+                    if not isinstance(body["request_id"], str):
+                        return jsonify(error="Invalid request id"), 400
+                    try:
+                        canonical_uuid = uuid.UUID(body["request_id"]).hex
+                    except ValueError:
+                        return jsonify(error="Invalid request id"), 400
+                    task_id = uuid.uuid5(uuid.NAMESPACE_URL, repr((org, actor, canonical_uuid))).hex
+
+                result = execute(db, "INSERT INTO ossi_work(id,organization_id,title,owner_id,due_date,version,completed,created_by,priority,archived,archived_at) VALUES(?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
                         (task_id, org, title.strip(), owner, due, version, done, actor, priority, 0, None))
+                if result.rowcount == 0:
+                    row = execute(db, "SELECT version FROM ossi_work WHERE id=? AND organization_id=? AND created_by=? AND title=? AND owner_id=? AND due_date=? AND priority=?",
+                            (task_id, org, actor, title.strip(), owner, due, priority)).fetchone()
+                    if row:
+                        return jsonify(id=task_id, version=row["version"]), 200
+                    return jsonify(error="Conflict"), 409
             else:
                 version, done = body.get("version"), body.get("completed")
                 if type(version) is not int or type(done) is not int or done not in (0, 1):

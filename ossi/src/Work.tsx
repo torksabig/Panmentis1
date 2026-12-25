@@ -13,9 +13,11 @@ export function entries(data:WorkspaceData,customers:Customer[],name:string):Ent
   for(const customer of customers){
     for(const task of customer.tasks){
       if(task.status!=='Avoin') continue;
-      const owner=task.owner||customer.owner;
-      rows.push({id:task.id,title:task.title,customer,owner,due:task.due_date,
-        mine:!!owner && (owner===name || owner===data.me),done:false});
+      const ownerId = task.owner || customer.owner;
+      const candidates = Object.prototype.hasOwnProperty.call(data.people, ownerId)
+        ? [ownerId]
+        : Object.keys(data.people).filter(id => data.people[id] === ownerId);
+      rows.push({id: task.id, title: task.title, customer, owner: ownerId, due: task.due_date, mine: !!ownerId && candidates.length === 1 && candidates[0] === data.me, done: false});
     }
   }
   return rows.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
@@ -112,7 +114,7 @@ export function WorkList(p:{
     const owner_id=String(form.get('owner')),company=String(form.get('company'));
     const priority=String(form.get('priority')||'normal') as Priority;
     if(!title){setFailed(true);return;}
-    void submit(()=>company?createFollowUp(company,{title,due_date,owner:p.data.people[owner_id]}):saveWork({title,due_date,owner_id,priority}));
+    void submit(() => company ? createFollowUp(company, {title, due_date, owner: owner_id}) : saveWork({title, due_date, owner_id, priority}));
   }
   const ownerSelect=(id:string)=><label>{t('Vastuuhenkilö','Assignee')}
     <select required name="owner"><For each={Object.entries(p.data.people)}>{([key,name])=>

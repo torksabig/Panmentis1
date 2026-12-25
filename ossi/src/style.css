@@ -84,3 +84,27 @@
 .priority-tag[data-level=low] {color:#bdbdbd}
 .priority-tag[data-level=high] {background:#422f17;color:#ffd18a}
 .priority-tag[data-level=urgent] {background:#49232a;color:#ffb6ba}
+.workspace-home .due-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 12px;
+}
+
+.workspace-home .due-options > button {
+  min-height: 44px;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.workspace-home .due-options > button[aria-pressed="true"] {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.workspace-home .due-options > button:focus-visible {
+  outline: 2px solid #9adfff;
+  outline-offset: 3px;
+}

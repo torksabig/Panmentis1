@@ -870,6 +870,28 @@ class CRMTests(unittest.TestCase):
             headers=headers,
         )
         self.assertEqual(activity.status_code, 201)
+        # Test failed booking that should not advance stage
+        booking_data = {
+            "slot": "2026-12-22T09:00:00",
+            "accepted": False
+        }
+        response = client.post(
+            f"/api/ossi/v1/customers/{customer_id}/bookings",
+            json=booking_data,
+            headers=headers
+        )
+        self.assertEqual(response.status_code, 409)
+
+        # Verify stage remains unchanged
+        response = client.get(
+            "/api/ossi/v1/customers",
+            headers=headers
+        )
+        data = response.json
+        leads = data["leads"]
+        customer = next((c for c in leads if c["id"] == customer_id), None)
+        self.assertIsNotNone(customer)
+        self.assertEqual(customer["stage"], "Vastasi")
         booking = client.post(
             f"/api/ossi/v1/customers/{customer_id}/bookings",
             json={"slot": "2026-12-22T09:00"},
@@ -916,6 +938,10 @@ class CRMTests(unittest.TestCase):
         self.assertEqual(customer["task"], "Lähetä esittely")
         self.assertEqual([task["id"] for task in customer["tasks"]], [second.json["id"]])
         self.assertTrue(any("Tehtävä valmis" in activity["summary"] for activity in customer["activities"]))
+        completed = client.post(f"/api/ossi/v1/customers/{customer_id}/follow-ups/{first.json['id']}/complete", headers=headers)
+        self.assertEqual(completed.status_code, 404)
+        customer = client.get("/api/ossi/v1/customers", headers=headers).json["leads"][0]
+        self.assertEqual(len([act for act in customer["activities"] if "Tehtävä valmis" in act["summary"]]), 1)
 
     def test_ossi_opportunity_fields_validate_persist_and_import(self):
         client = create_app(self.settings).test_client()
@@ -1213,9 +1239,10 @@ class CRMTests(unittest.TestCase):
         active = client.post("/api/ossi/v1/customers", json={"name": "Qualified Pilot Oy", "owner": "Leevi", "stage": "Kvalifioitu", "icp_status": "Kyllä", "opportunity_value": 1500, "pilot_status": "Käynnissä"}, headers=headers).json["id"]
         won = client.post("/api/ossi/v1/customers", json={"name": "Won Oy", "owner": "Leevi", "stage": "Asiakas"}, headers=headers).json["id"]
         lost = client.post("/api/ossi/v1/customers", json={"name": "Lost Oy", "owner": "Leevi", "stage": "Ei kiinnostunut", "lost_reason": "Budjetti"}, headers=headers).json["id"]
-        for kind, summary in (("call", "Vastasi"), ("call", "Ei vastausta"), ("Tapaaminen", "Teams-kutsu"), ("Sähköposti", "Hyväksytty viesti lähetetty")):
-            self.assertEqual(client.post(f"/api/ossi/v1/customers/{active}/activities", json={"type": kind, "summary": summary}, headers=headers).status_code, 201)
-        today = date.today().isoformat()
+        with patch('ossi_repository.time.time', return_value=datetime.fromisoformat('2026-01-14T23:05:00+00:00').timestamp()):
+            for kind, summary in (("call", "Vastasi"), ("call", "Ei vastausta"), ("Tapaaminen", "Teams-kutsu"), ("Sähköposti", "Hyväksytty viesti lähetetty")):
+                self.assertEqual(client.post(f"/api/ossi/v1/customers/{active}/activities", json={"type": kind, "summary": summary}, headers=headers).status_code, 201)
+        today = "2026-01-15"
         report = client.get(f"/api/ossi/v1/reports/summary?from={today}&to={today}&owner=Leevi", headers=headers)
         self.assertEqual(report.status_code, 200)
         self.assertEqual(report.json["totals"]["calls"], 2)

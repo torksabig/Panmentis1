@@ -125,6 +125,29 @@ export function App() {
     onCleanup(()=>clearInterval(timer));
   });
   const overdue=(due:string)=>Boolean(due && due < day());
+const homeOverview = createMemo(() => {
+  const allCustomers = customers();
+  const filteredCustomers = allCustomers.filter(c => pipelineStages.includes(c.stage));
+  const count = filteredCustomers.length;
+  const total = filteredCustomers.reduce((sum, c) => sum + Number(c.opportunity_value || 0), 0);
+  const recent = allCustomers
+.flatMap(c => c.activities.filter(a => a.type === 'call').map(a => ({ c, a })))
+    .filter(pair => (pair.a.created_at ?? 0) > 0)
+    .sort((a, b) => (b.a.created_at ?? 0) - (a.a.created_at ?? 0))
+    .slice(0, 3);
+  return { count, total, recent };
+});
+const [homeFilter, setHomeFilter] = createSignal<"all" | "today" | "overdue">("all");
+const homeRows = createMemo(() => {
+  const filter = homeFilter();
+  return filter === "all"
+    ? assigned()
+    : assigned().filter(e => {
+        if (filter === "today") return e.due === day();
+        if (filter === "overdue") return overdue(e.due);
+        return true;
+      });
+});
   const match=(...items:(string|undefined)[])=>items.join(' ').toLocaleLowerCase(language()).includes(search().trim().toLocaleLowerCase(language()));
   const companyFields=(c:Customer)=>[c.name,c.domain,c.area,c.segment,c.owner];
   const people=createMemo(()=>customers().flatMap(c=>{
@@ -370,13 +393,40 @@ export function App() {
           <header><h2>{currentUser()}</h2><button class="primary" onClick={()=>go('CRM')}>{tx('Avaa CRM','Open CRM')} →</button></header>
           <section class="daily-work">
             <h2>{tx('Omat tehtävät','My tasks')} · {assigned().length}</h2>
-            <Show when={assigned().length} fallback={<p>{tx('Ei avoimia tehtäviä.','No open tasks assigned to you.')}</p>}>
-              <For each={assigned()}>{e=><button class="daily-task" onClick={()=>openEntry(e)}>
+<div class="due-options">
+  <button aria-pressed={homeFilter() === "all"} onClick={() => setHomeFilter("all")}>
+    {tx('Kaikki', 'All')} ({assigned().length})
+  </button>
+  <button aria-pressed={homeFilter() === "today"} onClick={() => setHomeFilter("today")}>
+    {tx('Tänään', 'Today')} ({assigned().filter(e => e.due === day()).length})
+  </button>
+  <button aria-pressed={homeFilter() === "overdue"} onClick={() => setHomeFilter("overdue")}>
+    {tx('Myöhässä', 'Overdue')} ({assigned().filter(e => overdue(e.due)).length})
+  </button>
+</div>
+              <Show when={homeRows().length} fallback={<p>{assigned().length ? tx('Ei osumia.','No matching tasks.') : tx('Ei avoimia tehtäviä.','No open tasks assigned to you.')}</p>}>
+                <For each={homeRows()}>{e=><button class="daily-task" onClick={()=>openEntry(e)}>
                 <span><strong>{e.title}</strong><small>{e.customer?.name||tx('Työtila','Workspace')}</small></span>
                 <time classList={{overdue:overdue(e.due)}}>{e.due||'—'}</time>
               </button>}</For>
             </Show>
           </section>
+<section class="daily-work">
+  <button class="daily-task" onClick={() => go('Myyntiputki')}>
+    {tx('Avoin myyntiputki', 'Open pipeline')} {homeOverview().count} - {homeOverview().total.toLocaleString(numberLocale())} €
+  </button>
+<h3>{tx('Viimeisimmät puhelut', 'Recent calls')}</h3>
+  <Show when={homeOverview().recent.length === 0}>
+<div>{tx('Ei viimeaikaisia puheluita.', 'No recent calls.')}</div>
+  </Show>
+  <For each={homeOverview().recent}>
+    {({ c, a }) => (
+      <button class="daily-task" onClick={() => open(c)}>
+        {c.name} - {label(a.summary)} - {callTime(a.created_at)}
+      </button>
+    )}
+  </For>
+</section>
           <section class="daily-work">
             <h2>{tx('Omat yritykset','My companies')} · {accounts().length}</h2>
             <Show when={accounts().length} fallback={<p>{tx('Sinulle ei ole osoitettu yrityksiä.','No companies assigned to you.')}</p>}>

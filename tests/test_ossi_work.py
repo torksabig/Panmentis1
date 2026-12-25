@@ -62,6 +62,45 @@ class WorkTests(unittest.TestCase):
         self.id = response.json["id"]
         self.task = f"{self.url}/{self.id}"
 
+    def test_creation_replay(self):
+        # Post with valid UUID
+        response = self.client.post(self.url, json=dict(self.payload, request_id='123e4567-e89b-12d3-a456-426614174000'))
+        self.assertEqual(response.status_code, 201)
+        response_data = response.json
+        task_id = response_data['id']
+
+        # Replay same payload, expect 200 with same id
+        response = self.client.post(self.url, json=dict(self.payload, request_id='123e4567-e89b-12d3-a456-426614174000'))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json['id'], task_id)
+
+        # Change due_date, expect 409
+        response = self.client.post(self.url, json=dict(self.payload, request_id='123e4567-e89b-12d3-a456-426614174000', due_date='2030-02-03'))
+        self.assertEqual(response.status_code, 409)
+
+        # Check history count
+        cursor = self.db.cursor()
+        cursor.execute("SELECT COUNT(*) FROM ossi_work_history WHERE task_id=?", (task_id,))
+        count = cursor.fetchone()[0]
+        self.assertEqual(count, 1)
+
+        # Switch user_id to user2, same payload, expect 201 with different id
+        self.identity.user_id = 'user2'
+        response = self.client.post(self.url, json=dict(self.payload, request_id='123e4567-e89b-12d3-a456-426614174000'))
+        self.assertEqual(response.status_code, 201)
+        new_task_id = response.json['id']
+        self.assertNotEqual(new_task_id, task_id)
+
+        # Switch organization_id, expect different id again
+        self.identity.organization_id = 'another-org'
+        response = self.client.post(self.url, json=dict(self.payload, request_id='123e4567-e89b-12d3-a456-426614174000'))
+        self.assertEqual(response.status_code, 201)
+        another_task_id = response.json['id']
+        self.assertNotEqual(another_task_id, new_task_id)
+
+        # Invalid request_id (list), expect 400
+        response = self.client.post(self.url, json=dict(self.payload, request_id=['invalid', 'list']))
+        self.assertEqual(response.status_code, 400)
     def archive(self, version=1):
         return self.client.post(
             self.task + "/archive",
