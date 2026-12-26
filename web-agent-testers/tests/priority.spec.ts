@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test';
+test('priority survives archive and restore',async({page,baseURL})=>{
+  test.skip(baseURL!=='http://127.0.0.1:5137'||process.env.OSSI_SYNTHETIC!=='1');
+  page.setDefaultTimeout(3000);
+  await page.goto('/app/ossi/tasks');
+  await page.getByLabel('Sähköposti').fill(process.env.OSSI_TEST_EMAIL!);
+  await page.getByLabel('Salasana').fill(process.env.OSSI_TEST_PASSWORD!);
+  await page.getByRole('button',{name:'Kirjaudu'}).click();
+  await page.locator('.language-switch').first().click();
+  const click=(name:string)=>page.getByRole('button',{name,exact:true}).click();
+  const title='Priority '+Date.now();
+  await click('＋ New task');
+  await page.getByLabel('Task title').fill(title);
+  await page.getByLabel('Priority').selectOption('urgent');
+  await click('Create task');
+  const row=page.locator('.work-line').filter({hasText:title});
+  await expect(row).toContainText('Urgent');
+  await click('Archive '+title);
+  await expect(row).toHaveCount(0);
+  await page.reload();
+  await click('Show archived');
+  await expect(row).toContainText('Urgent');
+  await click('Restore '+title);
+  await expect(page.getByRole('button',{name:'Archive '+title})).toBeVisible();
+  await expect(row).toContainText('Urgent');
+});

@@ -1,0 +1,38 @@
+.home-command { width: min(calc(100% - 32px), 720px); margin: 42px auto 28px; padding: 18px 0; text-align: center; }
+.home-command-title { font-size: 27px; font-weight: 500; }
+.home-command-readonly-label { color: var(--muted); font-size: 12px; }
+.home-command-form { border-radius: 18px; border: 1px solid #303030; background-color: #181818; padding: 12px; }
+
+.os-context-nav { display: grid; gap: 12px; }
+.os-context-nav > ul { font-size: 13px; color: var(--muted); margin: 0; padding: 0; }
+.os-context-nav > ul > li { list-style: none; }
+.os-context-nav .btn-compact { padding: 4px 8px; width: auto; }
+
+
+.home-turns, .home-turn, .home-q, .home-a { margin-bottom: 8px; }
+.home-turn .home-q { display: inline-block; background-color: #303030; border-radius: 18px; padding: 8px 16px; align-self: flex-end; text-align: right; }
+.home-turn .home-a { background-color: #000; color: #fff; padding: 12px; align-self: flex-start; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+.home-turn .home-a p { margin: 0; }
+
+.home-sources { display: flex; flex-wrap: wrap; gap: 8px; }
+.home-sources button { height: auto; padding: 4px 8px; font-weight: 400; color: #ccc; background-color: #222; border: 1px solid #333; border-radius: 4px; line-height: 1.2; }
+
+.home-command-error, .home-command.busy { color: #eee; }
+.home-command-input {display:block;width:100%;min-height:96px;max-width:100%;border:0;background:transparent;color:#eee;resize:vertical;padding:10px;font:inherit;}
+.home-command-input:focus-visible {outline:2px solid #999;outline-offset:2px;border-radius:8px;}
+.home-command-form {display:flex;flex-direction:column;align-items:stretch;gap:8px;}
+.home-command-submit {align-self:flex-end;background:#eaeaea;color:#111;min-height:40px;padding:8px 18px;border:0;border-radius:9px;}
+.home-command-submit:disabled {opacity:0.45;}
+.home-command-readonly-label {display:block;color:#a3a3a3;margin:10px 0;}
+.desktop-context {display:none;}
+.mobile-context {display:block;}
+@media (min-width:701px) {
+  .desktop-context {
+    display:block
+  }
+  .mobile-context {
+    display:none
+  }
+}
+.os-context-header {padding:8px 10px;color:#a3a3a3;font-size:13px;font-weight:600;}
+

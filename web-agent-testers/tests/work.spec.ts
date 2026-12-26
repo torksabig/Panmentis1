@@ -1,0 +1,34 @@
+import { test,expect } from '@playwright/test';
+
+test('workspace assignments, global search and completion',async({page,baseURL})=>{
+  test.skip(baseURL!=='http://127.0.0.1:5120'||process.env.OSSI_SYNTHETIC!=='1');
+  page.setDefaultTimeout(4000);
+  await page.goto('/app/ossi/tasks');
+  await page.getByLabel('Sähköposti').fill(process.env.OSSI_TEST_EMAIL!);
+  await page.getByLabel('Salasana').fill(process.env.OSSI_TEST_PASSWORD!);
+  await page.getByRole('button',{name:'Kirjaudu'}).click();
+  await page.locator('.language-switch').first().click();
+  const button=(name:string)=>page.getByRole('button',{name,exact:true});
+  const title='Test priority '+Date.now();
+  await button('＋ New task').click();
+  await page.getByLabel('Task title').fill(title);
+  await button('Create task').click();
+  await expect(page.locator('.work-page')).toContainText(title);
+  await page.reload();
+  await page.locator('nav button').filter({hasText:'Inbox'}).click();
+  await expect(page.locator('main')).toContainText(title);
+  await expect(page.locator('main')).not.toContainText('Later');
+  await page.keyboard.press('Control+k');
+  const search=page.getByLabel('Search workspace');
+  await search.fill(title);
+  await search.press('Enter');
+  await button('Complete '+title).click();
+  await expect(page.locator('main')).not.toContainText(title);
+  await page.getByLabel('Filter').selectOption('done');
+  await expect(page.locator('main')).toContainText(title);
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.workspace-find').click();
+  await search.fill('sam@example.test');
+  await search.press('Enter');
+  await expect(page.locator('.drawer')).toContainText('Example Oy');
+});
