@@ -24,6 +24,22 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (!response.ok) throw new Error(payload.error || `CRM request failed (${response.status})`);
   return payload as T;
 }
+export const askAssistant = async (question: string): Promise<{
+  answer: string;
+  sources?: {
+    id: string;
+    name: string;
+    detail?: string;
+  }[];
+  suggestions?: string[];
+}> => {
+  return request('/assistant/query', {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ question }),
+  });
+};
+
 export async function loginWithPassword(email: string, password: string): Promise<AuthUser> {
   const response = await request<{ user: AuthUser }>('/auth/login', { method: 'POST', headers, body: JSON.stringify({ email, password }) });
   return response.user;
@@ -88,7 +104,7 @@ export type Priority = 'low' | 'normal' | 'high' | 'urgent';
 export type Work = {id:string;title:string;owner_id:string;due_date:string;completed:number;version:number;archived:number;priority:Priority};
 export type WorkspaceData = {tasks:Work[];people:Record<string,string>;me:string};
 export const getWork=(includeArchived=false)=>request<WorkspaceData>('/work'+(includeArchived?'?include_archived=true':''));
-export const saveWork=(task:Partial<Work>)=>request('/work'+(task.id?'/'+encodeURIComponent(task.id):''),{
+export const saveWork=(task:Partial<Work> & { request_id?: string })=>request('/work'+(task.id?'/'+encodeURIComponent(task.id):''),{
   method:task.id?'PATCH':'POST',headers,body:JSON.stringify(task)
 });
 export const archiveTask=(id:string, version:number)=>request('/work/'+encodeURIComponent(id)+'/archive',{

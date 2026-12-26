@@ -3,11 +3,11 @@ import { For, Show, createSignal } from 'solid-js';
 export const routes = {
   Home:'home', Inbox:'inbox', Tasks:'tasks', CRM:'crm', Prospektit:'prospects', Yritykset:'companies',
   Henkilöt:'people', Soitot:'calls', Seurannat:'follow-ups', Myyntiputki:'pipeline',
-  Pilotit:'pilots', Raportit:'reports', Tiimi:'team',
+  Pilotit:'pilots', Raportit:'reports', Tiimi:'team', Intelligence:'intelligence',
 } as const;
 export type View = keyof typeof routes;
 const views = Object.keys(routes) as View[];
-const children = views.filter(v=>!['Home','CRM','Tiimi','Inbox','Tasks'].includes(v));
+const children = views.filter(v=>!['Home','CRM','Tiimi','Inbox','Tasks','Intelligence'].includes(v));
 
 export function readRoute():View {
   const path=location.pathname.replace(/\/$/,'');
@@ -23,7 +23,7 @@ export function pathFor(v:View) {
 }
 
 type Props = {
-  search:()=>void; count:number; view: View; admin:boolean; go:(v:View)=>void; label:(v:View)=>string;
+  search:()=>void; count:number; view: View; admin:boolean; assistant:boolean; go:(v:View)=>void; label:(v:View)=>string;
   tx:(fi:string,en:string)=>string;
 };
 export function WorkspaceNav(p:Props){
@@ -58,7 +58,7 @@ export function WorkspaceNav(p:Props){
       </button>
     </div>
     <div id="home-pages" hidden={!expanded()}><For each={children}>{v=>link(v)}</For></div>
-    {link('Tasks','M4 3h16v18H4zM8 12l3 3 6-7')}
+    {link('Tasks','M4 3h16v18H4zM8 12l3 3 6-7')} <Show when={p.assistant}>{link('Intelligence')}</Show>
     <Show when={p.admin}><div class="workspace-settings">
       <small>{p.tx('Asetukset','Settings')}</small>
       {link('Tiimi','M3 21v-2a6 6 0 0 1 12 0v2M9 10a4 4 0 1 0 0-8 4 4 0 1 0 0 8M16 4a4 4 0 0 1 0 7m1 3q5 1 5 7')}

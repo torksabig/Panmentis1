@@ -1,3 +1,4 @@
+import { createTaskReplay } from './TaskReplay';
 import { For, Show, createMemo, createSignal } from 'solid-js';
 import { createFollowUp, completeFollowUp, saveWork, getWork, archiveTask, restoreTask, type Customer, type WorkspaceData, type Work, type Priority } from './api';
 import { routes, type View } from './Workspace';
@@ -54,6 +55,7 @@ export function WorkList(p:{
     }
   }
   const [linked,setLinked]=createSignal(false);
+  const taskReplay = createTaskReplay();
   const levels:Priority[]=['low','normal','high','urgent'];
   const priorityName=(level:Priority)=>({
     low:t('Matala','Low'),normal:t('Normaali','Normal'),high:t('Korkea','High'),urgent:t('Kiireellinen','Urgent')
@@ -114,7 +116,7 @@ export function WorkList(p:{
     const owner_id=String(form.get('owner')),company=String(form.get('company'));
     const priority=String(form.get('priority')||'normal') as Priority;
     if(!title){setFailed(true);return;}
-    void submit(() => company ? createFollowUp(company, {title, due_date, owner: owner_id}) : saveWork({title, due_date, owner_id, priority}));
+    void submit(() => company ? createFollowUp(company, {title, due_date, owner: owner_id}) : saveWork({ title, due_date, owner_id, priority, request_id: taskReplay.keyFor({ title, due_date, owner_id, priority }) }).then(result => { taskReplay.clear(); return result; }));
   }
   const ownerSelect=(id:string)=><label>{t('Vastuuhenkilö','Assignee')}
     <select required name="owner"><For each={Object.entries(p.data.people)}>{([key,name])=>
@@ -145,7 +147,7 @@ export function WorkList(p:{
         </select>
       </Show>
       <button disabled={busy()} onClick={()=>void p.reload()}>{t('Päivitä','Refresh')}</button>
-      <Show when={!p.inbox && p.editable}><button class="primary" onClick={()=>{setLinked(false);setCreating(!creating())}}>{creating()?t('Peruuta','Cancel'):t('＋ Uusi tehtävä','＋ New task')}</button></Show>
+      <Show when={!p.inbox && p.editable}><button class="primary" onClick={()=>{if (busy()) return; taskReplay.clear();setLinked(false);setCreating(!creating())}}>{creating()?t('Peruuta','Cancel'):t('＋ Uusi tehtävä','＋ New task')}</button></Show>
       <Show when={!p.inbox}><button disabled={busy()} onClick={()=>void toggleArchived()}>
         {showArchived()?t('Piilota arkistoidut','Hide archived'):t('Näytä arkistoidut','Show archived')}
       </button></Show>
@@ -210,7 +212,7 @@ export function WorkList(p:{
   </section>
 }
 
-export function SearchDialog(p:{tx:Translate;label:(v:View)=>string;admin:boolean;customers:Customer[];rows:Entry[];
+export function SearchDialog(p:{tx:Translate;label:(v:View)=>string;admin:boolean;assistant: boolean;customers:Customer[];rows:Entry[];
   go:(v:View)=>void;open:(e:Entry)=>void;company:(c:Customer)=>void;close:()=>void}){
   const t=p.tx;
   const [q,setQ]=createSignal('');
@@ -242,7 +244,7 @@ export function SearchDialog(p:{tx:Translate;label:(v:View)=>string;admin:boolea
     }
 
     for(const v of Object.keys(routes) as View[]){
-      if(v!=='Tiimi'||p.admin)
+      if((v !== 'Tiimi' || p.admin) && (v !== 'Intelligence' || p.assistant))
         add(p.label(v),t('Sivu','Page'),()=>p.go(v));
     }
 

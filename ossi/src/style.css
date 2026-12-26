@@ -108,3 +108,169 @@
   outline: 2px solid #9adfff;
   outline-offset: 3px;
 }
+
+.lead-filters {
+  --toolbar-bg: #282828;
+  --toolbar-border: #343434;
+
+  background-color: var(--toolbar-bg);
+  border: 1px solid var(--toolbar-border);
+  border-radius: 0.25rem;
+  margin-inline: clamp(12px, 5vw, 30px);
+  padding: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  & > select,
+  & > button,
+  & > input {
+    color: inherit;
+    background-color: var(--toolbar-bg);
+    border-color: var(--toolbar-border);
+  }
+
+  & > select,
+  & > button {
+    padding: 0.25rem 0.5rem;
+  }
+
+  & > select:focus-visible,
+  & > button:focus-visible {
+    outline: 2px solid hsl(210, 100%, 50%);
+    outline-offset: -1px;
+  }
+}
+
+.intel-container {
+  max-width: 780px;
+  width: calc(100% - 32px);
+  margin: 30px auto;
+  display: grid;
+  gap: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container form {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  background-color: #222;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container form label {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container form textarea.intel-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  background-color: #111;
+  color: #eee;
+  border-radius: 8px;
+  border: 1px solid #555;
+  resize: vertical;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container form textarea.intel-input:focus-visible {
+  outline: 2px solid #88f;
+  outline-offset: 2px;
+}
+
+.intel-container > button {
+  justify-self: start;
+  margin-top: 12px;
+  padding: 10px 24px;
+  background-color: #262626;
+  color: #eef;
+  border: none;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container > button:hover {
+  background-color: #363636;
+}
+
+.intel-container > button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.intel-container .intel-question {
+  margin-left: auto;
+  text-align: right;
+  background-color: #26303a;
+  color: #eef;
+  padding: 16px;
+  border-radius: 14px;
+  max-width: 85%;
+  border: 1px solid #3a4a5a;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container .intel-answer {
+  margin-right: auto;
+  text-align: left;
+  background-color: #181818;
+  color: #eee;
+  padding: 16px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  max-width: 85%;
+  border: 1px solid #333;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container .intel-error {
+  color: #ff8a8a;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container form > button {
+  margin-top: 12px;
+  padding: 10px 24px;
+  background-color: #ddd;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.intel-container form > button:hover {
+  background-color: #fff;
+}
+
+.intel-container form > button:focus-visible {
+  outline: 2px solid #88f;
+  outline-offset: 2px;
+}
+
+.intel-container form > button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
