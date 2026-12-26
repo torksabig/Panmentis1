@@ -1,0 +1,130 @@
+.ai-hub { display: grid; gap: 16px; margin: 20px; grid-template-columns: 230px minmax(0, 1fr); }
+@media (max-width: 700px) { .ai-hub { display: flex; flex-direction: column; overflow: visible; } }
+.ai-history { outline: 1px solid #333; border-radius: 4px; padding: 12px; max-height: 300px; overflow-y: auto; }
+.ai-history-search { width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+.ai-history-item { border: none; background: transparent; padding: 10px; text-align: left; cursor: pointer; border-radius: 4px; width: 100%; min-height: 40px; font-size: 14px; color: #ececec; }
+.ai-history-item:active { background: #333; }
+.ai-history-item[aria-current="page"] { background: #222; font-weight: bold; }
+.ai-chat { min-width: 0; display: flex; flex-direction: column; border-radius: 18px; border: 1px solid #333; background: #161616; padding: 16px; max-height: none; }
+.ai-chat-header { font-weight: bold; font-size: 18px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #333; display: flex; align-items: center; }
+.ai-status { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85em; color: #aaa; margin-left: auto; }
+.ai-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px 0; text-align: center; color: #aaa; }
+.ai-suggestions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.ai-suggestions button { background: #1b1b1b; border: 1px solid #333; color: #ececec; padding: 10px 20px; border-radius: 4px; min-height: 40px; cursor: pointer; font-size: 14px; }
+.ai-conversation { display: flex; flex-direction: column; gap: 20px; overflow-y: auto; flex: 1; }
+.ai-turn { display: flex; flex-direction: column; gap: 8px; }
+.ai-user { align-self: flex-end; background: #222; color: #ececec; padding: 12px 18px; border-radius: 18px 4px 18px 18px; font-size: 15px; line-height: 1.5; border: 1px solid #333; min-width: 120px; max-width: 80%; max-height: none; overflow-wrap: break-word; }
+.ai-answer { align-self: flex-start; background: #1b1b1b; color: #ececec; padding: 12px 18px; border-radius: 4px 18px 18px 18px; font-size: 15px; line-height: 1.6; border: 1px solid #333; }
+.ai-answer.prose { max-width: 600px; line-height: 1.6; }
+.ai-sources { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.ai-sources button { background: #1b1b1b; border: 1px solid #333; color: #b0b0b0; padding: 6px 12px; font-size: 13px; min-height: 32px; border-radius: 20px; }
+.ai-error { color: #ff6b6b; font-size: 14px; padding: 10px; border: 1px solid #ff6b6b; border-radius: 4px; background: rgba(255, 107, 107, 0.1); }
+.ai-composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #161616;
+  border: 1px solid #333;
+  border-radius: 18px;
+  align-items: flex-end;
+  min-width: 0;
+}
+.ai-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  color: #ececec;
+  border: 0;
+  padding: 10px;
+  resize: vertical;
+  min-height: 44px;
+  max-height: 150px;
+}
+.ai-send {
+  position: static;
+  flex: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border: 1px solid #444;
+  background: #eaeaea;
+  color: #111;
+}
+.ai-send:disabled {
+  opacity: .45;
+}
+.ai-busy {
+  color: #aaa;
+  padding: 8px;
+}
+
+.ai-hub button:focus-visible,
+.ai-hub textarea:focus-visible {
+  outline: 2px solid #a3a3a3;
+}
+.ai-history .new-session {
+  width: 100%;
+  margin: 0 0 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #444;
+  background: #222;
+  color: #eee;
+  border-radius: 8px;
+}
+
+.ai-history-search {
+  padding: 10px;
+  border: #333;
+  background: #171717;
+  color: #eee;
+  border-radius: 8px;
+}
+
+.ai-chat-header {
+  font-size: 16px;
+}
+
+.ai-status {
+  font-size: 12px;
+}
+
+.ai-answer {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+
+
+@media (max-width: 1000px) {
+  .ai-hub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ai-hub button:disabled {
+  opacity: 0.5;
+}
+
+
+.ai-chat .ai-composer {
+  margin-top: 16px;
+}
+
+.ai-history-search::placeholder, .ai-input::placeholder {
+  color: #999;
+}
+
+@media (min-width:701px){
+  .ai-hub:not(:has(> .ai-history)){
+    grid-template-columns: minmax(0,1fr);
+  }
+  #ossi-intel-history-target .ai-history{
+    max-height: none;outline:0;border:0;padding:8px 0;
+  }
+  #ossi-intel-history-target .ai-history-item{
+    overflow-wrap: anywhere;white-space: normal;
+  }
+}

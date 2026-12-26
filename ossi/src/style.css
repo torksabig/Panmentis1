@@ -274,3 +274,146 @@
   opacity: 0.5;
   pointer-events: none;
 }
+
+@media (min-width: 701px) {
+.shell {
+    font-size: 15px;
+}
+.shell > .os-icon-rail {
+    width: 56px;
+    flex: 0 0 56px;
+    padding: 8px;
+    gap: 4px;
+}
+.shell > .os-icon-rail > button {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+.shell > .os-icon-rail svg {
+    width: 18px;
+    height: 18px;
+}
+.shell > .sidebar {
+    width: 256px;
+    flex: 0 0 256px;
+    padding: 8px;
+}
+.shell > .sidebar .brand {
+    padding: 8px 8px 14px;
+    gap: 8px;
+}
+.shell > .sidebar .brand-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+    border-radius: 7px;
+}
+.shell > .sidebar .brand strong {
+    font-size: 14px;
+}
+.shell > .sidebar .brand small {
+    font-size: 11px;
+}
+.shell > .sidebar .os-context-header {
+    font-size: 12px;
+    line-height: 20px;
+    padding: 8px;
+}
+.shell > .sidebar nav button {
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 14px;
+    line-height: 20px;
+    border-radius: 8px;
+}
+.shell > .sidebar .account-footer button {
+    font-size: 12px;
+    min-height: 32px;
+}
+.shell > .main > .top {
+    min-height: 44px;
+    padding: 6px 16px;
+}
+.shell > .main > .top h1 {
+    font-size: 14px;
+    line-height: 20px;
+    margin: 0;
+    font-weight: 600;
+}
+.shell > .main > .top .header-actions button {
+    font-size: 13px;
+    min-height: 32px;
+    padding: 6px 10px;
+}}
+@media (min-width: 701px) {
+  .shell .home-command {
+    width: min(calc(100% - 32px), 720px);
+    margin: clamp(42px, 8vh, 92px) auto 24px;
+    padding: 0;
+  }
+  .shell .home-command-title {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+    margin: 0 0 16px;
+  }
+  .shell .home-command-readonly-label {
+    font-size: 12px;
+    margin: 6px 0 12px;
+  }
+  .shell .home-command-form {
+    padding: 12px;
+    gap: 4px;
+  }
+  .shell .home-command-input {
+    font-size: 14px;
+    line-height: 20px;
+    min-height: 56px;
+    padding: 6px 8px;
+  }
+  .shell .home-command-submit {
+    min-height: 32px;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .shell .ai-hub {
+    margin: 16px;
+  }
+  .shell .ai-chat {
+    padding: 16px;
+  }
+  .shell .ai-chat-header {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .shell .ai-user,
+  .shell .ai-answer {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .shell .ai-input {
+    font-size: 14px;
+    line-height: 20px;
+    min-height: 52px;
+  }
+  .shell .ai-send {
+    min-height: 32px;
+    font-size: 13px;
+  }
+  .shell .ai-history-item,
+  .shell .ai-history-search {
+    font-size: 14px;
+    line-height: 20px;
+    min-height: 32px;
+  }
+  .shell .daily-work h2 {
+    font-size: 14px;
+  }
+  .shell .daily-task {
+    font-size: 14px;
+  }
+  .shell .daily-task strong {
+    font-size: 14px;
+  }
+}

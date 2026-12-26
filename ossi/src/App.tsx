@@ -1,3 +1,7 @@
+import HomeActivity from './HomeActivity';
+import ContextNav from './ContextNav';
+import HomeComposer from './HomeComposer';
+import IconRail from './IconRail';
 import Intelligence from './Intelligence';
 import { askAssistant } from './api';
 import LeadFilters from './LeadFilters';
@@ -412,8 +416,62 @@ const leadRows = createMemo<Customer[]>(() => {
   function open(customer: Customer) { trigger=document.activeElement as HTMLElement; dirty=false; setSelectedId(customer.id); setNotes(customer.notes ?? ''); setBuyingSignal(customer.buying_signal ?? ''); setPipelineStage(customer.stage ?? 'Varaamaton'); setOpportunityValue(String(customer.opportunity_value ?? 0)); setExpectedClose(customer.expected_close_date ?? ''); setLostReason(customer.lost_reason ?? ''); setPilotStatus(customer.pilot_status || 'Ei pilottia'); setPilotAgreementStatus(customer.pilot_agreement_status || 'Ei ehdotettu'); setPilotDataStatus(customer.pilot_data_status || 'Ei pyydetty'); setPilotStartDate(customer.pilot_start_date || ''); setPilotEndDate(customer.pilot_end_date || ''); setPilotResponsibilities(customer.pilot_responsibilities || ''); setPilotResults(customer.pilot_results || ''); setPilotFeedback(customer.pilot_feedback || ''); setPilotConversionDecision(customer.pilot_conversion_decision || 'Avoin'); setPilotNotes(customer.pilot_notes || ''); }
 
   return <Show when={authenticated()} fallback={<main class="login-page"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><form class="login-card" onSubmit={(event) => void login(event)}><div class="brand-icon">O</div><div class="breadcrumb">PANMENTIS · OSSI</div><h1>{tx('Kirjaudu CRM:ään', 'Sign in to CRM')}</h1><p>{tx('Käytä Ossi-tiliäsi jatkaaksesi.', 'Sign in with your Ossi account to continue.')}</p><Show when={error()}><div class="error" role="alert">{error()}</div></Show><label>{tx('Sähköposti', 'Email')}<input type="email" autocomplete="username" required value={loginEmail()} onInput={(event) => setLoginEmail(event.currentTarget.value)} /></label><label>{tx('Salasana', 'Password')}<input type="password" autocomplete="current-password" required value={loginPassword()} onInput={(event) => setLoginPassword(event.currentTarget.value)} /></label><button class="primary" disabled={saving()}>{tx('Kirjaudu', 'Sign in')}</button></form></main>}><div class="shell">
+<IconRail
+  label={tx('Pikavalikko', 'Quick navigation')}
+  items={[
+    {
+      id: "home",
+      label: tx('Avaa koti', 'Open Home'),
+      icon: 'home' as const,
+      active: view() === 'Home',
+      onSelect: () => go('Home')
+    },
+    {
+      id: "search",
+      label: tx('Avaa haku', 'Open Search'),
+      icon: 'search' as const,
+      onSelect: () => setFinding(true)
+    },
+    {
+      id: "inbox",
+      label: tx('Avaa saapuneet', 'Open Inbox'),
+      icon: 'inbox' as const,
+      active: view() === 'Inbox',
+      onSelect: () => go('Inbox')
+    },
+    {
+      id: "crm",
+      label: tx('Avaa CRM', 'Open CRM'),
+      icon: 'crm' as const,
+      active: ['CRM', 'Prospektit', 'Yritykset', 'Henkilöt', 'Soitot', 'Seurannat', 'Myyntiputki', 'Pilotit', 'Raportit'].includes(view()),
+      onSelect: () => go('CRM')
+    },
+    {
+      id: "tasks",
+      label: tx('Avaa tehtävät', 'Open Tasks'),
+      icon: 'tasks' as const,
+      active: view() === 'Tasks',
+      onSelect: () => go('Tasks')
+    },
+    ...(canUseAssistant() ? [{
+      id: "ai",
+      label: tx('Avaa älykkyys', 'Open Intelligence'),
+      icon: 'ai' as const,
+      active: view() === 'Intelligence',
+      onSelect: () => go('Intelligence')
+    }] : []),
+    ...(currentRole() === 'admin' ? [{
+      id: "team",
+      label: tx('Avaa tiimi', 'Open Team'),
+      icon: 'settings' as const,
+      active: view() === 'Tiimi',
+      onSelect: () => go('Tiimi')
+    }] : [])
+  ]}
+/>
     <aside class="sidebar"><div class="brand"><span class="brand-icon">O</span><div><strong>Ossi</strong><small>Panmentis</small></div></div>
-      <WorkspaceNav count={assigned().length} search={()=>setFinding(true)} view={view()} admin={currentRole()==='admin'} assistant={canUseAssistant()} go={go} label={viewLabel} tx={tx}/>
+      <div class="desktop-context"><ContextNav view={view()} admin={currentRole()==='admin'} assistant={canUseAssistant()} go={go} label={viewLabel} tx={tx} search={()=>setFinding(true)}/><Show when={view()==='Home'}><HomeActivity items={assigned()} today={day()} tx={tx} open={openEntry}/></Show></div>
+      <div class="mobile-context"><WorkspaceNav count={assigned().length} search={()=>setFinding(true)} view={view()} admin={currentRole()==='admin'} assistant={canUseAssistant()} go={go} label={viewLabel} tx={tx}/></div>
       <div class="side-bottom"><Show when={currentUser()}><div class="account-footer"><button onClick={() => { setError(''); setPasswordDialog(true); }}>{tx('Vaihda salasana', 'Change password')}</button><button onClick={() => void signOut()}>{tx('Kirjaudu ulos', 'Sign out')}</button></div></Show></div></aside>
     <main class="main"><header class="top"><div><h1>{viewLabel(view())}</h1></div><div class="header-actions"><button class="language-switch" aria-label={tx('Vaihda kieli englanniksi', 'Switch language to Finnish')} onClick={switchLanguage}>{language() === 'fi' ? 'EN' : 'FI'}</button><Show when={!workPage() && view() !== 'Home' && view() !== 'Tiimi' && currentRole()!=='viewer' && view() !== 'Intelligence'}><button class="primary" onClick={() => setCreating(true)}>＋ {tx('Uusi yritys', 'New company')}</button></Show></div></header>
       <Show when={error()}><div class="error" role="alert">{error()} <button onClick={reload}>{tx('Yritä uudelleen', 'Try again')}</button></div></Show>
@@ -425,6 +483,7 @@ const leadRows = createMemo<Customer[]>(() => {
           editable={currentRole()!=='viewer'} reload={reload} open={openEntry} selected={target()} clear={()=>setTarget('')}/>
       }</Show>
       <Show when={!loading() && view()==='Home'}>
+        <Show when={canUseAssistant()}><HomeComposer language={language()} ask={askAssistant} openSource={(id) => {const customer = customers().find(c => c.id === id); if (customer) open(customer);}} /></Show>
         <div class="daily-dashboard workspace-home">
           <header><h2>{currentUser()}</h2><button class="primary" onClick={()=>go('CRM')}>{tx('Avaa CRM','Open CRM')} →</button></header>
           <section class="daily-work">
